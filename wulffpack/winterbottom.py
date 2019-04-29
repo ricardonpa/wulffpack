@@ -1,10 +1,10 @@
 import numpy as np
-from .nanoparticle import (Nanoparticle,
-                           _setup_forms,
-                           _get_primitive_with_symmetries)
-from .geometry import (break_symmetry,
-                       get_angle,
-                       get_rotation_matrix)
+from .core.nanoparticle import (Nanoparticle,
+                                _setup_forms,
+                                _get_primitive_with_symmetries)
+from .core.geometry import (break_symmetry,
+                            get_angle,
+                            get_rotation_matrix)
 
 
 class Winterbottom(Nanoparticle):

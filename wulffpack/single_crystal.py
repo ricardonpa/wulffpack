@@ -1,6 +1,6 @@
-from .nanoparticle import (Nanoparticle,
-                           _get_primitive_with_symmetries,
-                           _setup_forms)
+from .core.nanoparticle import (Nanoparticle,
+                               _get_primitive_with_symmetries,
+                               _setup_forms)
 from ase.build import bulk
 
 

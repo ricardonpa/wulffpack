@@ -1,12 +1,12 @@
 import numpy as np
 from ase import Atoms
 from ase.build import bulk
-from .nanoparticle import (Nanoparticle,
-                           _setup_forms,
-                           _get_primitive_with_symmetries)
-from .geometry import (get_angle,
-                       get_rotation_matrix,
-                       break_symmetry)
+from .core.nanoparticle import (Nanoparticle,
+                                _setup_forms,
+                                _get_primitive_with_symmetries)
+from .core.geometry import (get_angle,
+                            get_rotation_matrix,
+                            break_symmetry)
 
 
 class Icosahedron(Nanoparticle):

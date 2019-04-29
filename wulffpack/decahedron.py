@@ -1,0 +1,172 @@
+import numpy as np
+from ase import Atoms
+from ase.build import bulk
+from .nanoparticle import (Nanoparticle,
+                           _setup_forms,
+                           _get_primitive_with_symmetries)
+from .geometry import (get_angle,
+                       get_rotation_matrix,
+                       break_symmetry)
+
+
+class Decahedron(Nanoparticle):
+    """
+    Construct a particle with decahedral symmetry.
+    """
+
+    def __init__(self, surface_energies,
+                 natoms=1000,
+                 lattice_parameter=4.0,
+                 chemical_symbol='Au', complete=True):
+
+        if 'twin' not in surface_energies:
+            raise ValueError("surface_energies must include a twin boundary "
+                             "energy (with key 'twin')")
+
+        prim = bulk(chemical_symbol, crystalstructure='fcc', a=lattice_parameter)
+        prim, cubic_symmetries = _get_primitive_with_symmetries(prim)
+
+        twin_boundaries = [(-1, 1, 1), (1, -1, 1)]
+        symmetry_axes = [(0, 0, 1), np.cross(*twin_boundaries)]
+        inversion = [False, True]
+        symmetries = break_symmetry(cubic_symmetries, symmetry_axes, inversion)
+
+        forms = _setup_forms(surface_energies,
+                             prim.cell,
+                             symmetries,
+                             cubic_symmetries,
+                             twin_boundary=twin_boundaries[0])
+
+        super().__init__(forms=forms,
+                         primitive_structure=prim,
+                         natoms=natoms,
+                         ngrains=5,
+                         volume_scale=get_decahedral_scale_factor()**2)
+
+        if complete:
+            self._complete_decahedron()
+
+    def _complete_decahedron(self):
+        """
+        Duplicate a single tetrahedron to form a complete icosahedron.
+        """
+        if self._ngrains != 5:
+            return None
+
+        # Rotate such that fivefold axis is aligned with z axis
+        fivefold_vector = self.fivefold_axis_vector
+        rotation_axis = np.cross(fivefold_vector, [0, 0, 1])
+        angle = np.arccos(fivefold_vector[2] / np.linalg.norm(fivefold_vector))
+        R = get_rotation_matrix(angle, rotation_axis)
+        self.rotate_particle(R)
+
+        # Translate such that fivefold axis in x, y = 0, 0.
+        # Dangerous to use max and min in z because the particle
+        # may be truncated such that are several with the same value.
+        # Instead check which vertices are furthest away from the Ino face.
+        vertices = np.array(self.twin_form.facets[0].vertices)
+        # hard code because there may not be an Ino facet...
+        direction = np.array([1, 1, 0])
+        projections = [np.dot(v, direction) for v in vertices]
+        projections, ids = zip(*sorted(zip(projections,
+                                           list(range(len(projections))))))
+        min_vertex = vertices[ids[0]]
+        max_vertex = vertices[ids[1]]
+
+        # Check that rotation did its job
+        assert np.linalg.norm(max_vertex[:2] - min_vertex[:2]) < 1e-5
+        translation = np.array([min_vertex[0], min_vertex[1],
+                                (min_vertex[2] + max_vertex[2]) / 2])
+        self.translate_particle(translation)
+
+        # Rotate such that Ino facet aligns with a Cartesian vector
+        current = self.twin_form.facets[0].normal + self.twin_form.facets[1].normal
+        assert abs(current[2]) < 1e-5
+        target = (0, -1, 0)
+        angle = get_angle(current, target)
+        R = get_rotation_matrix(angle, [0, 0, 1])
+        self.rotate_particle(R)
+
+        # Back up the vertices in a separate list
+        # (that list is useful if creating an Atoms object)
+        for facet in self._yield_facets():
+            facet.single_grain_vertices = facet.vertices.copy()
+
+        # Strain the particle to fill space
+        for facet in self._yield_facets():
+            for i in range(len(facet.vertices)):
+                facet.vertices[i][0] = facet.vertices[i][0] * get_decahedral_scale_factor()
+
+        # Make five grains
+        rotations = []
+        for i in range(1, 5):
+            rotations.append(get_rotation_matrix(i * 2 * np.pi / 5, [0, 0, 1]))
+        self._duplicate_particle(rotations)
+
+        self._ngrains = 1
+
+    @property
+    def fivefold_axis_vector(self):
+        """
+        Returns a vector pointing in the
+        direction of the five-fold axis.
+        """
+        twins = self.twin_form.facets
+        v = np.cross(twins[0].normal,
+                     twins[1].normal)
+        # Normalize
+        v /= np.linalg.norm(v)
+        return v
+
+    @property
+    def atoms(self):
+        """
+        Returns an ASE Atoms object
+        """
+        atoms = self._get_atoms()
+
+        # We delete one atomic layer on a twin facet because we will
+        # get it back when we make five grains.
+        # But we need to save the atoms on the five-fold axis.
+        # Begin with identifying the maximum projection on one of the
+        # twin facets.
+        max_projection = -1e9
+        twin_direction = self.twin_form.facets[0].normal
+        for atom in atoms:
+            projection = np.dot(twin_direction, atom.position)
+            if projection > max_projection:
+                max_projection = projection
+        # Now delete all atoms that are
+        # close to the maximum projection
+        fivefold_atoms = Atoms()
+        twin_indices = []
+        for atom in atoms:
+            projection = np.dot(twin_direction, atom.position)
+            if abs(projection - max_projection) < 1e-5:
+                twin_indices.append(atom.index)
+                if abs(atom.position[0]) < 1e-5 and abs(atom.position[1]) < 1e-5:
+                    fivefold_atoms.append(atom)
+        del atoms[twin_indices]
+
+        # Increase the distance from the x=0 plane by 1.8 % for each atom
+        for atom in atoms:
+            atom.position[0] = atom.position[0] * get_decahedral_scale_factor()
+
+        # Make five grains
+        rotations = []
+        for i in range(1, 5):
+            rotations.append(get_rotation_matrix(i * 2 * np.pi / 5, [0, 0, 1]))
+        new_positions = []
+        for R in rotations:
+            for atom in atoms:
+                new_positions.append(np.dot(R, atom.position))
+        atoms += Atoms('{}{}'.format(self.primitive_structure[0].symbol,
+                                     len(new_positions)),
+                       positions=new_positions)
+        atoms += fivefold_atoms
+
+        return atoms
+
+
+def get_decahedral_scale_factor():
+    return np.sqrt(10 - 4 * np.sqrt(5))

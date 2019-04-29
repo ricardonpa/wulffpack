@@ -1,0 +1,40 @@
+WulffPack
+=========
+
+**WulffPack** is a tool for making Wulff constructions, typically for
+minimizing the energy of nanoparticles. **WulffPack** constructs both
+continuum models and atomistic structures for further modeling with,
+e.g., molecular dynamics or electronic structure methods.
+
+.. code-block:: python
+   
+    surface_energies = {(1, 1, 1): 1.0, (1, 0, 0): 1.2}
+    particle = SingleCrystal(surface_energies)
+    particle.show()
+    write('atoms.xyz', particle)
+
+
+Installation
+------------
+
+# TODO It cannot yet
+
+In the most simple case, **WulffPack** can be installed using pip as follows::
+
+    pip3 install wulffpack --user
+
+or alternatively::
+
+    python3 -m pip install wulffpack --user
+
+
+**WulffPack** is based on Python3 and invokes functionality from other Python
+libraries including
+`ase <https://wiki.fysik.dtu.dk/ase>`_,
+`spglib <https://atztogo.github.io/spglib/>`_.
+
+
+Credits
+-------
+
+* J. Magnus Rahm

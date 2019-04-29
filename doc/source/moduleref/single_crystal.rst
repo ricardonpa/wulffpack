@@ -1,13 +1,12 @@
-Single crystal
-==============
+Single crystalline particle
+===========================
 
 .. module:: wulffpack
 
 .. index::
    single: Class reference; SingleCrystal
 
-SingleCrystal
--------------
-
 .. autoclass:: SingleCrystal
     :members:
+    :undoc-members:
+    :inherited-members:

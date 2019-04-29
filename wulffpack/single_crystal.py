@@ -1,5 +1,5 @@
-from .core.nanoparticle import (Nanoparticle,
-                                _get_primitive_with_symmetries,
+from .core import Nanoparticle
+from .core.nanoparticle import (_get_primitive_with_symmetries,
                                 _setup_forms)
 from ase import Atoms
 from ase.build import bulk
@@ -28,8 +28,8 @@ class SingleCrystal(Nanoparticle):
 
     Example
     -------
-    The following example demonstrates illustrate some possible uses
-    of a `SingleCrystal` object::
+    The following example illustrates some possible uses of a 
+    `SingleCrystal` object::
 
         from wulffpack import SingleCrystal
         from ase.build import bulk
@@ -39,7 +39,7 @@ class SingleCrystal(Nanoparticle):
         prim = bulk('W', a=3.16, crystalstructure='bcc')
         particle = SingleCrystal(surface_energies, prim)
         particle.show()
-        write('single_crystal.xyz', particle) # Writes atomic structure
+        write('single_crystal.xyz', particle.atoms) # Writes atomic structure to file
 
     """
 

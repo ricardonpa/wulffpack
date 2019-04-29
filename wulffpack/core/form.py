@@ -27,16 +27,20 @@ class Form():
         know what its form would be had not the symmetry been
         broken. This attribute contains the Miller indices for
         a representative of such a form.
+    tag
+        Can be used to mark a form as, e.g., a twin form
     """
 
     def __init__(self, miller_indices: tuple,
                  energy: float,
                  reciprocal_cell: np.ndarray,
                  symmetries: List[np.ndarray],
-                 parent_miller_indices: tuple):
+                 parent_miller_indices: tuple,
+                 tag: str = None):
         self.miller_indices = miller_indices
         self.energy = energy
         self.parent_miller_indices = parent_miller_indices
+        self.tag = tag
 
         # Create all facets belonging to this form
         self.facets = []

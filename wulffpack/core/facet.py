@@ -5,7 +5,9 @@ from .geometry import get_angle, get_tetrahedral_volume
 
 class Facet(object):
     """
-    A `Facet` carries information about a particular facet.
+    A `Facet` carries information about a particular facet, i.e.,
+    only one facet out of potentially several that are equivalent
+    by symmetry.
 
     Parameters
     ----------

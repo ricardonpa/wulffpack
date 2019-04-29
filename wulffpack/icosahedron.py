@@ -1,3 +1,4 @@
+from typing import Dict
 import numpy as np
 from ase import Atoms
 from ase.build import bulk
@@ -11,22 +12,57 @@ from .core.geometry import (get_angle,
 
 class Icosahedron(Nanoparticle):
     """
-    Construct an icosahedron.
+    An `Icosahedron` object is a generalized Wulff construction
+    of a icosahedral particle.
+
+    Parameters
+    ----------
+    surface_energies
+        A dictionary with surface energies, where keys are
+        Miller indices and values surface energies (per area)
+        in a unit of choice, such as J/m^2.
+    twin_energy
+        Energy per area for twin boundaries.
+    natoms
+        Together with `primitive_structure`, this parameter
+        defines the volume of the particle. If an atomic structure
+        is requested, the number of atoms will as closely as possible
+        match this value.
+    lattice_paramter
+        Lattice parameter (side length of the conventional cubic FCC cell).
+    chemical_symbol
+        The chemical symbol to be used if atomic structure is returned.
+    complete
+        If False, create only one of the twenty tetrahedra.
+
+    Example
+    -------
+    The following example illustrates some possible uses of an
+    `Icosahedron` object::
+
+        from wulffpack import Icosahedron
+        from ase.io import write
+
+        surface_energies = {(1, 1, 1): 1.0, (1, 1, 0): 1.14}
+        particle = Icosahedron(surface_energies, twin_energy=0.05)
+        particle.show()
+        write('icosahedron.xyz', particle.atoms) # Writes atomic structure
+
     """
 
-    def __init__(self, surface_energies,
-                 natoms=1000,
-                 lattice_parameter=4.0,
-                 chemical_symbol='Au', complete=True):
-
-        if 'twin' not in surface_energies:
-            raise ValueError("surface_energies must include a twin boundary "
-                             "energy (with key 'twin')")
+    def __init__(self,
+                 surface_energies: Dict[tuple, float],
+                 twin_energy: float,
+                 natoms: int = 1000,
+                 lattice_parameter: float = 4.0,
+                 chemical_symbol: str = 'Au',
+                 complete: bool = True):
 
         prim = bulk(chemical_symbol, crystalstructure='fcc', a=lattice_parameter)
         prim, cubic_symmetries = _get_primitive_with_symmetries(prim)
 
         symmetries = break_symmetry(cubic_symmetries, [(1, 1, 1)])
+        surface_energies['twin'] = twin_energy
 
         forms = _setup_forms(surface_energies,
                              prim.cell,
@@ -52,7 +88,7 @@ class Icosahedron(Nanoparticle):
 
         # Translate such that tip of the tetrahedron is in the origin
         min_proj = 1e12
-        for vertex in self.twin_form.facets[0].vertices:
+        for vertex in self._twin_form.facets[0].vertices:
             proj = np.dot(vertex, (1, 1, 1))
             if proj < min_proj:
                 min_proj = proj
@@ -90,7 +126,7 @@ class Icosahedron(Nanoparticle):
         # Handle fivefold axes and twin faces separately
         # (they will be duplicated otherwise)
         max_projections_twin = [-1e9, -1e9, -1e9]
-        twin_normals = [self.twin_form.facets[i].normal for i in range(3)]
+        twin_normals = [self._twin_form.facets[i].normal for i in range(3)]
 
         # Find max projections onto twin directions
         for atom in atoms:
@@ -178,7 +214,7 @@ class Icosahedron(Nanoparticle):
         # Identify two fivefold axes as the two vertices which
         # are the furthest away from (1, 1, 1) (which is
         # in the middle of the face)
-        vertices = np.array(self.twin_form.facets[0].vertices)
+        vertices = np.array(self._twin_form.facets[0].vertices)
         for i, vertex in enumerate(vertices):
             if np.allclose(vertex, [0, 0, 0]):
                 vertices = np.delete(vertices, i, 0)
@@ -192,7 +228,7 @@ class Icosahedron(Nanoparticle):
         # Identify two fivefold axes as the two vertices which
         # are the furthest away from (1, 1, 1) (which is
         # in the middle of the face)
-        vertices = np.array(self.twin_form.facets[0].vertices)
+        vertices = np.array(self._twin_form.facets[0].vertices)
         for i, vertex in enumerate(vertices):
             if np.allclose(vertex, [0, 0, 0]):
                 vertices = np.delete(vertices, i, 0)

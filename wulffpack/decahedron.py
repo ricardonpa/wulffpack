@@ -1,9 +1,10 @@
+from typing import Dict
 import numpy as np
 from ase import Atoms
 from ase.build import bulk
-from .core.nanoparticle import (Nanoparticle,
-                                _setup_forms,
-                                _get_primitive_with_symmetries)
+from .core import Nanoparticle
+from .core.nanoparticle import (_get_primitive_with_symmetries,
+                                _setup_forms)
 from .core.geometry import (get_angle,
                             get_rotation_matrix,
                             break_symmetry)
@@ -11,17 +12,51 @@ from .core.geometry import (get_angle,
 
 class Decahedron(Nanoparticle):
     """
-    Construct a particle with decahedral symmetry.
+    A `Decahedron` object is a generalized Wulff construction
+    of a decahedral particle.
+
+    Parameters
+    ----------
+    surface_energies
+        A dictionary with surface energies, where keys are
+        Miller indices and values surface energies (per area)
+        in a unit of choice, such as J/m^2.
+    twin_energy
+        Energy per area for twin boundaries
+    natoms
+        Together with `primitive_structure`, this parameter
+        defines the volume of the particle. If an atomic structure
+        is requested, the number of atoms will as closely as possible
+        match this value.
+    lattice_paramter
+        Lattice parameter (side length of the conventional cubic FCC cell).
+    chemical_symbol
+        The chemical symbol to be used if atomic structure is returned.
+    complete
+        If False, create only a fifth of the decahedron.
+
+    Example
+    -------
+    The following example illustrates some possible uses of a 
+    `Decahedron` object::
+
+        from wulffpack import Decahedron
+        from ase.io import write
+
+        surface_energies = {(1, 1, 1): 1.0, (1, 0, 0): 1.14}
+        particle = Decahedron(surface_energies, twin_energy=0.05)
+        particle.show()
+        write('decahedron.xyz', particle.atoms) # Writes atomic structure
+
     """
 
-    def __init__(self, surface_energies,
-                 natoms=1000,
-                 lattice_parameter=4.0,
-                 chemical_symbol='Au', complete=True):
-
-        if 'twin' not in surface_energies:
-            raise ValueError("surface_energies must include a twin boundary "
-                             "energy (with key 'twin')")
+    def __init__(self,
+                 surface_energies: Dict[tuple, float],
+                 twin_energy: float,
+                 natoms: int = 1000,
+                 lattice_parameter: float = 4.0,
+                 chemical_symbol: str = 'Au',
+                 complete: bool = True):
 
         prim = bulk(chemical_symbol, crystalstructure='fcc', a=lattice_parameter)
         prim, cubic_symmetries = _get_primitive_with_symmetries(prim)
@@ -31,6 +66,7 @@ class Decahedron(Nanoparticle):
         inversion = [False, True]
         symmetries = break_symmetry(cubic_symmetries, symmetry_axes, inversion)
 
+        surface_energies['twin'] = twin_energy
         forms = _setup_forms(surface_energies,
                              prim.cell,
                              symmetries,
@@ -41,7 +77,7 @@ class Decahedron(Nanoparticle):
                          primitive_structure=prim,
                          natoms=natoms,
                          ngrains=5,
-                         volume_scale=get_decahedral_scale_factor()**2)
+                         volume_scale=_get_decahedral_scale_factor()**2)
 
         if complete:
             self._complete_decahedron()
@@ -64,7 +100,7 @@ class Decahedron(Nanoparticle):
         # Dangerous to use max and min in z because the particle
         # may be truncated such that are several with the same value.
         # Instead check which vertices are furthest away from the Ino face.
-        vertices = np.array(self.twin_form.facets[0].vertices)
+        vertices = np.array(self._twin_form.facets[0].vertices)
         # hard code because there may not be an Ino facet...
         direction = np.array([1, 1, 0])
         projections = [np.dot(v, direction) for v in vertices]
@@ -80,7 +116,7 @@ class Decahedron(Nanoparticle):
         self.translate_particle(translation)
 
         # Rotate such that Ino facet aligns with a Cartesian vector
-        current = self.twin_form.facets[0].normal + self.twin_form.facets[1].normal
+        current = self._twin_form.facets[0].normal + self._twin_form.facets[1].normal
         assert abs(current[2]) < 1e-5
         target = (0, -1, 0)
         angle = get_angle(current, target)
@@ -95,7 +131,7 @@ class Decahedron(Nanoparticle):
         # Strain the particle to fill space
         for facet in self._yield_facets():
             for i in range(len(facet.vertices)):
-                facet.vertices[i][0] = facet.vertices[i][0] * get_decahedral_scale_factor()
+                facet.vertices[i][0] = facet.vertices[i][0] * _get_decahedral_scale_factor()
 
         # Make five grains
         rotations = []
@@ -111,7 +147,7 @@ class Decahedron(Nanoparticle):
         Returns a vector pointing in the
         direction of the five-fold axis.
         """
-        twins = self.twin_form.facets
+        twins = self._twin_form.facets
         v = np.cross(twins[0].normal,
                      twins[1].normal)
         # Normalize
@@ -131,7 +167,7 @@ class Decahedron(Nanoparticle):
         # Begin with identifying the maximum projection on one of the
         # twin facets.
         max_projection = -1e9
-        twin_direction = self.twin_form.facets[0].normal
+        twin_direction = self._twin_form.facets[0].normal
         for atom in atoms:
             projection = np.dot(twin_direction, atom.position)
             if projection > max_projection:
@@ -150,7 +186,7 @@ class Decahedron(Nanoparticle):
 
         # Increase the distance from the x=0 plane by 1.8 % for each atom
         for atom in atoms:
-            atom.position[0] = atom.position[0] * get_decahedral_scale_factor()
+            atom.position[0] = atom.position[0] * _get_decahedral_scale_factor()
 
         # Make five grains
         rotations = []
@@ -168,5 +204,5 @@ class Decahedron(Nanoparticle):
         return atoms
 
 
-def get_decahedral_scale_factor():
+def _get_decahedral_scale_factor():
     return np.sqrt(10 - 4 * np.sqrt(5))

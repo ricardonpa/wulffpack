@@ -10,52 +10,54 @@ from .form import Form
 
 
 class Nanoparticle():
+    """
+    Base class for Wulff constructions, useful for systems of
+    (almost) any symmetry.
 
+    The Wulff construction proceeds in 5 steps:
+
+    1. The intersections between all inequivalent sets of three
+       facets are then identified. Intersections whose projections
+       on any facet is larger than the surface energy of that facet
+       are discarded. All other intersections are saved in a list
+       in the corresponding `Facet` object. For efficiency, not
+       all triplets of three planes are checked, but symmetry is
+       exploited as to reduce the number of intersections that
+       are checked.
+    2. Facets without intersections are discarded.
+    3. Intersections that are exactly midway between to other
+       intersections are removed (that may for example occur
+       in the Winterbottom constrution).
+    4. Coordinates are scaled such that the volume of the particle
+       is correct.
+
+    Parameters
+    ----------
+    forms
+        List of forms belonging to the system at hand
+    primitive_structure
+        The structural unit implicitly carrying information about
+        basis vectors etc. For cubic material, the conventional
+        unit cell is preferred over the primitive one.
+    natoms
+        Used as a target number of atoms if an atomistic structure
+        is requested. Together with `primitive_structure`, `natoms`
+        also defines the volume of the particle.
+    ngrains
+        If only a part of a complete particle is to be constructed,
+        for example a fifth of a decahedron, this should be reflected
+        by this parameter.
+    volume_scale
+        Decahedral and icosahedral particle need to be strained to
+        fill space. With this parameter, the volume is scaled such
+        that the volume of the particle is correct *after* this
+        straining.
+    """
     def __init__(self, forms: List[Form],
                  primitive_structure: Atoms,
                  natoms: int,
                  ngrains: int = 1,
                  volume_scale: int = 1.0):
-        """
-        Base class for Wulff constructions, useful for systems of
-        (almost) any symmetry.
-
-        The Wulff construction proceeds in 5 steps:
-
-        1. The intersections between all inequivalent sets of three
-           facets are then identified. Intersections whose projections
-           on any facet is larger than the surface energy of that facet
-           are discarded. All other intersections are saved in a list
-           in the corresponding `Facet` object. For efficiency, not
-           all triplets of three planes are checked, but symmetry is
-           exploited as to reduce the number of intersections that
-           are checked.
-        2. Facets without intersections are discarded.
-        3. Intersections that are exactly midway between to other
-           intersections are removed (that may for example occur
-           in the Winterbottom constrution).
-        4. Coordinates are scaled such that the volume of the particle
-           is correct.
-
-        Parameters
-        ----------
-        forms
-            List of forms belonging to the system at hand
-        primitive_structure
-            The structural unit implicitly carrying information about
-            basis vectors etc. For cubic material, the conventional
-            unit cell is preferred over the primitive one.
-        natoms
-            Used as a target number of atoms if an atomistic structure
-            is requested. Together with `primitive_structure`, `natoms`
-            also defines the volume of the particle.
-        ngrains
-        volume_scale
-            Decahedral and icosahedral particle need to be strained to
-            fill space. With this parameter, the volume is scaled such
-            that the volume of the particle is correct *after* this
-            straining.
-        """
         self.natoms = natoms
         self._ngrains = ngrains
         self.volume = self.natoms * primitive_structure.get_volume() / len(primitive_structure)
@@ -133,14 +135,14 @@ class Nanoparticle():
         return self._ngrains * E
 
     @property
-    def twin_form(self) -> Form:
+    def _twin_form(self) -> Form:
         """Returns the twin form if there is one, otherwise None."""
         for form in self.forms:
             if form.parent_miller_indices == 'twin':
                 return form
         return None
 
-    def make_plot(self, ax, alpha=0.85, linewidth=0.8, colors=None):
+    def make_plot(self, ax, alpha: float = 0.85, linewidth: float = 0.8, colors=None):
         """
         Plot a particle in an axis object. This function can be used to
         make customized plots of particles.
@@ -291,6 +293,7 @@ class Nanoparticle():
             example `{(1, 1, 1): '#FF0000'}`
         """
         import matplotlib.pyplot as plt
+        from mpl_toolkits.mplot3d import Axes3D
         fig = plt.figure()
         ax = fig.add_subplot(111, projection='3d')
         self.make_plot(ax, alpha=alpha, linewidth=linewidth, colors=colors)
@@ -320,7 +323,7 @@ class Nanoparticle():
         return self._ngrains * area
 
     @property
-    def facet_proportions(self) -> Dict:
+    def facet_proportions(self) -> Dict[tuple, float]:
         """
         Returns a dict specifying fraction of each form
         (not including twin boundaries).
@@ -353,7 +356,7 @@ class Nanoparticle():
             if form.parent_miller_indices == form_target:
                 return form.area
 
-    def _duplicate_particle(self, symmetries) -> None:
+    def _duplicate_particle(self, symmetries):
         """
         Duplicate the particle by applying symmetry operations.
 
@@ -379,7 +382,7 @@ class Nanoparticle():
             for facet in new_facets:
                 form.facets.append(facet)
 
-    def translate_particle(self, translation) -> None:
+    def translate_particle(self, translation):
         """
         Translate the particle.
 
@@ -392,7 +395,7 @@ class Nanoparticle():
             for i, vertex in enumerate(facet.vertices):
                 facet.vertices[i] = vertex - translation
 
-    def rotate_particle(self, rotation) -> None:
+    def rotate_particle(self, rotation):
         """
         Rotate the particle.
 

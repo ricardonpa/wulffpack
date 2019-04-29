@@ -31,3 +31,5 @@ NOTES*
 *.png
 *.eps
 *.so
+
+.DS_Store

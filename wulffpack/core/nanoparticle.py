@@ -125,16 +125,6 @@ class Nanoparticle():
                 facet.vertices[i] = scale * vertex
 
     @property
-    def surface_energy(self) -> float:
-        """
-        The total surface energy of the particle.
-        """
-        E = 0
-        for form in self.forms:
-            E += form.surface_energy
-        return self._ngrains * E
-
-    @property
     def _twin_form(self) -> Form:
         """Returns the twin form if there is one, otherwise None."""
         for form in self.forms:
@@ -191,8 +181,13 @@ class Nanoparticle():
         if colors is None:
             colors = {}
         else:
-            colors = {tuple(sorted([abs(i) for i in form])): color
-                      for form, color in colors.items()}
+            new_colors = {}
+            for form, color in colors.items():
+                if isinstance(form, tuple):
+                    new_colors[tuple(sorted([abs(i) for i in form]))] = color
+                else:
+                    new_colors[form] = color
+            colors = new_colors
 
         default_colors = ['#4f81f1',
                           '#f8c73b',
@@ -321,6 +316,16 @@ class Nanoparticle():
             if form.parent_miller_indices != 'twin':
                 area += form.area
         return self._ngrains * area
+
+    @property
+    def surface_energy(self) -> float:
+        """
+        The total surface energy of the particle (including twin boundaries).
+        """
+        E = 0
+        for form in self.forms:
+            E += form.surface_energy
+        return self._ngrains * E
 
     @property
     def facet_proportions(self) -> Dict[tuple, float]:

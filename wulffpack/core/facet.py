@@ -39,14 +39,16 @@ class Facet(object):
         """
         Add a vertex to the list of vertices. This function checks
         that there is not already such a vertex, to ensure that
-        no vertex is duplicated.
+        no vertex is duplicated. It is also checked that the vertex
+        lies in the expected plane (as defined by the first vertex and
+        the surface normal).
 
         Parameters
         ----------
         vertex
             The vertex in Cartesian coordinates
         tol
-            Tolerance for comparison with previously added vertices
+            Numerical tolerance
         """
         # Need to check that the vertex is not already added
         # (relevant if more than three planes cross at the
@@ -54,6 +56,11 @@ class Facet(object):
         for comp_vertex in self.vertices:
             if np.linalg.norm(vertex - comp_vertex) < tol:
                 return None
+        # Check that it is in the right plane
+        if len(self.vertices) > 0:
+            if abs(np.dot(vertex, self.normal) - self.distance_from_origin) > tol:
+                raise ValueError('Vertex {} does not lie in the same plane '
+                                 'as previously added vertices.'.format(vertex))
         self.vertices.append(vertex)
 
     @property
@@ -86,10 +93,11 @@ class Facet(object):
                     d1 = np.linalg.norm(v1)
                     d2 = np.linalg.norm(v2)
                     d3 = np.linalg.norm(v3)
-                    _, indices = zip(*sorted(zip([d1, d2, d3], list(range(3)))))
+                    _, indices = zip(
+                        *sorted(zip([d1, d2, d3], list(range(3)))))
                     to_pop.append([k, j, i][indices[-1]])
         for i in reversed(sorted(set(to_pop))):
-            self.vertices = np.delete(self.vertices, i, axis=0)
+            self.vertices.pop(i)
 
     @property
     def face_as_triangles(self) -> List[np.ndarray]:
@@ -164,7 +172,8 @@ class Facet(object):
                 if current_vertex_index in pair:
                     for new_vertex_index in pair:
                         if new_vertex_index != current_vertex_index:
-                            ordered_vertices.append(self.vertices[new_vertex_index])
+                            ordered_vertices.append(
+                                self.vertices[new_vertex_index])
                             break
                     best_pairs.pop(pair_index)
                     current_vertex_index = new_vertex_index
@@ -187,7 +196,7 @@ class Facet(object):
         """Returns the total surface energy of the facet."""
         return self.area * self.energy
 
-    def get_volume(self, origin: Union[List, tuple] = (0, 0, 0)) -> float:
+    def get_volume(self, origin: Union[List, tuple]=(0, 0, 0)) -> float:
         """
         Calculate the volume formed by the pyramid having the face as
         its base and the specified origin as its tip.

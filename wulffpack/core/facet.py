@@ -100,39 +100,6 @@ class Facet(object):
             self.vertices.pop(i)
 
     @property
-    def face_as_triangles(self) -> List[np.ndarray]:
-        """
-        Given N 3D coordinates, ABCD...N, split them into triangles
-        that do not overlap. Two of the vertices of each triangle
-        will be vertices of the face, the third vertex will be
-        the origin.
-        """
-        vertices = self.ordered_vertices
-        nvertices = len(vertices)
-        center = np.mean(vertices, axis=0)  # Mid point
-
-        # Standardize order because some applications
-        # (such as threejs) expect that
-        normal = np.cross(vertices[1] - center,
-                          vertices[0] - center)
-        reverse = (np.dot(normal, self.normal) > 0)
-
-        # Construct all triangles
-        triangles = []
-        for i in range(0, len(vertices)):
-            if reverse:
-                triangle = [center,
-                            vertices[(i + 1) % nvertices],
-                            vertices[i]]
-            else:
-                triangle = [center,
-                            vertices[i],
-                            vertices[(i + 1) % nvertices]]
-            triangles.append(triangle)
-        assert len(triangles) == len(vertices)
-        return triangles
-
-    @property
     def ordered_vertices(self) -> List[np.ndarray]:
         """
         Returns the vertices ordered such that they enclose a polygon.
@@ -182,6 +149,39 @@ class Facet(object):
         return ordered_vertices
 
     @property
+    def face_as_triangles(self) -> List[List[np.ndarray]]:
+        """
+        Given N 3D coordinates, ABCD...N, split them into triangles
+        that do not overlap. Two of the vertices of each triangle
+        will be vertices of the face, the third vertex will be
+        the origin.
+        """
+        vertices = self.ordered_vertices[:-1]
+        nvertices = len(vertices)
+        center = np.mean(vertices, axis=0)  # Mid point
+
+        # Standardize order because some applications
+        # (such as threejs) expect that
+        normal = np.cross(vertices[1] - center,
+                          vertices[0] - center)
+        reverse = (np.dot(normal, self.normal) > 0)
+
+        # Construct all triangles
+        triangles = []
+        for i in range(0, len(vertices)):
+            if reverse:
+                triangle = [center,
+                            vertices[(i + 1) % nvertices],
+                            vertices[i]]
+            else:
+                triangle = [center,
+                            vertices[i],
+                            vertices[(i + 1) % nvertices]]
+            triangles.append(triangle)
+        assert len(triangles) == len(vertices)
+        return triangles
+
+    @property
     def area(self) -> float:
         """Returns the total area of the facet."""
         area = 0
@@ -189,7 +189,7 @@ class Facet(object):
             v1 = triangle[1] - triangle[0]
             v2 = triangle[2] - triangle[0]
             area += np.linalg.norm(np.cross(v1, v2))
-        return area
+        return area / 2
 
     @property
     def surface_energy(self) -> float:
@@ -215,5 +215,4 @@ class Facet(object):
         volume = 0
         for triangle in self.face_as_triangles:
             volume += get_tetrahedral_volume(triangle, origin)
-
         return volume

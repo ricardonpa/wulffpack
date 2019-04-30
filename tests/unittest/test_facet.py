@@ -33,7 +33,7 @@ class TestFacet(unittest.TestCase):
                            self.symmetry, self.original_grain)
 
     def test_init(self):
-        """Tests that initialization of tested class work."""
+        """Tests that initialization of tested class works."""
         facet = Facet(self.normal, self.energy,
                       self.symmetry, self.original_grain)
         self.assertIsInstance(facet, Facet)

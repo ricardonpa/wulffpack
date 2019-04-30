@@ -48,7 +48,7 @@ class Form():
         normal = np.dot(reciprocal_cell.T, self.miller_indices)
         for R in symmetries:
             new_normal = tuple(np.dot(R, normal))
-            array_index = where_is_array_in_arrays(new_normal, used_normals)
+            array_index = _where_is_array_in_arrays(new_normal, used_normals)
             if array_index == -1:
                 # Then we found a new facet
                 self.facets.append(Facet(normal=new_normal,
@@ -80,7 +80,7 @@ class Form():
         return len(self.facets) * self.facets[0].get_volume()
 
 
-def where_is_array_in_arrays(array: np.ndarray, arrays: List[np.ndarray]) -> int:
+def _where_is_array_in_arrays(array: np.ndarray, arrays: List[np.ndarray]) -> int:
     """
     Returns the index of an array in a list of arrays.
 

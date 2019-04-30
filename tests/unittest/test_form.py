@@ -2,12 +2,115 @@
 
 import unittest
 
+import numpy as np
 from ase.build import bulk
 from wulffpack.core import Form
+from wulffpack.core.form import _where_is_array_in_arrays
+
 
 class TestForm(unittest.TestCase):
     """Test of class Form"""
 
     def __init__(self, *args, **kwargs):
         super(TestForm, self).__init__(*args, **kwargs)
-        self.natoms = 300
+        self.miller_indices = (1, 1, -1)
+        self.energy = 3.14
+        self.parent_miller_indices = (1, 1, 1)
+        self.tag = 'test-tag'
+        self.reciprocal_cell = np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
+        self.symmetries = [np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1]]),
+                           np.array([[-1, 0, 0], [0, -1, 0], [0, 0, -1]]),
+                           np.array([[0, -1, 0], [-1, 0, 0], [0, 0, -1]])]
+
+        self.vertices = []
+        self.vertices.append(np.array([3.0, -1.2, -1.2]))
+        self.vertices.append(np.array([3.0, 1.2, 1.2]))
+        self.vertices.append(np.array([0.0, 4.7, 1.7]))
+
+    def shortDescription(self):
+        """Silences unittest from printing the docstrings in test cases."""
+        return None
+
+    def setUp(self):
+        """Setup before each test."""
+        self.form = Form(self.miller_indices, self.energy,
+                         self.reciprocal_cell, self.symmetries,
+                         self.parent_miller_indices,
+                         self.tag)
+
+    def test_init(self):
+        """Tests that initialization of tested class works."""
+        form = Form(self.miller_indices, self.energy,
+                    self.reciprocal_cell, self.symmetries,
+                    self.parent_miller_indices,
+                    self.tag)
+        self.assertIsInstance(form, Form)
+        self.assertEqual(form.miller_indices, self.miller_indices)
+        self.assertEqual(form.parent_miller_indices,
+                         self.parent_miller_indices)
+        self.assertEqual(form.energy, self.energy)
+        self.assertEqual(form.tag, self.tag)
+
+        # Test that the right facets were created
+        self.assertEqual(len(form.facets), 2)
+        target_normal = np.array([0.57735027, 0.57735027, -0.57735027])
+        self.assertTrue(np.allclose(form.facets[0].normal, target_normal))
+        target_normal *= -1
+        self.assertTrue(np.allclose(form.facets[1].normal, target_normal))
+
+        # Test that the right symmetries were saved in those facets
+        symmetries = self.form.facets[0].symmetries
+        self.assertEqual(len(symmetries), 1)
+        self.assertTrue(np.allclose(symmetries[0], self.symmetries[0]))
+
+        symmetries = self.form.facets[1].symmetries
+        self.assertEqual(len(symmetries), 2)
+        self.assertTrue(np.allclose(symmetries[0], self.symmetries[1]))
+        self.assertTrue(np.allclose(symmetries[1], self.symmetries[2]))
+
+    def test_area(self):
+        """Tests area property"""
+        for vertex in self.vertices:
+            self.form.facets[0].add_vertex(vertex)
+
+        # Target area (divide by two but then multiply by two because two
+        # facets)
+        target = np.linalg.norm(np.cross(self.vertices[2] - self.vertices[0],
+                                         self.vertices[1] - self.vertices[0]))
+
+        self.assertAlmostEqual(self.form.area, target)
+
+    def test_surface_energy(self):
+        """Tests surface energy property"""
+        for vertex in self.vertices:
+            self.form.facets[0].add_vertex(vertex)
+
+        # Target area (divide by two but then multiply by two because two
+        # facets)
+        target = np.linalg.norm(np.cross(self.vertices[2] - self.vertices[0],
+                                         self.vertices[1] - self.vertices[0]))
+        target *= self.energy
+
+        self.assertAlmostEqual(self.form.surface_energy, target)
+
+    def test_volume(self):
+        """Tests volume property"""
+        for vertex in self.vertices:
+            self.form.facets[0].add_vertex(vertex)
+
+        # Target area (divide by two but then multiply by two because two
+        # facets)
+        area = np.linalg.norm(np.cross(self.vertices[2] - self.vertices[0],
+                                       self.vertices[1] - self.vertices[0]))
+        normal = np.array([0.57735027, 0.57735027, -0.57735027])
+        height = np.dot(self.vertices[0], normal)
+
+        self.assertAlmostEqual(self.form.volume, area * height / 3)
+
+    def test_where_is_array_in_array(self):
+        """Tests search for array in list of arrays"""
+        arrays = [np.array([0.2, 0.1, 0.2]),
+                  np.array([0.3, 0.0, -1.0]),
+                  np.array([0.0, 0.1, 0.2])]
+        self.assertEqual(_where_is_array_in_arrays(np.array([0.3, 0.0, -1.0]), arrays), 1)
+        self.assertEqual(_where_is_array_in_arrays(np.array([0.5, 0.5, -0.5]), arrays), -1)

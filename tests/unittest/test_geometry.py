@@ -5,14 +5,14 @@ import unittest
 import numpy as np
 from ase.build import bulk
 from ase import Atoms
-from wulffpack.core import (Nanoparticle,
-                            Form,
-                            Facet)
-from wulffpack.core.geometry import (get_primitive_with_symmetries,
+from wulffpack.core.geometry import (get_tetrahedral_volume,
+                                     get_angle,
+                                     get_vertex,
+                                     get_rotation_matrix,
+                                     break_symmetry,
+                                     get_primitive_with_symmetries,
                                      is_array_in_arrays,
                                      where_is_array_in_arrays)
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 
 
 class TestGeometry(unittest.TestCase):
@@ -22,6 +22,89 @@ class TestGeometry(unittest.TestCase):
         """Silences unittest from printing the docstrings in test cases."""
         return None
 
+    def test_get_tetrahedral_volume(self):
+        """Tests calculation of volume from four vertices"""
+        triangle = [np.array([3., 0., 0.]),
+                    np.array([0., 3., 0.]),
+                    np.array([0., 0., 3.])]
+        origin = np.array([0., 0., 0.])
+        volume = get_tetrahedral_volume(triangle, origin=origin)
+        self.assertAlmostEqual(volume, 3**3 / 6)
+
+        with self.assertRaises(ValueError) as cm:
+            get_tetrahedral_volume(triangle[:2], origin=origin)
+        self.assertIn('must contain three coordinates', str(cm.exception))
+
+    def test_get_angle(self):
+        """Tests angle calculation functionality"""
+        v1 = (1., 0., 0.)
+        v2 = (1., 0., 0.)
+        self.assertAlmostEqual(get_angle(v1, v2), 0.0)
+
+        v1 = (-1., 0., 0.)
+        v2 = (1., 0., 0.)
+        self.assertAlmostEqual(get_angle(v1, v2), np.pi)
+
+    def test_get_vertex(self):
+        """Tests calculation of intersection between three planes"""
+        v1 = [1., 0., 0.]
+        v2 = [0., 1., 0.]
+        v3 = [0., 0., 1.]
+        b = np.array([2., 3., -5.])
+        self.assertTrue(np.allclose(get_vertex(v1, v2, v3, b), b))
+
+        b = np.array([2., 3., -5.])
+        self.assertTrue(np.allclose(get_vertex(v3, v2, v1, b), np.array(list(reversed(b)))))
+
+    def test_get_rotation_matrix(self):
+        """Tests calculation of rotation matrix"""
+        theta = np.pi
+        u = np.array([0., 0., 1.])
+        target = np.array([[-1., 0., 0.],
+                           [0., -1., 0.],
+                           [0., 0., 1.]])
+        retval = get_rotation_matrix(theta, u)
+        self.assertTrue(np.allclose(retval, target))
+
+        theta = np.pi / 3
+        u = np.array([1., 0., 0.])
+        target = np.array([[1., 0., 0.],
+                           [0., 0.5, - 3**0.5 / 2],
+                           [0., 3**0.5 / 2, 0.5]])
+
+        retval = get_rotation_matrix(theta, u)
+        self.assertTrue(np.allclose(retval, target))
+
+    def test_break_symmetry(self):
+        """Tests function that breaks symmetry"""
+        full_symmetry = [np.eye(3), -np.eye(3),
+                         np.array([[-1., 0., 0.], [0., 1., 0.], [0., 0., 1.]])]
+        symmetry_axes = [np.array([1., 0., 0.])]
+        symmetries = break_symmetry(full_symmetry, symmetry_axes)
+        self.assertIsInstance(symmetries, list)
+        self.assertEqual(len(symmetries), 1)
+        self.assertIsInstance(symmetries[0], np.ndarray)
+
+        symmetry_axes = [np.array([1., 1., 1.])]
+        symmetries = break_symmetry(full_symmetry, symmetry_axes)
+        self.assertIsInstance(symmetries, list)
+        self.assertEqual(len(symmetries), 1)
+        self.assertIsInstance(symmetries[0], np.ndarray)
+
+        symmetries = break_symmetry(full_symmetry, symmetry_axes, inversion=[True])
+        self.assertIsInstance(symmetries, list)
+        self.assertEqual(len(symmetries), 2)
+        self.assertIsInstance(symmetries[0], np.ndarray)
+
+        symmetry_axes = [np.array([1., 1., 1.]), np.array([0., 1., 1.])]
+        symmetries = break_symmetry(full_symmetry, symmetry_axes, inversion=[True, False])
+        self.assertIsInstance(symmetries, list)
+        self.assertEqual(len(symmetries), 1)
+        self.assertIsInstance(symmetries[0], np.ndarray)
+
+        with self.assertRaises(ValueError) as cm:
+            break_symmetry(full_symmetry, symmetry_axes, inversion=[True])
+        self.assertIn('must be a list of bools', str(cm.exception))
 
     def test_get_primitive_with_symmetries(self):
         """Tests get primitive with symmetries function"""

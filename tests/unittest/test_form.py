@@ -3,7 +3,6 @@
 import unittest
 
 import numpy as np
-from ase.build import bulk
 from wulffpack.core import Form
 from wulffpack.core.form import setup_forms
 
@@ -118,29 +117,29 @@ class TestForm(unittest.TestCase):
         twin_boundary = (-1, 1, 1)
         interface = (3, 1, 1)
         forms = setup_forms(surface_energies,
-                             cell=cell,
-                             symmetries_restricted=symmetries_restricted,
-                             symmetries_full=symmetries_full)
+                            cell=cell,
+                            symmetries_restricted=symmetries_restricted,
+                            symmetries_full=symmetries_full)
         self.assertEqual(len(forms), 4)
         self.assertIsInstance(forms[0], Form)
         for form in forms:
             self.assertEqual(len(form.facets), 2)
 
         forms = setup_forms(surface_energies,
-                             cell=cell,
-                             symmetries_restricted=symmetries_restricted,
-                             symmetries_full=symmetries_full,
-                             twin_boundary=twin_boundary)
+                            cell=cell,
+                            symmetries_restricted=symmetries_restricted,
+                            symmetries_full=symmetries_full,
+                            twin_boundary=twin_boundary)
         self.assertEqual(len(forms), 5)
         self.assertIsInstance(forms[0], Form)
         for form in forms:
             self.assertEqual(len(form.facets), 2)
 
         forms = setup_forms(surface_energies,
-                             cell=cell,
-                             symmetries_restricted=symmetries_restricted,
-                             symmetries_full=symmetries_full,
-                             interface=interface)
+                            cell=cell,
+                            symmetries_restricted=symmetries_restricted,
+                            symmetries_full=symmetries_full,
+                            interface=interface)
         self.assertEqual(len(forms), 5)
         self.assertIsInstance(forms[0], Form)
         for form in forms:

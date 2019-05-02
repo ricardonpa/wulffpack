@@ -3,7 +3,6 @@
 import unittest
 
 import numpy as np
-from ase.build import bulk
 from wulffpack.core import Facet
 
 

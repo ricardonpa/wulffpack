@@ -22,30 +22,28 @@ def get_tetrahedral_volume(triangle, origin):
     float
         The volume
     """
-    assert len(triangle) == 3
+    if len(triangle) != 3:
+        raise ValueError('triangle argument must contain three coordinates')
     M = np.vstack((triangle, [0, 0, 0]))
     M = np.vstack((M.transpose(), [1, 1, 1, 1]))
     return abs(np.linalg.det(M)) / 6
 
 
-def get_angle(v1, v2, degrees=False, tol=1e-5):
+def get_angle(v1, v2, tol=1e-5):
     cos = np.dot(v1, v2) / (np.linalg.norm(v1) * np.linalg.norm(v2))
     if abs(abs(cos) - 1) < tol:
         if cos < -1.0:
             cos = -1.0
         elif cos > 1.0:
             cos = 1.0
-    theta = np.arccos(cos)
-    if degrees:
-        return 180 * theta / np.pi
-    else:
-        return theta
+    return np.arccos(cos)
 
 
 def get_vertex(v1, v2, v3, b):
     A = np.array([v1, v2, v3])
     vertex = np.linalg.solve(A, b)
     return vertex
+
 
 def get_rotation_matrix(theta, u):
     u /= np.linalg.norm(u)
@@ -61,9 +59,33 @@ def get_rotation_matrix(theta, u):
     R[2, 2] = np.cos(theta) + u[2] * u[2] * (1 - np.cos(theta))
     return R
 
-def break_symmetry(full_symmetry, symmetry_axes, inversion=None):
+
+def break_symmetry(full_symmetry: List[np.ndarray],
+                   symmetry_axes: List[np.ndarray],
+                   inversion: List[bool] = None) -> List[np.ndarray]:
+    """
+    Reduce symmetry elements to only those that do not affect
+    one or more vectors.
+
+    Parameters
+    ----------
+    full_symmetry
+        List of candidate symmetries
+    symmetry_axes
+        Vectors that must remain unchanged by symmetry operation
+    inversion
+        One boolean for each `symmetry_axis`, if True, a symmetry
+        element is kept if it only inverts any or all of the
+        symmetry axes
+    """
     if inversion is None:
         inversion = [False] * len(symmetry_axes)
+    else:
+        if len(inversion) != len(symmetry_axes):
+            raise ValueError('inversion must be a list of bools with '
+                             'the same length as symmetry_axes '
+                             '({} != {})'.format(len(inversion),
+                                                 len(symmetry_axes)))
     broken_symmetry = []
     for R in full_symmetry:
         for symmetry_axis, inv in zip(symmetry_axes, inversion):
@@ -74,7 +96,6 @@ def break_symmetry(full_symmetry, symmetry_axes, inversion=None):
                         break
                 else:
                     break
-                break
         else:
             broken_symmetry.append(R)
     return broken_symmetry
@@ -145,6 +166,7 @@ def is_array_in_arrays(array: np.ndarray, arrays: List[np.ndarray]) -> bool:
             return True
     return False
 
+
 def where_is_array_in_arrays(array: np.ndarray, arrays: List[np.ndarray]) -> int:
     """
     Returns the index of an array in a list of arrays.
@@ -158,7 +180,6 @@ def where_is_array_in_arrays(array: np.ndarray, arrays: List[np.ndarray]) -> int
         if np.allclose(array, array_comp):
             return i
     return -1
-
 
 
 def simplify_miller_indices(miller_indices: tuple) -> tuple:

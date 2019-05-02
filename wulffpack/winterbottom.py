@@ -7,6 +7,7 @@ from .core.geometry import (get_primitive_with_symmetries,
                             get_angle,
                             get_rotation_matrix)
 from ase import Atoms
+from ase.build import bulk
 
 
 class Winterbottom(Nanoparticle):
@@ -60,7 +61,7 @@ class Winterbottom(Nanoparticle):
                  surface_energies: Dict[tuple, float],
                  interface_direction: tuple,
                  interface_energy: float,
-                 primitive_structure: Atoms,
+                 primitive_structure: Atoms = None,
                  natoms: int = 1000):
         if primitive_structure is None:
             primitive_structure = bulk('Au', crystalstructure='fcc', a=4.0)

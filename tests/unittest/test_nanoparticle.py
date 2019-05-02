@@ -197,4 +197,3 @@ class TestNanoparticle(unittest.TestCase):
         atoms = self.particle._get_atoms()
         self.assertEqual(len(atoms), 171)
         self.assertEqual(atoms.get_chemical_formula(), 'Pd171')
-

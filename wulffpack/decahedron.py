@@ -79,15 +79,9 @@ class Decahedron(Nanoparticle):
                          ngrains=5,
                          volume_scale=_get_decahedral_scale_factor()**2)
 
-        if complete:
-            self._complete_decahedron()
 
-    def _complete_decahedron(self):
-        """
-        Duplicate a single tetrahedron to form a complete icosahedron.
-        """
-        if self._ngrains != 5:
-            return None
+        # Duplicate a single tetrahedron to form a complete decahedron
+        # with five tetrahedra
 
         # Rotate such that fivefold axis is aligned with z axis
         fivefold_vector = self.fivefold_axis_vector
@@ -147,20 +141,7 @@ class Decahedron(Nanoparticle):
         self._ngrains = 1
 
     @property
-    def fivefold_axis_vector(self):
-        """
-        Returns a vector pointing in the
-        direction of the five-fold axis.
-        """
-        twins = self._twin_form.facets
-        v = np.cross(twins[0].normal,
-                     twins[1].normal)
-        # Normalize
-        v /= np.linalg.norm(v)
-        return v
-
-    @property
-    def atoms(self):
+    def atoms(self) -> Atoms:
         """
         Returns an ASE Atoms object
         """
@@ -208,6 +189,19 @@ class Decahedron(Nanoparticle):
 
         return atoms
 
+    @property
+    def fivefold_axis_vector(self) -> np.ndarray:
+        """
+        Returns a vector pointing in the
+        direction of the five-fold axis.
+        """
+        twins = self._twin_form.facets
+        v = np.cross(twins[0].normal,
+                     twins[1].normal)
+        # Normalize
+        v /= np.linalg.norm(v)
+        return v
 
-def _get_decahedral_scale_factor():
+
+def _get_decahedral_scale_factor() -> float:
     return np.sqrt(10 - 4 * np.sqrt(5))

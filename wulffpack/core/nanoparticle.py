@@ -55,6 +55,7 @@ class Nanoparticle():
         that the volume of the particle is correct *after* this
         straining.
     """
+
     def __init__(self, forms: List[Form],
                  primitive_structure: Atoms,
                  natoms: int,
@@ -451,14 +452,11 @@ class Nanoparticle():
         to_delete = []
         for atom in atoms:
             for facet in self._yield_facets(only_original_grains=True):
-                if np.dot(atom.position, facet.normal) > facet.distance_from_origin + 1e-5:
+                if np.dot(atom.position, facet.original_normal) > \
+                        facet.distance_from_origin + 1e-5:
                     to_delete.append(atom.index)
                     break
         del atoms[to_delete]
         atoms.set_pbc(False)
         atoms.set_cell([0., 0., 0.])
         return atoms
-
-
-
-    

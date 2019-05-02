@@ -29,6 +29,7 @@ class Facet(object):
                  symmetry: np.ndarray,
                  original_grain: bool=True):
         self.normal = np.array(normal) / np.linalg.norm(normal)
+        self.original_normal = self.normal.copy()
         self.energy = energy
         self.symmetries = [symmetry]
         self.vertices = []

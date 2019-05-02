@@ -1,4 +1,4 @@
-from typing import Dict
+from typing import Dict, Tuple, List
 import numpy as np
 from ase import Atoms
 from ase.build import bulk
@@ -7,7 +7,8 @@ from .core.form import setup_forms
 from .core.geometry import (get_primitive_with_symmetries,
                             get_angle,
                             get_rotation_matrix,
-                            break_symmetry)
+                            break_symmetry,
+                            is_array_in_arrays)
 
 
 class Icosahedron(Nanoparticle):
@@ -32,8 +33,6 @@ class Icosahedron(Nanoparticle):
         Lattice parameter (side length of the conventional cubic FCC cell).
     chemical_symbol
         The chemical symbol to be used if atomic structure is returned.
-    complete
-        If False, create only one of the twenty tetrahedra.
 
     Example
     -------
@@ -55,8 +54,7 @@ class Icosahedron(Nanoparticle):
                  twin_energy: float,
                  natoms: int = 1000,
                  lattice_parameter: float = 4.0,
-                 chemical_symbol: str = 'Au',
-                 complete: bool = True):
+                 chemical_symbol: str = 'Au'):
 
         prim = bulk(chemical_symbol, crystalstructure='fcc', a=lattice_parameter)
         prim, cubic_symmetries = get_primitive_with_symmetries(prim)
@@ -76,15 +74,8 @@ class Icosahedron(Nanoparticle):
                          ngrains=20,
                          volume_scale=get_icosahedral_scale_factor()**2)
 
-        if complete:
-            self._complete_icosahedron()
-
-    def _complete_icosahedron(self):
-        """
-        Duplicate a single tetrahedron to form a complete icosahedron.
-        """
-        if self._ngrains != 20:
-            return None
+        # Duplicate the single tetrahedron to form a complete icosahedron
+        # with 20 tetrahedra
 
         # Translate such that tip of the tetrahedron is in the origin
         min_proj = 1e12
@@ -118,13 +109,12 @@ class Icosahedron(Nanoparticle):
             facet.normal /= np.linalg.norm(facet.normal)
 
         # Make 20 grains
-        fivefold_1, fivefold_2 = self.get_two_fivefold_axes()
-        symmetries = get_symmetry_operations(fivefold_1, fivefold_2)
+        symmetries = self._get_symmetry_operations()
         self._duplicate_particle(symmetries)
         self._ngrains = 1
 
     @property
-    def atoms(self):
+    def atoms(self) -> Atoms:
         """
         Returns an ASE Atoms object
         """
@@ -133,7 +123,7 @@ class Icosahedron(Nanoparticle):
         # Handle fivefold axes and twin faces separately
         # (they will be duplicated otherwise)
         max_projections_twin = [-1e9, -1e9, -1e9]
-        twin_normals = [self._twin_form.facets[i].normal for i in range(3)]
+        twin_normals = [self._twin_form.facets[i].original_normal for i in range(3)]
 
         # Find max projections onto twin directions
         for atom in atoms:
@@ -191,8 +181,7 @@ class Icosahedron(Nanoparticle):
                 atom.position = atom.position + (get_icosahedral_scale_factor() - 1) * dist
 
         # Make 20 grains
-        fivefold_1, fivefold_2 = self.get_two_fivefold_axes()
-        symmetries = self.get_all_symmetry_operations(fivefold_1, fivefold_2)
+        symmetries = self._get_all_symmetry_operations()
         new_positions = []
 
         # Add the "bulk" of each tetrahedron
@@ -202,6 +191,7 @@ class Icosahedron(Nanoparticle):
         # Add the atoms on the 30 twin boundaries
         # TODO: First element of twin_atoms seems to
         # always work but this should be checked.
+        fivefold_1, fivefold_2 = self._get_two_fivefold_axes()
         twins = [(fivefold_1 + fivefold_2) / 2]
         new_positions += _get_unique_coordinates(symmetries, twins, twin_atoms[0])
 
@@ -217,10 +207,12 @@ class Icosahedron(Nanoparticle):
         atoms.append(central_atom)
         return atoms
 
-    def get_two_fivefold_axes(self):
-        # Identify two fivefold axes as the two vertices which
-        # are the furthest away from (1, 1, 1) (which is
-        # in the middle of the face)
+    def _get_two_fivefold_axes(self) -> Tuple[np.ndarray]:
+        """
+        Identify two fivefold axes as the two vertices which
+        are the furthest away from (1, 1, 1) (which is
+        in the middle of the face)
+        """
         vertices = np.array(self._twin_form.facets[0].vertices)
         for i, vertex in enumerate(vertices):
             if np.allclose(vertex, [0, 0, 0]):
@@ -231,22 +223,12 @@ class Icosahedron(Nanoparticle):
         angles, ids = zip(*sorted(zip(angles, list(range(len(angles))))))
         return vertices[ids[-1]], vertices[ids[-2]]
 
-    def get_all_symmetry_operations(self, fivefold_1, fivefold_2):
-        # Identify two fivefold axes as the two vertices which
-        # are the furthest away from (1, 1, 1) (which is
-        # in the middle of the face)
-        vertices = np.array(self._twin_form.facets[0].vertices)
-        for i, vertex in enumerate(vertices):
-            if np.allclose(vertex, [0, 0, 0]):
-                vertices = np.delete(vertices, i, 0)
-                break
-        direction = np.array([1, 1, 1])
-        angles = [get_angle(v, direction) for v in vertices]
-        angles, ids = zip(*sorted(zip(angles, list(range(len(angles))))))
-        fivefold_1 = vertices[ids[-1]]
-        fivefold_2 = vertices[ids[-2]]
-
-        # Construct symmetry operations to complete the particle
+    def _get_all_symmetry_operations(self) -> List[np.ndarray]:
+        """
+        Get the 60 icosahedral symmetry operations in the coordinate
+        system defined by the particle as it is currently oriented.
+        """
+        fivefold_1, fivefold_2 = self._get_two_fivefold_axes()
         R1 = get_rotation_matrix(1 * 2 * np.pi / 5, fivefold_1)
         R2 = get_rotation_matrix(3 * 2 * np.pi / 5, fivefold_2)
         symmetries = [np.eye(3)]
@@ -263,33 +245,35 @@ class Icosahedron(Nanoparticle):
                         if len(symmetries) == 60:
                             break
         assert len(symmetries) == 60
-
         return symmetries
 
-
-def get_symmetry_operations(fivefold_1, fivefold_2):
-    # Construct symmetry operations to complete the particle
-    symmetries = []
-    inversion = - np.eye(3)
-    symmetries.append(inversion)
-    down = get_rotation_matrix(2 * 2 * np.pi / 5, fivefold_1)
-    symmetries.append(down)
-    symmetries.append(np.dot(inversion, down))
-    for i in range(1, 5):
-        R = get_rotation_matrix(i * 2 * np.pi / 5, fivefold_2)
-        symmetries.append(R)
-        symmetries.append(np.dot(inversion, R))
-        symmetries.append(np.dot(R, down))
-        symmetries.append(np.dot(inversion, np.dot(R, down)))
-    assert len(symmetries) == 19
-    return symmetries
+    def _get_symmetry_operations(self) -> List[np.ndarray]:
+        """
+        Construct the subset of symmetry operations that duplicates
+        a single tetrahedron to all 20 tetrahedra.
+        """
+        fivefold_1, fivefold_2 = self._get_two_fivefold_axes()
+        symmetries = []
+        inversion = - np.eye(3)
+        symmetries.append(inversion)
+        down = get_rotation_matrix(2 * 2 * np.pi / 5, fivefold_1)
+        symmetries.append(down)
+        symmetries.append(np.dot(inversion, down))
+        for i in range(1, 5):
+            R = get_rotation_matrix(i * 2 * np.pi / 5, fivefold_2)
+            symmetries.append(R)
+            symmetries.append(np.dot(inversion, R))
+            symmetries.append(np.dot(R, down))
+            symmetries.append(np.dot(inversion, np.dot(R, down)))
+        assert len(symmetries) == 19
+        return symmetries
 
 
 def _get_unique_coordinates(symmetries, symmetrical_elements, atoms):
     unique_coordinates = [atom.position for atom in atoms]
     for R in symmetries:
         element = np.dot(R, symmetrical_elements[0])
-        if is_axis_in_axes(element, symmetrical_elements):
+        if is_array_in_arrays(element, symmetrical_elements):
             continue
         else:
             symmetrical_elements.append(element)
@@ -301,10 +285,3 @@ def _get_unique_coordinates(symmetries, symmetrical_elements, atoms):
 def get_icosahedral_scale_factor():
     k = (5 + np.sqrt(5)) / 8
     return np.sqrt(2 / (3 * k - 1))
-
-
-def is_axis_in_axes(axis, axes):
-    for axis_comp in axes:
-        if np.allclose(axis, axis_comp):
-            return True
-    return False

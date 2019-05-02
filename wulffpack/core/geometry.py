@@ -1,4 +1,8 @@
+from typing import List
 import numpy as np
+from ase import Atoms
+from ase.build import bulk
+from spglib import get_symmetry_dataset
 
 
 def get_tetrahedral_volume(triangle, origin):
@@ -74,3 +78,97 @@ def break_symmetry(full_symmetry, symmetry_axes, inversion=None):
         else:
             broken_symmetry.append(R)
     return broken_symmetry
+
+
+def get_primitive_with_symmetries(primitive_structure: Atoms) -> (Atoms, List[np.ndarray]):
+    """
+    Get symmetry operations of the point group. For fcc and bcc,
+    we make a cubic cell because everyone expects that Miller
+    indices refer to the conventional cell.
+
+    TODO: What about other cubic structures?
+
+    Parameters
+    ----------
+    primitive_structure
+        The primitive structure for which the symmetry operations
+        is to be extracted
+
+    Returns
+    -------
+    ASE Atoms
+        If a primitive fcc or bcc cell was provided, the
+        conventional cell is returned, otherwise the same
+        primitive structure as was provided as argument is
+        returned.
+    symmmetries : list of NumPy arrays
+        The symmetry operations of the point group in matrix format.
+    """
+    symmetry_data = get_symmetry_dataset(primitive_structure)
+    if symmetry_data['pointgroup'] == 'm-3m' and len(primitive_structure) == 1:
+        spacegroup = symmetry_data['number']
+        if spacegroup == 225:  # fcc
+            primitive_structure = bulk(
+                primitive_structure[0].symbol,
+                crystalstructure='fcc',
+                a=(4 * primitive_structure.get_volume())**(1 / 3.),
+                cubic=True)
+            symmetry_data = get_symmetry_dataset(primitive_structure)
+        elif spacegroup == 229:  # bcc
+            primitive_structure = bulk(
+                primitive_structure[0].symbol,
+                crystalstructure='bcc',
+                a=(2 * primitive_structure.get_volume())**(1 / 3.),
+                cubic=True)
+            symmetry_data = get_symmetry_dataset(primitive_structure)
+    symmetries = []
+    for R, T in zip(symmetry_data['rotations'], symmetry_data['translations']):
+        if np.allclose(T, [0, 0, 0]):
+            symmetries.append(R)
+    return primitive_structure, symmetries
+
+
+def is_array_in_arrays(array: np.ndarray, arrays: List[np.ndarray]) -> bool:
+    """
+    Checks whether an array exists (True) or not (False) in a list
+    of arrays.
+
+    Parameters
+    ----------
+    array
+        Array to be searched for
+    arrays
+        List of arrays to search among
+    """
+    for array_comp in arrays:
+        if np.allclose(array, array_comp):
+            return True
+    return False
+
+def where_is_array_in_arrays(array: np.ndarray, arrays: List[np.ndarray]) -> int:
+    """
+    Returns the index of an array in a list of arrays.
+
+    array
+        Array to search for
+    arrays
+        List of arrays to search within
+    """
+    for i, array_comp in enumerate(arrays):
+        if np.allclose(array, array_comp):
+            return i
+    return -1
+
+
+
+def simplify_miller_indices(miller_indices: tuple) -> tuple:
+    """
+    Take absolute value and sort Miller indices,
+    e.g., (-1, 2, 0) -> (0, 1, 2).
+
+    Parameters
+    ----------
+    miller_indices
+        Miller indices to modify
+    """
+    return tuple(sorted([abs(i) for i in miller_indices]))

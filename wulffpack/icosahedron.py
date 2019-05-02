@@ -2,10 +2,10 @@ from typing import Dict
 import numpy as np
 from ase import Atoms
 from ase.build import bulk
-from .core.nanoparticle import (Nanoparticle,
-                                _setup_forms,
-                                _get_primitive_with_symmetries)
-from .core.geometry import (get_angle,
+from .core.nanoparticle import Nanoparticle
+from .core.form import setup_forms
+from .core.geometry import (get_primitive_with_symmetries,
+                            get_angle,
                             get_rotation_matrix,
                             break_symmetry)
 
@@ -59,12 +59,12 @@ class Icosahedron(Nanoparticle):
                  complete: bool = True):
 
         prim = bulk(chemical_symbol, crystalstructure='fcc', a=lattice_parameter)
-        prim, cubic_symmetries = _get_primitive_with_symmetries(prim)
+        prim, cubic_symmetries = get_primitive_with_symmetries(prim)
 
         symmetries = break_symmetry(cubic_symmetries, [(1, 1, 1)])
         surface_energies['twin'] = twin_energy
 
-        forms = _setup_forms(surface_energies,
+        forms = setup_forms(surface_energies,
                              prim.cell,
                              symmetries,
                              cubic_symmetries,
@@ -92,7 +92,7 @@ class Icosahedron(Nanoparticle):
             proj = np.dot(vertex, (1, 1, 1))
             if proj < min_proj:
                 min_proj = proj
-                translation = vertex
+                translation = - vertex
         self.translate_particle(translation)
 
         # Back up the vertices in a separate list

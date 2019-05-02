@@ -1,9 +1,9 @@
 from typing import Dict
 import numpy as np
 from .core import Nanoparticle
-from .core.nanoparticle import (_get_primitive_with_symmetries,
-                                _setup_forms)
-from .core.geometry import (break_symmetry,
+from .core.form import setup_forms
+from .core.geometry import (get_primitive_with_symmetries,
+                            break_symmetry,
                             get_angle,
                             get_rotation_matrix)
 from ase import Atoms
@@ -64,18 +64,18 @@ class Winterbottom(Nanoparticle):
                  natoms: int = 1000):
         if primitive_structure is None:
             primitive_structure = bulk('Au', crystalstructure='fcc', a=4.0)
-        prim, cubic_symmetries = _get_primitive_with_symmetries(primitive_structure)
+        prim, cubic_symmetries = get_primitive_with_symmetries(primitive_structure)
 
         symmetries = break_symmetry(cubic_symmetries,
                                     [interface_direction])
 
         surface_energies = surface_energies.copy()
         surface_energies['interface'] = interface_energy
-        forms = _setup_forms(surface_energies,
-                             prim.cell,
-                             symmetries,
-                             cubic_symmetries,
-                             interface=interface_direction)
+        forms = setup_forms(surface_energies,
+                            prim.cell,
+                            symmetries,
+                            cubic_symmetries,
+                            interface=interface_direction)
 
         super().__init__(forms=forms,
                          primitive_structure=prim,

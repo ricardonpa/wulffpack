@@ -3,9 +3,9 @@ import numpy as np
 from ase import Atoms
 from ase.build import bulk
 from .core import Nanoparticle
-from .core.nanoparticle import (_get_primitive_with_symmetries,
-                                _setup_forms)
-from .core.geometry import (get_angle,
+from .core.form import setup_forms
+from .core.geometry import (get_primitive_with_symmetries,
+                            get_angle,
                             get_rotation_matrix,
                             break_symmetry)
 
@@ -59,7 +59,7 @@ class Decahedron(Nanoparticle):
                  complete: bool = True):
 
         prim = bulk(chemical_symbol, crystalstructure='fcc', a=lattice_parameter)
-        prim, cubic_symmetries = _get_primitive_with_symmetries(prim)
+        prim, cubic_symmetries = get_primitive_with_symmetries(prim)
 
         twin_boundaries = [(-1, 1, 1), (1, -1, 1)]
         symmetry_axes = [(0, 0, 1), np.cross(*twin_boundaries)]
@@ -67,7 +67,7 @@ class Decahedron(Nanoparticle):
         symmetries = break_symmetry(cubic_symmetries, symmetry_axes, inversion)
 
         surface_energies['twin'] = twin_energy
-        forms = _setup_forms(surface_energies,
+        forms = setup_forms(surface_energies,
                              prim.cell,
                              symmetries,
                              cubic_symmetries,
@@ -111,8 +111,8 @@ class Decahedron(Nanoparticle):
 
         # Check that rotation did its job
         assert np.linalg.norm(max_vertex[:2] - min_vertex[:2]) < 1e-5
-        translation = np.array([min_vertex[0], min_vertex[1],
-                                (min_vertex[2] + max_vertex[2]) / 2])
+        translation = - np.array([min_vertex[0], min_vertex[1],
+                                  (min_vertex[2] + max_vertex[2]) / 2])
         self.translate_particle(translation)
 
         # Rotate such that Ino facet aligns with a Cartesian vector

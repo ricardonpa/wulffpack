@@ -1,7 +1,8 @@
+from typing import List, Dict, Union
 import numpy as np
 from .facet import Facet
-from typing import List
-
+from .geometry import (is_array_in_arrays,
+                       where_is_array_in_arrays)
 
 class Form():
     """
@@ -48,7 +49,7 @@ class Form():
         normal = np.dot(reciprocal_cell.T, self.miller_indices)
         for R in symmetries:
             new_normal = tuple(np.dot(R, normal))
-            array_index = _where_is_array_in_arrays(new_normal, used_normals)
+            array_index = where_is_array_in_arrays(new_normal, used_normals)
             if array_index == -1:
                 # Then we found a new facet
                 self.facets.append(Facet(normal=new_normal,
@@ -80,16 +81,91 @@ class Form():
         return len(self.facets) * self.facets[0].get_volume()
 
 
-def _where_is_array_in_arrays(array: np.ndarray, arrays: List[np.ndarray]) -> int:
+def setup_forms(surface_energies: Dict,
+                 cell: np.ndarray,
+                 symmetries_restricted: List[np.ndarray],
+                 symmetries_full: List[np.ndarray],
+                 twin_boundary: Union[List, tuple]=None,
+                 interface: Union[List, tuple]=None) -> Dict:
     """
-    Returns the index of an array in a list of arrays.
+    Create an adapted dictionary of surface energies based on
+    the symmetries specified.
 
-    array
-        Array to search for
-    arrays
-        List of arrays to search within
+    This function is relevant for polycrystalline particles, the crystal
+    structure of which possess higher symmetry than the grains they are made
+    from. A decahedron, for example, is made of five FCC grains. FCC, being a
+    cubic crystal lattice, has 48 symmetry elements, but the grain is one of
+    five and has much fewer symmetry elements. This means that there are
+    multiple facets that would belong to the {111} form had not the symmetry
+    been broken. In the decahedral case, there are thus three inequivalent
+    families of facets that in the cubic case would all have been equivalent
+    facets belonging to the {111} form. These three families are, respectively,
+    the twin facets, the usually large facets "on top and underneath" the
+    particle as well as the re-entrance facets (the "notches"). All of these
+    will get their own key in the dictionary, describing a representative
+    member of the form.
+
+    Parameters
+    ----------
+    surface_energies
+        keys are either tuples with three integer (describing a form in the
+        cubic case) or the string `'twin'/'interface`, values are
+        corresponding surface energies
+    cell
+        the basis vectors as rows
+    symmetries_restricted
+        the matrices for the symmetry elements in the broken symmetry
+    symmetry_full
+        the matrices for the symmetry elements in the case of full symmetry
+        (for example the 48 symmetry elements of the m-3m point group)
+    twin_boundary : tuple
+        Miller index for a twin boundary if there is one
+    interface : tuple of three elements
+        Miller index for an interface (to a substrate for example)
+
+    Returns
+    -------
+    dictionary
+        keys are tuples describing the form (for each inequivalent form in the
+        broken symmetry case) with three integer, values are corresponding
+        surface energies
     """
-    for i, array_comp in enumerate(arrays):
-        if np.allclose(array, array_comp):
-            return i
-    return -1
+    reciprocal_cell = np.linalg.inv(cell)
+    forms = []
+    for form, energy in surface_energies.items():
+        inequivalent_normals = []
+        if form == 'twin':
+            if twin_boundary:
+                forms.append(Form(miller_indices=twin_boundary,
+                                  energy=energy / 2,
+                                  reciprocal_cell=reciprocal_cell,
+                                  symmetries=symmetries_restricted,
+                                  parent_miller_indices=form))
+        elif form == 'interface':
+            if interface:
+                forms.append(Form(miller_indices=interface,
+                                  energy=energy,
+                                  reciprocal_cell=reciprocal_cell,
+                                  symmetries=symmetries_restricted,
+                                  parent_miller_indices=form))
+        else:
+            normal = np.dot(reciprocal_cell.T, form)
+            for R_r in symmetries_full:
+                transformed_normal = tuple(np.dot(R_r, normal))
+
+                for R_f in symmetries_restricted:
+                    if is_array_in_arrays(np.dot(R_f, transformed_normal),
+                                          inequivalent_normals):
+                        break
+                else:
+                    miller = np.linalg.solve(reciprocal_cell.T, transformed_normal)
+                    rounded_miller = np.round(miller)
+                    assert np.allclose(miller, rounded_miller)
+                    rounded_miller = tuple(int(i) for i in rounded_miller)
+                    forms.append(Form(miller_indices=rounded_miller,
+                                      energy=energy,
+                                      reciprocal_cell=reciprocal_cell,
+                                      symmetries=symmetries_restricted,
+                                      parent_miller_indices=form))
+                    inequivalent_normals.append(transformed_normal)
+    return forms

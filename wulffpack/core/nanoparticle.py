@@ -4,7 +4,9 @@ import numpy as np
 from ase import Atoms
 from ase.build import bulk
 from spglib import get_symmetry_dataset
-from .geometry import get_vertex
+from .geometry import (get_vertex,
+                       simplify_miller_indices,
+                       is_array_in_arrays)
 from .facet import Facet
 from .form import Form
 
@@ -184,7 +186,7 @@ class Nanoparticle():
             new_colors = {}
             for form, color in colors.items():
                 if isinstance(form, tuple):
-                    new_colors[tuple(sorted([abs(i) for i in form]))] = color
+                    new_colors[simplify_miller_indices(form)] = color
                 else:
                     new_colors[form] = color
             colors = new_colors
@@ -219,19 +221,24 @@ class Nanoparticle():
             if form.parent_miller_indices == 'twin':
                 continue
 
+            if isinstance(form.parent_miller_indices, tuple):
+                simplified_miller = simplify_miller_indices(form.parent_miller_indices)
+            else:
+                simplified_miller = form.parent_miller_indices
+
             # Determine color
-            if form.parent_miller_indices in colors:
-                color = colors[form.parent_miller_indices]
+            if simplified_miller in colors:
+                color = colors[simplified_miller]
             else:
                 color = default_colors[0]
-                colors[form.parent_miller_indices] = color
+                colors[simplified_miller] = color
                 default_colors.pop(0)
 
             # Save the used forms to be able to make a legend
             # (the colors dict may contain forms that are not present
             # if it was supplied by the user)
-            if form.parent_miller_indices not in used_forms:
-                used_forms.append(form.parent_miller_indices)
+            if simplified_miller not in used_forms:
+                used_forms.append(simplified_miller)
 
             # Plot all facets in the form
             for facet in form.facets:
@@ -346,21 +353,6 @@ class Nanoparticle():
             surface_fractions[form] = surface_fractions[form] / total_area
         return surface_fractions
 
-    def get_area_of_form(self, form: Union[tuple, str]) -> float:
-        """
-        Calculates the total area of a specified form.
-
-        Parameters
-        ----------
-        form
-            The form to check for (normally a tuple with Miller
-            indices, but can also be `'twin'` or `'interface'`)
-        """
-        form_target = form
-        for form in self.forms:
-            if form.parent_miller_indices == form_target:
-                return form.area
-
     def _duplicate_particle(self, symmetries):
         """
         Duplicate the particle by applying symmetry operations.
@@ -399,7 +391,7 @@ class Nanoparticle():
         """
         for facet in self._yield_facets():
             for i, vertex in enumerate(facet.vertices):
-                facet.vertices[i] = vertex - translation
+                facet.vertices[i] = vertex + translation
 
     def rotate_particle(self, rotation: np.ndarray, tol: float = 1e-5):
         """
@@ -412,9 +404,9 @@ class Nanoparticle():
         tol
             Numerical tolerance
         """
-        if abs(np.linalg.det(rotation) - 1.0) > tol:
+        if abs(abs(np.linalg.det(rotation)) - 1.0) > tol:
             raise ValueError('Provided matrix is not a rotation matrix '
-                             '(its determinant does not equal 1).')
+                             '(its determinant does not equal 1 or -1).')
         for facet in self._yield_facets():
             for i, vertex in enumerate(facet.vertices):
                 facet.vertices[i] = np.dot(rotation, vertex)
@@ -496,8 +488,8 @@ def _setup_forms(surface_energies: Dict,
     ----------
     surface_energies
         keys are either tuples with three integer (describing a form in the
-        cubic case) or the string `'twin'`, values are corresponding surface
-        energies
+        cubic case) or the string `'twin'/'interface`, values are
+        corresponding surface energies
     cell
         the basis vectors as rows
     symmetries_restricted
@@ -541,7 +533,7 @@ def _setup_forms(surface_energies: Dict,
                 transformed_normal = tuple(np.dot(R_r, normal))
 
                 for R_f in symmetries_restricted:
-                    if array_is_in_arrays(np.dot(R_f, transformed_normal),
+                    if is_array_in_arrays(np.dot(R_f, transformed_normal),
                                           inequivalent_normals):
                         break
                 else:
@@ -558,67 +550,4 @@ def _setup_forms(surface_energies: Dict,
     return forms
 
 
-def _get_primitive_with_symmetries(primitive_structure: Atoms) -> (Atoms, List[np.ndarray]):
-    """
-    Get symmetry operations of the point group. For fcc and bcc,
-    we make a cubic cell because everyone expects that Miller
-    indices refer to the conventional cell.
-
-    TODO: What about other cubic structures?
-
-    Parameters
-    ----------
-    primitive_structure
-        The primitive structure for which the symmetry operations
-        is to be extracted
-
-    Returns
-    -------
-    ASE Atoms
-        If a primitive fcc or bcc cell was provided, the
-        conventional cell is returned, otherwise the same
-        primitive structure as was provided as argument is
-        returned.
-    symmmetries : list of NumPy arrays
-        The symmetry operations of the point group in matrix format.
-    """
-    symmetry_data = get_symmetry_dataset(primitive_structure)
-    if symmetry_data['pointgroup'] == 'm-3m' and len(primitive_structure) == 1:
-        spacegroup = symmetry_data['number']
-        if spacegroup == 225:  # fcc
-            primitive_structure = bulk(
-                primitive_structure[0].symbol,
-                crystalstructure='fcc',
-                a=(4 * primitive_structure.get_volume())**(1 / 3.),
-                cubic=True)
-            symmetry_data = get_symmetry_dataset(primitive_structure)
-        elif spacegroup == 229:  # bcc
-            primitive_structure = bulk(
-                primitive_structure[0].symbol,
-                crystalstructure='bcc',
-                a=(2 * primitive_structure.get_volume())**(1 / 3.),
-                cubic=True)
-            symmetry_data = get_symmetry_dataset(primitive_structure)
-    symmetries = []
-    for R, T in zip(symmetry_data['rotations'], symmetry_data['translations']):
-        if np.allclose(T, [0, 0, 0]):
-            symmetries.append(R)
-    return primitive_structure, symmetries
-
-
-def array_is_in_arrays(array: np.ndarray, arrays: List[np.ndarray]) -> bool:
-    """
-    Checks whether an array exists (True) or not (False) in a list
-    of arrays.
-
-    Parameters
-    ----------
-    array
-        Array to be searched for
-    arrays
-        List of arrays to search among
-    """
-    for array_comp in arrays:
-        if np.allclose(array, array_comp):
-            return True
-    return False
+    

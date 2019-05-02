@@ -1,6 +1,6 @@
 from .core import Nanoparticle
-from .core.nanoparticle import (_get_primitive_with_symmetries,
-                                _setup_forms)
+from .core.geometry import get_primitive_with_symmetries
+from .core.form import setup_forms
 from ase import Atoms
 from ase.build import bulk
 
@@ -48,7 +48,7 @@ class SingleCrystal(Nanoparticle):
                  natoms: int = 1000):
         if primitive_structure is None:
             primitive_structure = bulk('Au', crystalstructure='fcc', a=4.0)
-        prim, symmetries = _get_primitive_with_symmetries(primitive_structure)
+        prim, symmetries = get_primitive_with_symmetries(primitive_structure)
         forms = _setup_forms(surface_energies,
                              prim.cell,
                              symmetries,

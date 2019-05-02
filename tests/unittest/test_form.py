@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 from ase.build import bulk
 from wulffpack.core import Form
-from wulffpack.core.form import _where_is_array_in_arrays
+from wulffpack.core.form import setup_forms
 
 
 class TestForm(unittest.TestCase):
@@ -107,10 +107,41 @@ class TestForm(unittest.TestCase):
 
         self.assertAlmostEqual(self.form.volume, area * height / 3)
 
-    def test_where_is_array_in_array(self):
-        """Tests search for array in list of arrays"""
-        arrays = [np.array([0.2, 0.1, 0.2]),
-                  np.array([0.3, 0.0, -1.0]),
-                  np.array([0.0, 0.1, 0.2])]
-        self.assertEqual(_where_is_array_in_arrays(np.array([0.3, 0.0, -1.0]), arrays), 1)
-        self.assertEqual(_where_is_array_in_arrays(np.array([0.5, 0.5, -0.5]), arrays), -1)
+    def test_setup_forms(self):
+        """Tests setup forms function"""
+        surface_energies = {(1, 1, 1): 1.2, (1, 0, 0): 1.3,
+                            'twin': 0.1, 'interface': 0.3}
+        cell = np.array([[2.0, 0.0, 0.0], [0.0, 2.0, 0.0], [0.0, 0.0, 2.0]])
+        symmetries_restricted = [np.eye(3), -np.eye(3)]
+        symmetries_full = [np.eye(3), -np.eye(3),
+                           np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])]
+        twin_boundary = (-1, 1, 1)
+        interface = (3, 1, 1)
+        forms = setup_forms(surface_energies,
+                             cell=cell,
+                             symmetries_restricted=symmetries_restricted,
+                             symmetries_full=symmetries_full)
+        self.assertEqual(len(forms), 4)
+        self.assertIsInstance(forms[0], Form)
+        for form in forms:
+            self.assertEqual(len(form.facets), 2)
+
+        forms = setup_forms(surface_energies,
+                             cell=cell,
+                             symmetries_restricted=symmetries_restricted,
+                             symmetries_full=symmetries_full,
+                             twin_boundary=twin_boundary)
+        self.assertEqual(len(forms), 5)
+        self.assertIsInstance(forms[0], Form)
+        for form in forms:
+            self.assertEqual(len(form.facets), 2)
+
+        forms = setup_forms(surface_energies,
+                             cell=cell,
+                             symmetries_restricted=symmetries_restricted,
+                             symmetries_full=symmetries_full,
+                             interface=interface)
+        self.assertEqual(len(forms), 5)
+        self.assertIsInstance(forms[0], Form)
+        for form in forms:
+            self.assertEqual(len(form.facets), 2)

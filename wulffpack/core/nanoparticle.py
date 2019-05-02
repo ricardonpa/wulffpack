@@ -370,7 +370,8 @@ class Nanoparticle():
         Parameters
         ----------
         symmetries : list of NumPy arrays
-            Each array a symmetry operation that should create a new duplicate.
+            Each array a symmetry operation (operating on Cartesian coordinates)
+            that should create a duplicate.
         """
         for form in self.forms:
             new_facets = []
@@ -387,7 +388,7 @@ class Nanoparticle():
             for facet in new_facets:
                 form.facets.append(facet)
 
-    def translate_particle(self, translation):
+    def translate_particle(self, translation: np.ndarray):
         """
         Translate the particle.
 
@@ -400,15 +401,20 @@ class Nanoparticle():
             for i, vertex in enumerate(facet.vertices):
                 facet.vertices[i] = vertex - translation
 
-    def rotate_particle(self, rotation):
+    def rotate_particle(self, rotation: np.ndarray, tol: float = 1e-5):
         """
         Rotate the particle.
 
         Parameters
         ----------
-        rotation : NumPy array
+        rotation
             Rotation matrix
+        tol
+            Numerical tolerance
         """
+        if abs(np.linalg.det(rotation) - 1.0) > tol:
+            raise ValueError('Provided matrix is not a rotation matrix '
+                             '(its determinant does not equal 1).')
         for facet in self._yield_facets():
             for i, vertex in enumerate(facet.vertices):
                 facet.vertices[i] = np.dot(rotation, vertex)

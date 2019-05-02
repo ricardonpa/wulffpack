@@ -109,6 +109,13 @@ class Icosahedron(Nanoparticle):
                     continue
                 dist = vertex - np.dot(vertex, middle) * middle
                 facet.vertices[i] = vertex + (get_icosahedral_scale_factor() - 1) * dist
+            # Tilt the normal
+            previous_normal = facet.normal
+            facet.normal = np.cross(facet.vertices[1] - facet.vertices[0],
+                                    facet.vertices[2] - facet.vertices[0])
+            if get_angle(facet.normal, previous_normal) > np.pi / 2:
+                facet.normal *= -1
+            facet.normal /= np.linalg.norm(facet.normal)
 
         # Make 20 grains
         fivefold_1, fivefold_2 = self.get_two_fivefold_axes()

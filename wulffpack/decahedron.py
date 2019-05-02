@@ -129,9 +129,14 @@ class Decahedron(Nanoparticle):
             facet.single_grain_vertices = facet.vertices.copy()
 
         # Strain the particle to fill space
+        scale = _get_decahedral_scale_factor()
         for facet in self._yield_facets():
             for i in range(len(facet.vertices)):
-                facet.vertices[i][0] = facet.vertices[i][0] * _get_decahedral_scale_factor()
+                facet.vertices[i][0] *= _get_decahedral_scale_factor()
+            # Scale normal too
+            facet.normal[1] *= scale
+            facet.normal[2] *= scale
+            facet.normal /= np.linalg.norm(facet.normal)
 
         # Make five grains
         rotations = []

@@ -14,7 +14,7 @@ test:
   tags:
     - linux
   dependencies:
-    - build_linux
+    - build
   script:
     - coverage run tests/main.py
     - coverage report -m

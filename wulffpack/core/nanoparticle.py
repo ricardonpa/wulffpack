@@ -272,11 +272,11 @@ class Nanoparticle():
         ax.set_xlim(*bounds)
         ax.set_ylim(*bounds)
         ax.set_zlim(*bounds)
-        ax.set_aspect(1.0)
         ax.set_xticks([])
         ax.set_yticks([])
         ax.set_zticks([])
         ax.axis('off')
+
 
     def show(self, alpha: float=0.85, linewidth: float=0.8, colors: dict=None):
         """
@@ -295,7 +295,7 @@ class Nanoparticle():
         import matplotlib.pyplot as plt
         from mpl_toolkits.mplot3d import Axes3D  # NOQA
         fig = plt.figure()
-        ax = fig.add_subplot(111, projection='3d')
+        ax = fig.add_subplot(111, projection='3d', aspect=1.0)
         self.make_plot(ax, alpha=alpha, linewidth=linewidth, colors=colors)
         plt.subplots_adjust(left=0, bottom=0, right=1, top=1)
         fig.legend(frameon=False)

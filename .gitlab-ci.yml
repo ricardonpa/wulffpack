@@ -20,7 +20,7 @@ build:
 run_tests:
   stage: test
   dependencies:
-    - build_linux
+    - build
   tags:
     - linux
   script:

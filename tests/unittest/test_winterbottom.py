@@ -6,7 +6,7 @@ import numpy as np
 from ase.build import bulk
 from ase import Atoms
 from wulffpack import Winterbottom
-from wulffpack.core import Nanoparticle
+from wulffpack.core import BaseParticle
 
 
 class TestWinterbottom(unittest.TestCase):
@@ -43,7 +43,7 @@ class TestWinterbottom(unittest.TestCase):
                                 primitive_structure=self.prim,
                                 natoms=self.natoms)
         self.assertIsInstance(particle, Winterbottom)
-        self.assertIsInstance(particle, Nanoparticle)
+        self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 6)
 
@@ -57,7 +57,7 @@ class TestWinterbottom(unittest.TestCase):
                                 interface_direction=(3, 2, 1),
                                 interface_energy=self.interface_energy)
         self.assertIsInstance(particle, Winterbottom)
-        self.assertIsInstance(particle, Nanoparticle)
+        self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 13)
 

@@ -30,7 +30,8 @@ matplotlib.
 
    Three equilibrium shapes created by WulffPack: truncated octahedron (left),
    truncated decahedron (middle), and truncated icosahedron (right). The
-   figure was created with the code in :func:`this example <wulffpack.core.Nanoparticle.make_plot>`.
+   figure was created with the code in
+   :func:`this example <wulffpack.core.BaseParticle.make_plot>`.
 
 .. toctree::
    :maxdepth: 2

@@ -7,7 +7,7 @@ from ase.build import bulk
 from ase import Atoms
 from wulffpack import Decahedron
 from wulffpack.decahedron import _get_decahedral_scale_factor
-from wulffpack.core import Nanoparticle
+from wulffpack.core import BaseParticle
 from wulffpack.core.geometry import get_angle
 
 
@@ -38,7 +38,7 @@ class TestDecahedron(unittest.TestCase):
         particle = Decahedron(surface_energies=self.surface_energies,
                               twin_energy=self.twin_energy)
         self.assertIsInstance(particle, Decahedron)
-        self.assertIsInstance(particle, Nanoparticle)
+        self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 4)
 
@@ -94,7 +94,7 @@ class TestFacetedDecahedron(unittest.TestCase):
                                chemical_symbol=self.chemical_symbol,
                                lattice_parameter=self.lattice_parameter)
         self.assertIsInstance(particle, Decahedron)
-        self.assertIsInstance(particle, Nanoparticle)
+        self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 9)
 

@@ -7,7 +7,7 @@ from ase.build import bulk
 from ase import Atoms
 from wulffpack import Icosahedron
 from wulffpack.icosahedron import _get_icosahedral_scale_factor
-from wulffpack.core import Nanoparticle
+from wulffpack.core import BaseParticle
 from wulffpack.core.geometry import get_angle
 
 
@@ -39,7 +39,7 @@ class TestIcosahedron(unittest.TestCase):
         particle = Icosahedron(surface_energies=self.surface_energies,
                                twin_energy=self.twin_energy)
         self.assertIsInstance(particle, Icosahedron)
-        self.assertIsInstance(particle, Nanoparticle)
+        self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 3)
 
@@ -96,7 +96,7 @@ class TestFacetedIcosahedron(unittest.TestCase):
                                chemical_symbol=self.chemical_symbol,
                                lattice_parameter=self.lattice_parameter)
         self.assertIsInstance(particle, Icosahedron)
-        self.assertIsInstance(particle, Nanoparticle)
+        self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 4)
 

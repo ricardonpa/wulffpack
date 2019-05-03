@@ -5,18 +5,18 @@ import unittest
 import numpy as np
 from ase.build import bulk
 from ase import Atoms
-from wulffpack.core import (Nanoparticle,
+from wulffpack.core import (BaseParticle,
                             Form,
                             Facet)
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 
 
-class TestNanoparticle(unittest.TestCase):
-    """Test of base class Nanoparticle"""
+class TestBaseParticle(unittest.TestCase):
+    """Test of base class BaseParticle"""
 
     def __init__(self, *args, **kwargs):
-        super(TestNanoparticle, self).__init__(*args, **kwargs)
+        super(TestBaseParticle, self).__init__(*args, **kwargs)
         self.prim = bulk('Pd', crystalstructure='fcc', a=4.0, cubic=True)
         self.natoms = 300
         self.ngrains = 2
@@ -39,16 +39,16 @@ class TestNanoparticle(unittest.TestCase):
         """Setup before each test."""
         forms = [Form((1, 0, 0), self.energy, self.reciprocal_cell,
                       self.symmetries, (1, 0, 0))]
-        self.particle = Nanoparticle(forms, self.prim, self.natoms,
+        self.particle = BaseParticle(forms, self.prim, self.natoms,
                                      self.ngrains)
 
     def test_init(self):
         """Tests that initialization of tested class works."""
         forms = [Form((1, 0, 0), self.energy, self.reciprocal_cell,
                       self.symmetries, (1, 0, 0))]
-        particle = Nanoparticle(forms, self.prim, self.natoms,
+        particle = BaseParticle(forms, self.prim, self.natoms,
                                 self.ngrains)
-        self.assertIsInstance(particle, Nanoparticle)
+        self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(particle.natoms, self.natoms)
         self.assertEqual(particle._ngrains, self.ngrains)
 

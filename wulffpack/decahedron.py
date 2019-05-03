@@ -2,7 +2,7 @@ from typing import Dict
 import numpy as np
 from ase import Atoms
 from ase.build import bulk
-from .core import Nanoparticle
+from .core import BaseParticle
 from .core.form import setup_forms
 from .core.geometry import (get_primitive_with_symmetries,
                             get_angle,
@@ -10,7 +10,7 @@ from .core.geometry import (get_primitive_with_symmetries,
                             break_symmetry)
 
 
-class Decahedron(Nanoparticle):
+class Decahedron(BaseParticle):
     """
     A `Decahedron` object is a generalized Wulff construction
     of a decahedral particle.

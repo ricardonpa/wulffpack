@@ -6,7 +6,7 @@ import numpy as np
 from ase.build import bulk
 from ase import Atoms
 from wulffpack import SingleCrystal
-from wulffpack.core import Nanoparticle
+from wulffpack.core import BaseParticle
 
 
 class TestSingleCrystal(unittest.TestCase):
@@ -37,7 +37,7 @@ class TestSingleCrystal(unittest.TestCase):
                                  primitive_structure=self.prim,
                                  natoms=self.natoms)
         self.assertIsInstance(particle, SingleCrystal)
-        self.assertIsInstance(particle, Nanoparticle)
+        self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 2)
 
@@ -47,7 +47,7 @@ class TestSingleCrystal(unittest.TestCase):
 
         particle = SingleCrystal(surface_energies=self.surface_energies)
         self.assertIsInstance(particle, SingleCrystal)
-        self.assertIsInstance(particle, Nanoparticle)
+        self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 2)
 

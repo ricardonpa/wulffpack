@@ -2,7 +2,7 @@ from typing import Dict, Tuple, List
 import numpy as np
 from ase import Atoms
 from ase.build import bulk
-from .core.nanoparticle import Nanoparticle
+from .core import BaseParticle
 from .core.form import setup_forms
 from .core.geometry import (get_primitive_with_symmetries,
                             get_angle,
@@ -11,7 +11,7 @@ from .core.geometry import (get_primitive_with_symmetries,
                             is_array_in_arrays)
 
 
-class Icosahedron(Nanoparticle):
+class Icosahedron(BaseParticle):
     """
     An `Icosahedron` object is a generalized Wulff construction
     of a icosahedral particle.

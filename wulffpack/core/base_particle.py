@@ -7,7 +7,7 @@ from .facet import Facet
 from .form import Form
 
 
-class Nanoparticle():
+class BaseParticle():
     """
     Base class for Wulff constructions, useful for systems of
     (almost) any symmetry.

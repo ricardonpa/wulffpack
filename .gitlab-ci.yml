@@ -56,6 +56,7 @@ pages:
     - INSTDIR=$PWD/opt/lib/python
     - export PYTHONPATH=$INSTDIR:$PYTHONPATH
     - python3 -m pip install cloud_sptheme
+    - python3 -m pip install sphinx_autodoc_typehints 
     - sphinx-build doc/source/ public/
     # clean up
     - ls -l public/.well-known/acme-challenge/

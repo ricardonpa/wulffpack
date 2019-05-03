@@ -1,10 +1,36 @@
-.. wulffpack documentation master file, created by
-   sphinx-quickstart on Mon Apr 29 15:08:12 2019.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+.. raw:: html
 
-Welcome to WulffPack's documentation!
-=====================================
+  <p>
+  <a href="https://gitlab.com/materials-modeling/wulffpack/commits/master"><img alt="pipeline status" src="https://gitlab.com/materials-modeling/wulffpack/badges/master/pipeline.svg" /></a>
+  <a href="https://materials-modeling.gitlab.io/wulffpack/coverage"><img alt="coverage report" src="https://gitlab.com/materials-modeling/wulffpack/badges/master/coverage.svg" /></a>
+  </p>
+
+WulffPack – a package for Wulff constructions
+=============================================
+
+WulffPack is a Python package for making Wulff constructions, typically for
+finding the equilibrium shape of nanoparticles. WulffPack constructs both
+continuum models and atomistic structures for further modeling with, e.g.,
+molecular dynamics or electronic structure methods.
+
+.. code-block:: python
+   
+    surface_energies = {(1, 1, 1): 1.0, (1, 0, 0): 1.2}
+    particle = SingleCrystal(surface_energies)
+    particle.show()
+    write('atoms.xyz', particle)
+
+WulffPack handles the regular, single crystalline Wulff construction as well
+as decahedra, icosahedra, and particles in contact with a flat interface
+(Winterbottom construction). Resulting shapes are easily visualized with
+matplotlib.
+
+.. figure:: _static/particles.png
+   :alt: Three particles
+
+   Three equilibrium shapes created by WulffPack: truncated octahedron (left),
+   truncated decahedron (middle), and truncated icosahedron (right). The
+   figure was created with the code in :func:`this example <wulffpack.core.Nanoparticle.make_plot>`.
 
 .. toctree::
    :maxdepth: 2

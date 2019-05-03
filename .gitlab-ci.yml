@@ -1,0 +1,9 @@
+image: python:latest
+    
+stages:
+  - build
+  - test
+
+build:
+  script: 
+    - python -m pip install spglib

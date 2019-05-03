@@ -39,3 +39,34 @@ run_tests:
     paths:
       - htmlcov
     expire_in: 14 days
+    
+    
+pages:
+  stage: deploy
+  dependencies:
+    - build
+    - test
+  script:
+    # prepare homepage
+    - mkdir public
+    # letsencrypt setup
+    - fname=`awk '{split($0, s, "."); print s[1]}' doc/letsencrypt-setup.html`
+    - mkdir -p public/.well-known/acme-challenge/
+    - mv doc/letsencrypt-setup.html public/.well-known/acme-challenge/$fname
+    # code coverage report
+    - cp -dr htmlcov/ public/coverage/
+    # build user guide
+    - INSTDIR=$PWD/opt/lib/python
+    - export PYTHONPATH=$INSTDIR:$PYTHONPATH
+    - python3 -m pip install cloud_sptheme
+    - sphinx-build doc/source/ public/
+    # clean up
+    - ls -l public/.well-known/acme-challenge/
+    - ls -l public/
+    - chmod go-rwX -R public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - master
+

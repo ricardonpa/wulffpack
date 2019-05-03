@@ -1,5 +1,9 @@
 image: python:3.7-alpine
+    
+stages:
+  - build
+  - test
 
-test:
+build:
   script: 
-    - echo test
+    - python -m pip install spglib

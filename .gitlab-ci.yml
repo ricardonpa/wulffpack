@@ -61,7 +61,6 @@ pages:
     - python3 -m pip install sphinx_rtd_theme
     - sphinx-build doc/source/ public/
     # clean up
-    - ls -l public/.well-known/acme-challenge/
     - ls -l public/
     - chmod go-rwX -R public/
   artifacts:

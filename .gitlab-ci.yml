@@ -6,4 +6,4 @@ stages:
 
 build:
   script: 
-    - python -m pip install wulffpack
+    - python setup.py install

@@ -16,6 +16,7 @@ test:
   dependencies:
     - build
   script:
+    - python -m pip install coverage
     - coverage run tests/main.py
     - coverage report -m
     - coverage html -d coverage

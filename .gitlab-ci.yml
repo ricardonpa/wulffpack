@@ -50,10 +50,6 @@ pages:
   script:
     # prepare homepage
     - mkdir public
-    # letsencrypt setup
-    - fname=`awk '{split($0, s, "."); print s[1]}' doc/letsencrypt-setup.html`
-    - mkdir -p public/.well-known/acme-challenge/
-    - mv doc/letsencrypt-setup.html public/.well-known/acme-challenge/$fname
     # code coverage report
     - cp -dr htmlcov/ public/coverage/
     # build user guide

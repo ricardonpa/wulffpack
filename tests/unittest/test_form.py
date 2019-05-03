@@ -15,7 +15,6 @@ class TestForm(unittest.TestCase):
         self.miller_indices = (1, 1, -1)
         self.energy = 3.14
         self.parent_miller_indices = (1, 1, 1)
-        self.tag = 'test-tag'
         self.reciprocal_cell = np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
         self.symmetries = [np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1]]),
                            np.array([[-1, 0, 0], [0, -1, 0], [0, 0, -1]]),
@@ -34,21 +33,18 @@ class TestForm(unittest.TestCase):
         """Setup before each test."""
         self.form = Form(self.miller_indices, self.energy,
                          self.reciprocal_cell, self.symmetries,
-                         self.parent_miller_indices,
-                         self.tag)
+                         self.parent_miller_indices)
 
     def test_init(self):
         """Tests that initialization of tested class works."""
         form = Form(self.miller_indices, self.energy,
                     self.reciprocal_cell, self.symmetries,
-                    self.parent_miller_indices,
-                    self.tag)
+                    self.parent_miller_indices)
         self.assertIsInstance(form, Form)
         self.assertEqual(form.miller_indices, self.miller_indices)
         self.assertEqual(form.parent_miller_indices,
                          self.parent_miller_indices)
         self.assertEqual(form.energy, self.energy)
-        self.assertEqual(form.tag, self.tag)
 
         # Test that the right facets were created
         self.assertEqual(len(form.facets), 2)

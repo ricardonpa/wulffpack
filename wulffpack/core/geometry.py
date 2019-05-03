@@ -39,12 +39,6 @@ def get_angle(v1, v2, tol=1e-5):
     return np.arccos(cos)
 
 
-def get_vertex(v1, v2, v3, b):
-    A = np.array([v1, v2, v3])
-    vertex = np.linalg.solve(A, b)
-    return vertex
-
-
 def get_rotation_matrix(theta, u):
     u /= np.linalg.norm(u)
     R = np.zeros((3, 3))

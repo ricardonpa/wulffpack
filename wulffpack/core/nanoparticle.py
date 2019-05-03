@@ -2,8 +2,7 @@ import itertools
 from typing import Dict, List
 import numpy as np
 from ase import Atoms
-from .geometry import (get_vertex,
-                       simplify_miller_indices)
+from .geometry import simplify_miller_indices
 from .facet import Facet
 from .form import Form
 
@@ -67,15 +66,15 @@ class Nanoparticle():
         # Find all intersections between three planes
         for form_group in itertools.combinations_with_replacement(forms, r=3):
             form_i, form_j, form_k = form_group
-            facet_i = form_i.facets[0]
+            facet_i = form_i.facets[0]  # Only need to consider one representative for each form
             for facet_j, facet_k in itertools.product(form_j.facets, form_k.facets):
                 try:
-                    vertex = get_vertex(facet_i.normal,
-                                        facet_j.normal,
-                                        facet_k.normal,
-                                        [facet_i.energy,
-                                         facet_j.energy,
-                                         facet_k.energy])
+                    vertex = np.linalg.solve(np.array([facet_i.normal,
+                                                       facet_j.normal,
+                                                       facet_k.normal]),
+                                             np.array([facet_i.energy,
+                                                       facet_j.energy,
+                                                       facet_k.energy]))
                 except np.linalg.LinAlgError:
                     continue
 
@@ -132,7 +131,7 @@ class Nanoparticle():
                 return form
         return None
 
-    def make_plot(self, ax, alpha: float = 0.85, linewidth: float = 0.8, colors=None):
+    def make_plot(self, ax, alpha: float=0.85, linewidth: float=0.8, colors=None):
         """
         Plot a particle in an axis object. This function can be used to
         make customized plots of particles.
@@ -175,7 +174,8 @@ class Nanoparticle():
             plt.show()
 
         """
-        from mpl_toolkits.mplot3d.art3d import Poly3DCollection, Line3DCollection
+        from mpl_toolkits.mplot3d.art3d import (Poly3DCollection,
+                                                Line3DCollection)
 
         # Standardize color dict
         if colors is None:
@@ -278,7 +278,7 @@ class Nanoparticle():
         ax.set_zticks([])
         ax.axis('off')
 
-    def show(self, alpha: float = 0.85, linewidth: float = 0.8, colors: dict = None):
+    def show(self, alpha: float=0.85, linewidth: float=0.8, colors: dict=None):
         """
         Use matplotlib to show a rendition of the particle.
 
@@ -293,6 +293,7 @@ class Nanoparticle():
             example `{(1, 1, 1): '#FF0000'}`
         """
         import matplotlib.pyplot as plt
+        from mpl_toolkits.mplot3d import Axes3D  # NOQA
         fig = plt.figure()
         ax = fig.add_subplot(111, projection='3d')
         self.make_plot(ax, alpha=alpha, linewidth=linewidth, colors=colors)
@@ -344,8 +345,8 @@ class Nanoparticle():
                 continue
             area = form.area
             total_area += area
-            surface_fractions[form.parent_miller_indices] = \
-                surface_fractions.get(form.parent_miller_indices, 0) + area
+            surface_fractions[form.parent_miller_indices] = surface_fractions.get(
+                form.parent_miller_indices, 0) + area
         for form in surface_fractions:
             surface_fractions[form] = surface_fractions[form] / total_area
         return surface_fractions
@@ -390,7 +391,7 @@ class Nanoparticle():
             for i, vertex in enumerate(facet.vertices):
                 facet.vertices[i] = vertex + translation
 
-    def rotate_particle(self, rotation: np.ndarray, tol: float = 1e-5):
+    def rotate_particle(self, rotation: np.ndarray, tol: float=1e-5):
         """
         Rotate the particle.
 

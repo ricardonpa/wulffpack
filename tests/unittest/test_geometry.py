@@ -7,7 +7,6 @@ from ase.build import bulk
 from ase import Atoms
 from wulffpack.core.geometry import (get_tetrahedral_volume,
                                      get_angle,
-                                     get_vertex,
                                      get_rotation_matrix,
                                      break_symmetry,
                                      get_primitive_with_symmetries,
@@ -44,17 +43,6 @@ class TestGeometry(unittest.TestCase):
         v1 = (-1., 0., 0.)
         v2 = (1., 0., 0.)
         self.assertAlmostEqual(get_angle(v1, v2), np.pi)
-
-    def test_get_vertex(self):
-        """Tests calculation of intersection between three planes"""
-        v1 = [1., 0., 0.]
-        v2 = [0., 1., 0.]
-        v3 = [0., 0., 1.]
-        b = np.array([2., 3., -5.])
-        self.assertTrue(np.allclose(get_vertex(v1, v2, v3, b), b))
-
-        b = np.array([2., 3., -5.])
-        self.assertTrue(np.allclose(get_vertex(v3, v2, v1, b), np.array(list(reversed(b)))))
 
     def test_get_rotation_matrix(self):
         """Tests calculation of rotation matrix"""

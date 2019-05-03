@@ -94,7 +94,7 @@ class TestNanoparticle(unittest.TestCase):
         self.particle.forms[0].parent_miller_indices = 'interface'
         self.particle.make_plot(ax, colors={(1, 0, 0): (0, 1, 0), 'interface': (1, 0, 0)})
         self.assertIsInstance(ax, Axes3D)
-
+        
     def test_yield_facets(self):
         """Tests yield facets functionality"""
         count = 0

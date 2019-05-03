@@ -6,6 +6,7 @@ import numpy as np
 from ase.build import bulk
 from ase import Atoms
 from wulffpack import Icosahedron
+from wulffpack.icosahedron import _get_icosahedral_scale_factor
 from wulffpack.core import Nanoparticle
 from wulffpack.core.geometry import get_angle
 
@@ -30,7 +31,8 @@ class TestIcosahedron(unittest.TestCase):
         self.particle = Icosahedron(surface_energies=self.surface_energies,
                                     twin_energy=self.twin_energy,
                                     natoms=self.natoms,
-                                    chemical_symbol=self.chemical_symbol)
+                                    chemical_symbol=self.chemical_symbol,
+                                    lattice_parameter=self.lattice_parameter)
 
     def test_init(self):
         """Tests that initialization of tested class works."""
@@ -54,3 +56,51 @@ class TestIcosahedron(unittest.TestCase):
         for fivefold in fivefolds:
             self.assertIsInstance(fivefold, np.ndarray)
         self.assertAlmostEqual(get_angle(*fivefolds), 1.10714871779)
+
+    def test_icosahedral_scale_factor(self):
+        """Tests retrieval of icosahedral scale factor"""
+        self.assertAlmostEqual(_get_icosahedral_scale_factor(), 1.08036303)
+
+
+class TestFacetedIcosahedron(unittest.TestCase):
+    """Test of base class Icosahedron with more surface energies"""
+
+    def __init__(self, *args, **kwargs):
+        super(TestFacetedIcosahedron, self).__init__(*args, **kwargs)
+        self.natoms = 1500
+        self.surface_energies = {(1, 1, 1): 1.2,
+                                 (1, 0, 0): 1.2,
+                                 (1, 1, 0): 1.2,
+                                 (2, 1, 0): 1.2}
+        self.twin_energy = 0.05
+        self.lattice_parameter = 1.0
+        self.chemical_symbol = 'H'
+
+    def shortDescription(self):
+        """Silences unittest from printing the docstrings in test cases."""
+        return None
+
+    def setUp(self):
+        """Setup before each test."""
+        self.particle = Icosahedron(surface_energies=self.surface_energies,
+                                    twin_energy=self.twin_energy,
+                                    natoms=self.natoms,
+                                    chemical_symbol=self.chemical_symbol,
+                                    lattice_parameter=self.lattice_parameter)
+
+    def test_init(self):
+        """Tests that initialization of tested class works."""
+        particle = Icosahedron(surface_energies=self.surface_energies,
+                               twin_energy=self.twin_energy,
+                               natoms=self.natoms,
+                               chemical_symbol=self.chemical_symbol,
+                               lattice_parameter=self.lattice_parameter)
+        self.assertIsInstance(particle, Icosahedron)
+        self.assertIsInstance(particle, Nanoparticle)
+        self.assertEqual(particle._ngrains, 1)
+        self.assertEqual(len(particle.forms), 4)
+
+    def test_atoms(self):
+        """Tests atoms property"""
+        atoms = self.particle.atoms
+        self.assertEqual(atoms.get_chemical_formula(), '{}1343'.format(self.chemical_symbol))

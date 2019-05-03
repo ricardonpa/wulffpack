@@ -1,12 +1,9 @@
 import itertools
-from typing import Union, Dict, List
+from typing import Dict, List
 import numpy as np
 from ase import Atoms
-from ase.build import bulk
-from spglib import get_symmetry_dataset
 from .geometry import (get_vertex,
-                       simplify_miller_indices,
-                       is_array_in_arrays)
+                       simplify_miller_indices)
 from .facet import Facet
 from .form import Form
 
@@ -296,7 +293,6 @@ class Nanoparticle():
             example `{(1, 1, 1): '#FF0000'}`
         """
         import matplotlib.pyplot as plt
-        from mpl_toolkits.mplot3d import Axes3D
         fig = plt.figure()
         ax = fig.add_subplot(111, projection='3d')
         self.make_plot(ax, alpha=alpha, linewidth=linewidth, colors=colors)
@@ -412,6 +408,7 @@ class Nanoparticle():
             for i, vertex in enumerate(facet.vertices):
                 facet.vertices[i] = np.dot(rotation, vertex)
             facet.normal = np.dot(rotation, facet.normal)
+            facet.original_normal = np.dot(rotation, facet.original_normal)
         self.primitive_structure.cell = np.dot(rotation, self.primitive_structure.cell.T).T
         for atom in self.primitive_structure:
             atom.position = np.dot(rotation, atom.position)

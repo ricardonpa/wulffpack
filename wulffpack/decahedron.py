@@ -37,7 +37,7 @@ class Decahedron(Nanoparticle):
 
     Example
     -------
-    The following example illustrates some possible uses of a 
+    The following example illustrates some possible uses of a
     `Decahedron` object::
 
         from wulffpack import Decahedron
@@ -68,17 +68,16 @@ class Decahedron(Nanoparticle):
 
         surface_energies['twin'] = twin_energy
         forms = setup_forms(surface_energies,
-                             prim.cell,
-                             symmetries,
-                             cubic_symmetries,
-                             twin_boundary=twin_boundaries[0])
+                            prim.cell,
+                            symmetries,
+                            cubic_symmetries,
+                            twin_boundary=twin_boundaries[0])
 
         super().__init__(forms=forms,
                          primitive_structure=prim,
                          natoms=natoms,
                          ngrains=5,
                          volume_scale=_get_decahedral_scale_factor()**2)
-
 
         # Duplicate a single tetrahedron to form a complete decahedron
         # with five tetrahedra
@@ -153,7 +152,7 @@ class Decahedron(Nanoparticle):
         # Begin with identifying the maximum projection on one of the
         # twin facets.
         max_projection = -1e9
-        twin_direction = self._twin_form.facets[0].normal
+        twin_direction = self._twin_form.facets[0].original_normal
         for atom in atoms:
             projection = np.dot(twin_direction, atom.position)
             if projection > max_projection:

@@ -4,6 +4,7 @@ from .facet import Facet
 from .geometry import (is_array_in_arrays,
                        where_is_array_in_arrays)
 
+
 class Form():
     """
     A `Form` object contains all facets that are equivalent by the
@@ -82,11 +83,11 @@ class Form():
 
 
 def setup_forms(surface_energies: Dict,
-                 cell: np.ndarray,
-                 symmetries_restricted: List[np.ndarray],
-                 symmetries_full: List[np.ndarray],
-                 twin_boundary: Union[List, tuple]=None,
-                 interface: Union[List, tuple]=None) -> Dict:
+                cell: np.ndarray,
+                symmetries_restricted: List[np.ndarray],
+                symmetries_full: List[np.ndarray],
+                twin_boundary: Union[List, tuple]=None,
+                interface: Union[List, tuple]=None) -> Dict:
     """
     Create an adapted dictionary of surface energies based on
     the symmetries specified.

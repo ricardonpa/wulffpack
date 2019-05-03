@@ -63,16 +63,16 @@ class Icosahedron(Nanoparticle):
         surface_energies['twin'] = twin_energy
 
         forms = setup_forms(surface_energies,
-                             prim.cell,
-                             symmetries,
-                             cubic_symmetries,
-                             twin_boundary=(-1, -1, 1))
+                            prim.cell,
+                            symmetries,
+                            cubic_symmetries,
+                            twin_boundary=(-1, -1, 1))
 
         super().__init__(forms=forms,
                          primitive_structure=prim,
                          natoms=natoms,
                          ngrains=20,
-                         volume_scale=get_icosahedral_scale_factor()**2)
+                         volume_scale=_get_icosahedral_scale_factor()**2)
 
         # Duplicate the single tetrahedron to form a complete icosahedron
         # with 20 tetrahedra
@@ -99,7 +99,7 @@ class Icosahedron(Nanoparticle):
                 if np.allclose(vertex, [0, 0, 0]):
                     continue
                 dist = vertex - np.dot(vertex, middle) * middle
-                facet.vertices[i] = vertex + (get_icosahedral_scale_factor() - 1) * dist
+                facet.vertices[i] = vertex + (_get_icosahedral_scale_factor() - 1) * dist
             # Tilt the normal
             previous_normal = facet.normal
             facet.normal = np.cross(facet.vertices[1] - facet.vertices[0],
@@ -178,28 +178,23 @@ class Icosahedron(Nanoparticle):
                 if np.allclose(atom.position, [0, 0, 0]):
                     continue
                 dist = atom.position - np.dot(atom.position, middle) * middle
-                atom.position = atom.position + (get_icosahedral_scale_factor() - 1) * dist
+                atom.position = atom.position + (_get_icosahedral_scale_factor() - 1) * dist
 
         # Make 20 grains
         symmetries = self._get_all_symmetry_operations()
         new_positions = []
 
         # Add the "bulk" of each tetrahedron
-        tetrahedra = [np.array([1., 1., 1])]
-        new_positions += _get_unique_coordinates(symmetries, tetrahedra, tetrahedron_atoms)
+        base_tetrahedron = np.array([1., 1., 1])
+        new_positions += _get_unique_coordinates(tetrahedron_atoms, symmetries, base_tetrahedron)
 
         # Add the atoms on the 30 twin boundaries
-        # TODO: First element of twin_atoms seems to
-        # always work but this should be checked.
-        fivefold_1, fivefold_2 = self._get_two_fivefold_axes()
-        twins = [(fivefold_1 + fivefold_2) / 2]
-        new_positions += _get_unique_coordinates(symmetries, twins, twin_atoms[0])
+        base_twin = np.array(sum(atom.position for atom in twin_atoms[0]))
+        new_positions += _get_unique_coordinates(twin_atoms[0], symmetries, base_twin)
 
         # Add the atoms along the fivefold axes
-        # TODO: Last element of fivefold_atoms seems to
-        # always work but this should be checked.
-        fivefolds = [np.array(fivefold_1)]
-        new_positions += _get_unique_coordinates(symmetries, fivefolds, fivefold_atoms[2])
+        base_fivefold = np.array(sum(atom.position for atom in fivefold_atoms[0]))
+        new_positions += _get_unique_coordinates(fivefold_atoms[0], symmetries, base_fivefold)
 
         atoms = Atoms('{}{}'.format(self.primitive_structure[0].symbol,
                                     len(new_positions)),
@@ -269,10 +264,31 @@ class Icosahedron(Nanoparticle):
         return symmetries
 
 
-def _get_unique_coordinates(symmetries, symmetrical_elements, atoms):
-    unique_coordinates = [atom.position for atom in atoms]
+def _get_unique_coordinates(atoms: Atoms,
+                            symmetries: List[np.ndarray],
+                            base_element: np.ndarray) -> List[np.ndarray]:
+    """
+    Duplicate atoms with a list of symmetries, but avoid putting
+    atoms on top of each other.
+
+    atoms
+        Atoms object to duplicate
+    symmetries
+        List of symmetry elements to act on atoms with
+    base_element
+        An vector in Cartesian coordinates. If two symmetry
+        elements carries this vector to the same position,
+        one symmetry element will be skipped.
+
+    Returns
+    -------
+    A list of Cartesian coordinates with new atomic positions,
+    including the original ones.
+    """
+    unique_coordinates = []
+    symmetrical_elements = []
     for R in symmetries:
-        element = np.dot(R, symmetrical_elements[0])
+        element = np.dot(R, base_element)
         if is_array_in_arrays(element, symmetrical_elements):
             continue
         else:
@@ -282,6 +298,6 @@ def _get_unique_coordinates(symmetries, symmetrical_elements, atoms):
     return unique_coordinates
 
 
-def get_icosahedral_scale_factor():
+def _get_icosahedral_scale_factor():
     k = (5 + np.sqrt(5)) / 8
     return np.sqrt(2 / (3 * k - 1))

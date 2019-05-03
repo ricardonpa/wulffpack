@@ -6,6 +6,7 @@ import numpy as np
 from ase.build import bulk
 from ase import Atoms
 from wulffpack import Decahedron
+from wulffpack.decahedron import _get_decahedral_scale_factor
 from wulffpack.core import Nanoparticle
 from wulffpack.core.geometry import get_angle
 
@@ -44,4 +45,60 @@ class TestDecahedron(unittest.TestCase):
     def test_atoms(self):
         """Tests atoms property"""
         atoms = self.particle.atoms
-        self.assertEqual(atoms.get_chemical_formula(), '{}390'.format(self.chemical_symbol))
+        self.assertEqual(atoms.get_chemical_formula(), '{}459'.format(self.chemical_symbol))
+
+    def test_fivefold_axis_vector(self):
+        """Tests fivefold axis vector property"""
+        vector = self.particle.fivefold_axis_vector
+        self.assertIsInstance(vector, np.ndarray)
+        self.assertAlmostEqual(np.linalg.norm(vector), 1.0)
+        angle_to_normal = get_angle(vector, self.particle._twin_form.facets[0].normal)
+        self.assertAlmostEqual(angle_to_normal, 1.57079632679)
+
+    def test_decahedral_scale_factor(self):
+        """Tests retrieval of decahedral scale factor"""
+        self.assertAlmostEqual(_get_decahedral_scale_factor(), 1.027486297)
+
+
+class TestFacetedDecahedron(unittest.TestCase):
+    """Test of base class Icosahedron with more surface energies"""
+
+    def __init__(self, *args, **kwargs):
+        super(TestFacetedDecahedron, self).__init__(*args, **kwargs)
+        self.natoms = 1500
+        self.surface_energies = {(1, 1, 1): 1.2,
+                                 (1, 0, 0): 1.2,
+                                 (1, 1, 0): 1.2,
+                                 (2, 1, 0): 1.2}
+        self.twin_energy = 0.05
+        self.lattice_parameter = 1.0
+        self.chemical_symbol = 'H'
+
+    def shortDescription(self):
+        """Silences unittest from printing the docstrings in test cases."""
+        return None
+
+    def setUp(self):
+        """Setup before each test."""
+        self.particle = Decahedron(surface_energies=self.surface_energies,
+                                    twin_energy=self.twin_energy,
+                                    natoms=self.natoms,
+                                    chemical_symbol=self.chemical_symbol,
+                                    lattice_parameter=self.lattice_parameter)
+
+    def test_init(self):
+        """Tests that initialization of tested class works."""
+        particle = Decahedron(surface_energies=self.surface_energies,
+                               twin_energy=self.twin_energy,
+                               natoms=self.natoms,
+                               chemical_symbol=self.chemical_symbol,
+                               lattice_parameter=self.lattice_parameter)
+        self.assertIsInstance(particle, Decahedron)
+        self.assertIsInstance(particle, Nanoparticle)
+        self.assertEqual(particle._ngrains, 1)
+        self.assertEqual(len(particle.forms), 9)
+
+    def test_atoms(self):
+        """Tests atoms property"""
+        atoms = self.particle.atoms
+        self.assertEqual(atoms.get_chemical_formula(), '{}1456'.format(self.chemical_symbol))

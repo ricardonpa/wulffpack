@@ -28,7 +28,7 @@ class SingleCrystal(Nanoparticle):
 
     Example
     -------
-    The following example illustrates some possible uses of a 
+    The following example illustrates some possible uses of a
     `SingleCrystal` object::
 
         from wulffpack import SingleCrystal
@@ -49,10 +49,10 @@ class SingleCrystal(Nanoparticle):
         if primitive_structure is None:
             primitive_structure = bulk('Au', crystalstructure='fcc', a=4.0)
         prim, symmetries = get_primitive_with_symmetries(primitive_structure)
-        forms = _setup_forms(surface_energies,
-                             prim.cell,
-                             symmetries,
-                             symmetries)
+        forms = setup_forms(surface_energies,
+                            prim.cell,
+                            symmetries,
+                            symmetries)
         super().__init__(forms=forms,
                          primitive_structure=prim,
                          natoms=natoms)

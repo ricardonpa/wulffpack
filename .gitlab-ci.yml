@@ -7,21 +7,35 @@ stages:
 build:
   stage: build
   script: 
-    - python setup.py install
+    - INSTDIR=$PWD/opt/lib/python
+    - mkdir -p $INSTDIR
+    - export PYTHONPATH=$INSTDIR:$PYTHONPATH
+    - python3 ./setup.py install --home=$PWD/opt
+  artifacts:
+    paths:
+      - opt/
+    expire_in: 14 days
 
-test:
+
+run_tests:
   stage: test
+  dependencies:
+    - build_linux
   tags:
     - linux
-  dependencies:
-    - build
   script:
     - python -m pip install coverage
+    - export PATH=${PATH}:${HOME}/.local/bin
+    # Python path used throughout
+    - INSTDIR=$PWD/opt/lib/python
+    - export PYTHONPATH=$INSTDIR:$PYTHONPATH
+    # run tests via coverage
     - coverage run tests/main.py
     - coverage report -m
-    - coverage html -d coverage
+    # generate html version of detailed coverage report
+    - coverage html
   coverage: '/TOTAL.+ ([0-9]{1,3}%)/'
   artifacts:
-    expire_in: 14 days
     paths:
-      - coverage/
+      - htmlcov
+    expire_in: 14 days

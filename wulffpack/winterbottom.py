@@ -1,6 +1,6 @@
 from typing import Dict
 import numpy as np
-from .core import Nanoparticle
+from .core import BaseParticle
 from .core.form import setup_forms
 from .core.geometry import (get_primitive_with_symmetries,
                             break_symmetry,
@@ -10,7 +10,7 @@ from ase import Atoms
 from ase.build import bulk
 
 
-class Winterbottom(Nanoparticle):
+class Winterbottom(BaseParticle):
     """
     A `Winterbottom` object is a Winterbottom construction, i.e.,
     the lowest energy shape adopted by a single crystalline particle

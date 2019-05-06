@@ -1,11 +1,11 @@
-from .core import Nanoparticle
+from .core import BaseParticle
 from .core.geometry import get_primitive_with_symmetries
 from .core.form import setup_forms
 from ase import Atoms
 from ase.build import bulk
 
 
-class SingleCrystal(Nanoparticle):
+class SingleCrystal(BaseParticle):
     """
     A `SingleCrystal` object is a Wulff construction of a single
     crystalline particle, i.e., a standard Wulff construction.

@@ -1,4 +1,4 @@
-from typing import List, Union
+from typing import List, Tuple, Union
 import numpy as np
 from .geometry import get_angle, get_tetrahedral_volume
 
@@ -24,7 +24,7 @@ class Facet(object):
         the first created tetrahedron
     """
 
-    def __init__(self, normal: Union[List, tuple],
+    def __init__(self, normal: Union[List[float], Tuple[float]],
                  energy: float,
                  symmetry: np.ndarray,
                  original_grain: bool=True):

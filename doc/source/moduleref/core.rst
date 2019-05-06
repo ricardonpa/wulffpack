@@ -4,12 +4,12 @@ Core components
 .. module:: wulffpack.core
 
 .. index::
-   single: Class reference; nanoparticle
+   single: Class reference; base_particle
 
-Nanoparticle
-------------
+Base particle
+-------------
 
-.. autoclass:: Nanoparticle
+.. autoclass:: BaseParticle
     :members:
     :undoc-members:
     :inherited-members:

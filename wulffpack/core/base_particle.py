@@ -7,15 +7,15 @@ from .facet import Facet
 from .form import Form
 
 
-class Nanoparticle():
+class BaseParticle():
     """
     Base class for Wulff constructions, useful for systems of
     (almost) any symmetry.
 
-    The Wulff construction proceeds in 5 steps:
+    The Wulff construction proceeds in four steps:
 
     1. The intersections between all inequivalent sets of three
-       facets are then identified. Intersections whose projections
+       facets are identified. Intersections whose projections
        on any facet is larger than the surface energy of that facet
        are discarded. All other intersections are saved in a list
        in the corresponding `Facet` object. For efficiency, not

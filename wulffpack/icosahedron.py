@@ -63,7 +63,7 @@ class Icosahedron(Nanoparticle):
         surface_energies['twin'] = twin_energy
 
         forms = setup_forms(surface_energies,
-                            prim.cell,
+                            prim.cell.T,
                             symmetries,
                             cubic_symmetries,
                             twin_boundary=(-1, -1, 1))

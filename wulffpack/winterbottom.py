@@ -73,7 +73,7 @@ class Winterbottom(Nanoparticle):
         surface_energies = surface_energies.copy()
         surface_energies['interface'] = interface_energy
         forms = setup_forms(surface_energies,
-                            prim.cell,
+                            prim.cell.T,
                             symmetries,
                             cubic_symmetries,
                             interface=interface_direction)

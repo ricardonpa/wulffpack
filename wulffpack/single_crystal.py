@@ -50,7 +50,7 @@ class SingleCrystal(Nanoparticle):
             primitive_structure = bulk('Au', crystalstructure='fcc', a=4.0)
         prim, symmetries = get_primitive_with_symmetries(primitive_structure)
         forms = setup_forms(surface_energies,
-                            prim.cell,
+                            prim.cell.T,
                             symmetries,
                             symmetries)
         super().__init__(forms=forms,

@@ -18,8 +18,8 @@ class Form():
         Miller indices for a representative member of the form.
     energy
         The surface energy per area for a facet in this form.
-    reciprocal_cell
-        The reciprocal cell, with the basis vectors as rows.
+    cell
+        The cell, with the basis vectors as columns.
     symmetries
         Symmetry elements of the system. If symmetry is broken
         by, e.g., the presence of an interface, this list
@@ -35,7 +35,7 @@ class Form():
 
     def __init__(self, miller_indices: tuple,
                  energy: float,
-                 reciprocal_cell: np.ndarray,
+                 cell: np.ndarray,
                  symmetries: List[np.ndarray],
                  parent_miller_indices: tuple,
                  tag: str = None):
@@ -47,13 +47,16 @@ class Form():
         # Create all facets belonging to this form
         self.facets = []
         used_normals = []
-        normal = np.dot(reciprocal_cell.T, self.miller_indices)
+        reciprocal_cell = np.linalg.inv(cell).T
+        normal = np.dot(reciprocal_cell, self.miller_indices)
+        normal_scaled = np.linalg.solve(cell, normal)
         for R in symmetries:
-            new_normal = tuple(np.dot(R, normal))
+            new_normal_scaled = np.dot(R, normal_scaled)
+            new_normal = np.dot(cell, new_normal_scaled)
             array_index = where_is_array_in_arrays(new_normal, used_normals)
             if array_index == -1:
                 # Then we found a new facet
-                self.facets.append(Facet(normal=new_normal,
+                self.facets.append(Facet(normal=tuple(new_normal),
                                          energy=energy,
                                          symmetry=R))
                 used_normals.append(new_normal)
@@ -113,7 +116,7 @@ def setup_forms(surface_energies: Dict,
         cubic case) or the string `'twin'/'interface`, values are
         corresponding surface energies
     cell
-        the basis vectors as rows
+        the basis vectors as columns
     symmetries_restricted
         the matrices for the symmetry elements in the broken symmetry
     symmetry_full
@@ -131,42 +134,44 @@ def setup_forms(surface_energies: Dict,
         broken symmetry case) with three integer, values are corresponding
         surface energies
     """
-    reciprocal_cell = np.linalg.inv(cell)
+    reciprocal_cell = np.linalg.inv(cell).T
     forms = []
     for form, energy in surface_energies.items():
-        inequivalent_normals = []
+        inequivalent_normals_scaled = []
         if form == 'twin':
             if twin_boundary:
                 forms.append(Form(miller_indices=twin_boundary,
                                   energy=energy / 2,
-                                  reciprocal_cell=reciprocal_cell,
+                                  cell=cell,
                                   symmetries=symmetries_restricted,
                                   parent_miller_indices=form))
         elif form == 'interface':
             if interface:
                 forms.append(Form(miller_indices=interface,
                                   energy=energy,
-                                  reciprocal_cell=reciprocal_cell,
+                                  cell=cell,
                                   symmetries=symmetries_restricted,
                                   parent_miller_indices=form))
         else:
-            normal = np.dot(reciprocal_cell.T, form)
+            normal = np.dot(reciprocal_cell, form) # Cartesian coords
+            normal_scaled = np.linalg.solve(cell, normal) # scaled coords
             for R_r in symmetries_full:
-                transformed_normal = tuple(np.dot(R_r, normal))
+                transformed_normal_scaled = tuple(np.dot(R_r, normal_scaled))
 
                 for R_f in symmetries_restricted:
-                    if is_array_in_arrays(np.dot(R_f, transformed_normal),
-                                          inequivalent_normals):
+                    if is_array_in_arrays(np.dot(R_f, transformed_normal_scaled),
+                                          inequivalent_normals_scaled):
                         break
                 else:
-                    miller = np.linalg.solve(reciprocal_cell.T, transformed_normal)
+                    transformed_normal = np.dot(cell, transformed_normal_scaled)
+                    miller = np.linalg.solve(reciprocal_cell, transformed_normal)
                     rounded_miller = np.round(miller)
                     assert np.allclose(miller, rounded_miller)
                     rounded_miller = tuple(int(i) for i in rounded_miller)
                     forms.append(Form(miller_indices=rounded_miller,
                                       energy=energy,
-                                      reciprocal_cell=reciprocal_cell,
+                                      cell=cell,
                                       symmetries=symmetries_restricted,
                                       parent_miller_indices=form))
-                    inequivalent_normals.append(transformed_normal)
+                    inequivalent_normals_scaled.append(transformed_normal_scaled)
     return forms

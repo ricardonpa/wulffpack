@@ -68,7 +68,7 @@ class Decahedron(Nanoparticle):
 
         surface_energies['twin'] = twin_energy
         forms = setup_forms(surface_energies,
-                            prim.cell,
+                            prim.cell.T,
                             symmetries,
                             cubic_symmetries,
                             twin_boundary=twin_boundaries[0])

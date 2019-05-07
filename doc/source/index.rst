@@ -37,7 +37,11 @@ matplotlib.
    :maxdepth: 2
    :caption: Contents:
 
+   installation
+   background
+   examples/index
    moduleref/index
+   bibliography
 
 Indices and tables
 ==================

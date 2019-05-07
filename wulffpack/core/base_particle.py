@@ -320,9 +320,9 @@ class BaseParticle():
                 yield facet
 
     @property
-    def surface_area(self) -> float:
+    def area(self) -> float:
         """
-        Returns total surface area of the particle (not including
+        Returns total area of the surface of the particle (not including
         twin boundaries).
         """
         area = 0

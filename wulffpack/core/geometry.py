@@ -137,9 +137,8 @@ def get_primitive_with_symmetries(primitive_structure: Atoms) -> (Atoms, List[np
                 cubic=True)
             symmetry_data = get_symmetry_dataset(primitive_structure)
     symmetries = []
-    for R, T in zip(symmetry_data['rotations'], symmetry_data['translations']):
-        if np.allclose(T, [0, 0, 0]):
-            symmetries.append(R)
+    for R, _ in zip(symmetry_data['rotations'], symmetry_data['translations']):
+        symmetries.append(R)
     return primitive_structure, symmetries
 
 

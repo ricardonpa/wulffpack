@@ -152,7 +152,7 @@ def setup_forms(surface_energies: Dict,
             normal = np.dot(reciprocal_cell, form) # Cartesian coords
             normal_scaled = np.linalg.solve(cell, normal) # scaled coords
             for R_r in symmetries_full:
-                transformed_normal_scaled = tuple(np.dot(R_r, normal_scaled))
+                transformed_normal_scaled = np.dot(R_r, normal_scaled)
 
                 for R_f in symmetries_restricted:
                     if is_array_in_arrays(np.dot(R_f, transformed_normal_scaled),

@@ -123,19 +123,20 @@ def get_primitive_with_symmetries(primitive_structure: Atoms) -> (Atoms, List[np
     if symmetry_data['pointgroup'] == 'm-3m' and len(primitive_structure) == 1:
         spacegroup = symmetry_data['number']
         if spacegroup == 225:  # fcc
+            
             primitive_structure = bulk(
                 primitive_structure[0].symbol,
                 crystalstructure='fcc',
                 a=(4 * primitive_structure.get_volume())**(1 / 3.),
                 cubic=True)
-            symmetry_data = get_symmetry_dataset(primitive_structure)
+            symmetry_data = get_symmetry_dataset(bulk('Au', a=1.0, crystalstructure='sc'))
         elif spacegroup == 229:  # bcc
             primitive_structure = bulk(
                 primitive_structure[0].symbol,
                 crystalstructure='bcc',
                 a=(2 * primitive_structure.get_volume())**(1 / 3.),
                 cubic=True)
-            symmetry_data = get_symmetry_dataset(primitive_structure)
+            symmetry_data = get_symmetry_dataset(bulk('Au', a=1.0, crystalstructure='sc'))
     symmetries = []
     for R, _ in zip(symmetry_data['rotations'], symmetry_data['translations']):
         symmetries.append(R)

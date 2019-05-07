@@ -102,7 +102,7 @@ class TestGeometry(unittest.TestCase):
         self.assertIsInstance(prim, Atoms)
         self.assertIsInstance(symmetries, list)
         self.assertEqual(len(prim), 4)
-        self.assertEqual(len(symmetries), 48)
+        self.assertEqual(len(symmetries), 192)
         self.assertIsInstance(symmetries[0], np.ndarray)
 
         # FCC, primitive cell

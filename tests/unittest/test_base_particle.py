@@ -103,16 +103,16 @@ class TestBaseParticle(unittest.TestCase):
             self.assertIsInstance(facet, Facet)
         self.assertEqual(count, 6)
 
-    def test_surface_area(self):
-        """Tests surface area property"""
+    def test_area(self):
+        """Tests area property"""
         target_volume = self.prim.get_volume() / len(self.prim) * self.natoms
         target_area = 6 * (target_volume / self.ngrains) ** (2 / 3.) * self.ngrains
-        self.assertAlmostEqual(target_area, self.particle.surface_area)
+        self.assertAlmostEqual(target_area, self.particle.area)
 
         # Test that twin boundaries are *not* included
         self.particle.forms[0].parent_miller_indices = 'twin'
         target_area = 0.0
-        self.assertAlmostEqual(target_area, self.particle.surface_area)
+        self.assertAlmostEqual(target_area, self.particle.area)
 
     def test_surface_energy(self):
         """Tests surface energy property"""

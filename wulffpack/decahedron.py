@@ -119,7 +119,7 @@ class Decahedron(BaseParticle):
         # Back up the vertices in a separate list
         # (that list is useful if creating an Atoms object)
         for facet in self._yield_facets():
-            facet.single_grain_vertices = facet.vertices.copy()
+            facet.original_vertices = facet.vertices.copy()
 
         # Strain the particle to fill space
         scale = _get_decahedral_scale_factor()

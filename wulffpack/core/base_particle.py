@@ -57,11 +57,11 @@ class BaseParticle():
                  natoms: int,
                  ngrains: int = 1,
                  volume_scale: int = 1.0):
-        self.natoms = natoms
+        self._natoms = natoms
         self._ngrains = ngrains
-        self.volume = self.natoms * primitive_structure.get_volume() / len(primitive_structure)
-        self.primitive_structure = primitive_structure
-        self.forms = forms
+        self._volume = self._natoms * primitive_structure.get_volume() / len(primitive_structure)
+        self._primitive_structure = primitive_structure
+        self._forms = forms
 
         # Find all intersections between three planes
         for form_group in itertools.combinations_with_replacement(forms, r=3):
@@ -118,10 +118,51 @@ class BaseParticle():
         for form in self.forms:
             current_volume += form.volume
         current_volume *= self._ngrains
-        scale = (self.volume / (current_volume * volume_scale)) ** (1 / 3)
+        scale_factor = (self.volume / (current_volume * volume_scale)) ** (1 / 3)
+        self._scale_size(scale_factor)
+
+    def _scale_size(self, scale_factor: float):
+        """
+        Scale the size of the particle.
+
+        Parameters
+        ----------
+        scale_factor
+            Factor that all coordinates will be scaled with.
+        """
         for facet in self._yield_facets():
             for i, vertex in enumerate(facet.vertices):
-                facet.vertices[i] = scale * vertex
+                facet.vertices[i] = scale_factor * vertex
+
+    @property
+    def natoms(self) -> List[int]:
+        """
+        The approximate number of atoms in the particle
+        (implicitly defining the volume).
+        """
+        return self._natoms
+
+    @natoms.setter
+    def natoms(self, natoms: int):
+        """
+        Change the approximate number of atoms and thus the volume.
+        """ 
+        scale_factor = (natoms / self._natoms) ** (1 / 3.)
+        self._scale_size(scale_factor)
+        self._natoms = natoms
+
+    @property
+    def forms(self) -> List[Form]:
+        """List of inequivalent forms for the particle"""
+        return self._forms
+
+    @property
+    def volume(self) -> float:
+        return self._volume
+
+    @property
+    def primitive_structure(self) -> Atoms:
+        return self._primitive_structure
 
     @property
     def _twin_form(self) -> Form:
@@ -285,7 +326,6 @@ class BaseParticle():
         ax.set_yticks([])
         ax.set_zticks([])
         ax.axis('off')
-
 
     def show(self, alpha: float=0.85, linewidth: float=0.8, colors: dict=None):
         """

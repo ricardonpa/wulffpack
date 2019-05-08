@@ -111,7 +111,6 @@ class Icosahedron(BaseParticle):
         # Make 20 grains
         symmetries = self._get_symmetry_operations()
         self._duplicate_particle(symmetries)
-        self._ngrains = 1
 
     @property
     def atoms(self) -> Atoms:

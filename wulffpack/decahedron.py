@@ -137,8 +137,6 @@ class Decahedron(BaseParticle):
             rotations.append(get_rotation_matrix(i * 2 * np.pi / 5, [0, 0, 1]))
         self._duplicate_particle(rotations)
 
-        self._ngrains = 1
-
     @property
     def atoms(self) -> Atoms:
         """

@@ -40,7 +40,6 @@ class TestIcosahedron(unittest.TestCase):
                                twin_energy=self.twin_energy)
         self.assertIsInstance(particle, Icosahedron)
         self.assertIsInstance(particle, BaseParticle)
-        self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 3)
 
     def test_atoms(self):
@@ -97,7 +96,6 @@ class TestFacetedIcosahedron(unittest.TestCase):
                                lattice_parameter=self.lattice_parameter)
         self.assertIsInstance(particle, Icosahedron)
         self.assertIsInstance(particle, BaseParticle)
-        self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 4)
 
     def test_atoms(self):

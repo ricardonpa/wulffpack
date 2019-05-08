@@ -38,7 +38,6 @@ class TestSingleCrystal(unittest.TestCase):
                                  natoms=self.natoms)
         self.assertIsInstance(particle, SingleCrystal)
         self.assertIsInstance(particle, BaseParticle)
-        self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 2)
 
         proportions = particle.facet_proportions
@@ -48,7 +47,6 @@ class TestSingleCrystal(unittest.TestCase):
         particle = SingleCrystal(surface_energies=self.surface_energies)
         self.assertIsInstance(particle, SingleCrystal)
         self.assertIsInstance(particle, BaseParticle)
-        self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 2)
 
         proportions = particle.facet_proportions

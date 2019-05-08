@@ -58,7 +58,6 @@ class BaseParticle():
                  ngrains: int = 1,
                  volume_scale: int = 1.0):
         self._natoms = natoms
-        self._ngrains = ngrains
         self._volume = self._natoms * primitive_structure.get_volume() / len(primitive_structure)
         self._primitive_structure = primitive_structure
         self._forms = forms
@@ -117,7 +116,7 @@ class BaseParticle():
         current_volume = 0
         for form in self.forms:
             current_volume += form.volume
-        current_volume *= self._ngrains
+        current_volume *= ngrains
         scale_factor = (self.volume / (current_volume * volume_scale)) ** (1 / 3)
         self._scale_size(scale_factor)
 
@@ -369,7 +368,7 @@ class BaseParticle():
         for form in self.forms:
             if form.parent_miller_indices != 'twin':
                 area += form.area
-        return self._ngrains * area
+        return area
 
     @property
     def surface_energy(self) -> float:
@@ -379,7 +378,7 @@ class BaseParticle():
         E = 0
         for form in self.forms:
             E += form.surface_energy
-        return self._ngrains * E
+        return E
 
     @property
     def facet_proportions(self) -> Dict[tuple, float]:

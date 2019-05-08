@@ -44,7 +44,6 @@ class TestWinterbottom(unittest.TestCase):
                                 natoms=self.natoms)
         self.assertIsInstance(particle, Winterbottom)
         self.assertIsInstance(particle, BaseParticle)
-        self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 6)
 
         proportions = particle.facet_proportions
@@ -58,7 +57,6 @@ class TestWinterbottom(unittest.TestCase):
                                 interface_energy=self.interface_energy)
         self.assertIsInstance(particle, Winterbottom)
         self.assertIsInstance(particle, BaseParticle)
-        self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 13)
 
         proportions = particle.facet_proportions

@@ -77,7 +77,7 @@ class Decahedron(BaseParticle):
                          primitive_structure=prim,
                          natoms=natoms,
                          ngrains=5,
-                         volume_scale=_get_decahedral_scale_factor()**2)
+                         volume_scale=_get_decahedral_scale_factor())
 
         # Duplicate a single tetrahedron to form a complete decahedron
         # with five tetrahedra

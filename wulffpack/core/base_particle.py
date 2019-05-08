@@ -58,7 +58,6 @@ class BaseParticle():
                  ngrains: int = 1,
                  volume_scale: int = 1.0):
         self._natoms = natoms
-        self._volume = self._natoms * primitive_structure.get_volume() / len(primitive_structure)
         self._primitive_structure = primitive_structure
         self._forms = forms
 
@@ -113,11 +112,8 @@ class BaseParticle():
             facet.remove_redundant_vertices()
 
         # Scale everyting such that the volume matches the specified one
-        current_volume = 0
-        for form in self.forms:
-            current_volume += form.volume
-        current_volume *= ngrains
-        scale_factor = (self.volume / (current_volume * volume_scale)) ** (1 / 3)
+        target_volume = self.natoms * primitive_structure.get_volume() / len(primitive_structure)
+        scale_factor = (target_volume / (ngrains * self.volume * volume_scale)) ** (1 / 3)
         self._scale_size(scale_factor)
 
     def _scale_size(self, scale_factor: float):
@@ -154,10 +150,6 @@ class BaseParticle():
     def forms(self) -> List[Form]:
         """List of inequivalent forms for the particle"""
         return self._forms
-
-    @property
-    def volume(self) -> float:
-        return self._volume
 
     @property
     def primitive_structure(self) -> Atoms:
@@ -357,6 +349,14 @@ class BaseParticle():
                 if only_original_grains and not facet.original_grain:
                     continue
                 yield facet
+
+    @property
+    def volume(self) -> float:
+        """Returns the volume of the particle"""
+        volume = 0
+        for form in self.forms:
+            volume += form.volume
+        return volume
 
     @property
     def area(self) -> float:

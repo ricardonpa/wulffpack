@@ -200,3 +200,11 @@ class TestBaseParticle(unittest.TestCase):
         atoms = self.particle._get_atoms()
         self.assertEqual(len(atoms), 3429)
         self.assertEqual(atoms.get_chemical_formula(), 'Pd3429')
+
+    def test_set_natoms(self):
+        """Tests setting of natoms"""
+        natoms_before = self.particle.natoms
+        volume_before = self.particle.volume
+        self.particle.natoms = 3 * natoms_before
+        self.assertEqual(self.particle.natoms, 3 * natoms_before)
+        self.assertAlmostEqual(self.particle.volume / volume_before, 3.0)

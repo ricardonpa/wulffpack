@@ -32,8 +32,6 @@ class Decahedron(BaseParticle):
         Lattice parameter (side length of the conventional cubic FCC cell).
     chemical_symbol
         The chemical symbol to be used if atomic structure is returned.
-    complete
-        If False, create only a fifth of the decahedron.
 
     Example
     -------
@@ -55,8 +53,7 @@ class Decahedron(BaseParticle):
                  twin_energy: float,
                  natoms: int = 1000,
                  lattice_parameter: float = 4.0,
-                 chemical_symbol: str = 'Au',
-                 complete: bool = True):
+                 chemical_symbol: str = 'Au'):
 
         prim = bulk(chemical_symbol, crystalstructure='fcc', a=lattice_parameter)
         prim, cubic_symmetries = get_primitive_with_symmetries(prim)

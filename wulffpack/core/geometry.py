@@ -123,7 +123,7 @@ def get_primitive_with_symmetries(primitive_structure: Atoms) -> (Atoms, List[np
     if symmetry_data['pointgroup'] == 'm-3m' and len(primitive_structure) == 1:
         spacegroup = symmetry_data['number']
         if spacegroup == 225:  # fcc
-            
+
             primitive_structure = bulk(
                 primitive_structure[0].symbol,
                 crystalstructure='fcc',
@@ -174,16 +174,3 @@ def where_is_array_in_arrays(array: np.ndarray, arrays: List[np.ndarray]) -> int
         if np.allclose(array, array_comp):
             return i
     return -1
-
-
-def simplify_miller_indices(miller_indices: tuple) -> tuple:
-    """
-    Take absolute value and sort Miller indices,
-    e.g., (-1, 2, 0) -> (0, 1, 2).
-
-    Parameters
-    ----------
-    miller_indices
-        Miller indices to modify
-    """
-    return tuple(sorted([abs(i) for i in miller_indices]))

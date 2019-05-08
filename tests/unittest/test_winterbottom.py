@@ -4,7 +4,6 @@ import unittest
 
 import numpy as np
 from ase.build import bulk
-from ase import Atoms
 from wulffpack import Winterbottom
 from wulffpack.core import BaseParticle
 

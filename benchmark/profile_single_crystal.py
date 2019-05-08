@@ -1,4 +1,4 @@
-from wulffpack import SingleCrystal
+from wulffpack import SingleCrystal  # NOQA
 import cProfile
 
 surface_energies = {(1, 1, 1): 1.0,

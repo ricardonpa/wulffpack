@@ -1,4 +1,4 @@
-from wulffpack import Decahedron
+from wulffpack import Decahedron  # NOQA
 import cProfile
 
 surface_energies = {(1, 1, 1): 1.0,

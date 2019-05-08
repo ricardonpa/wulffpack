@@ -2,7 +2,6 @@ import itertools
 from typing import Dict, List
 import numpy as np
 from ase import Atoms
-from .geometry import simplify_miller_indices
 from .facet import Facet
 from .form import Form
 
@@ -141,7 +140,7 @@ class BaseParticle():
     def natoms(self, natoms: int):
         """
         Change the approximate number of atoms and thus the volume.
-        """ 
+        """
         scale_factor = (natoms / self._natoms) ** (1 / 3.)
         self._scale_size(scale_factor)
         self._natoms = natoms
@@ -221,14 +220,6 @@ class BaseParticle():
         # Standardize color dict
         if colors is None:
             colors = {}
-        else:
-            new_colors = {}
-            for form, color in colors.items():
-                if isinstance(form, tuple):
-                    new_colors[simplify_miller_indices(form)] = color
-                else:
-                    new_colors[form] = color
-            colors = new_colors
 
         default_colors = ['#4f81f1',
                           '#f8c73b',
@@ -260,24 +251,19 @@ class BaseParticle():
             if form.parent_miller_indices == 'twin':
                 continue
 
-            if isinstance(form.parent_miller_indices, tuple):
-                simplified_miller = simplify_miller_indices(form.parent_miller_indices)
-            else:
-                simplified_miller = form.parent_miller_indices
-
             # Determine color
-            if simplified_miller in colors:
-                color = colors[simplified_miller]
+            if form.parent_miller_indices in colors:
+                color = colors[form.parent_miller_indices]
             else:
                 color = default_colors[0]
-                colors[simplified_miller] = color
+                colors[form.parent_miller_indices] = color
                 default_colors.pop(0)
 
             # Save the used forms to be able to make a legend
             # (the colors dict may contain forms that are not present
             # if it was supplied by the user)
-            if simplified_miller not in used_forms:
-                used_forms.append(simplified_miller)
+            if form.parent_miller_indices not in used_forms:
+                used_forms.append(form.parent_miller_indices)
 
             # Plot all facets in the form
             for facet in form.facets:

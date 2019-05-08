@@ -3,8 +3,6 @@
 import unittest
 
 import numpy as np
-from ase.build import bulk
-from ase import Atoms
 from wulffpack import Decahedron
 from wulffpack.decahedron import _get_decahedral_scale_factor
 from wulffpack.core import BaseParticle
@@ -84,18 +82,18 @@ class TestFacetedDecahedron(unittest.TestCase):
     def setUp(self):
         """Setup before each test."""
         self.particle = Decahedron(surface_energies=self.surface_energies,
-                                    twin_energy=self.twin_energy,
-                                    natoms=self.natoms,
-                                    chemical_symbol=self.chemical_symbol,
-                                    lattice_parameter=self.lattice_parameter)
+                                   twin_energy=self.twin_energy,
+                                   natoms=self.natoms,
+                                   chemical_symbol=self.chemical_symbol,
+                                   lattice_parameter=self.lattice_parameter)
 
     def test_init(self):
         """Tests that initialization of tested class works."""
         particle = Decahedron(surface_energies=self.surface_energies,
-                               twin_energy=self.twin_energy,
-                               natoms=self.natoms,
-                               chemical_symbol=self.chemical_symbol,
-                               lattice_parameter=self.lattice_parameter)
+                              twin_energy=self.twin_energy,
+                              natoms=self.natoms,
+                              chemical_symbol=self.chemical_symbol,
+                              lattice_parameter=self.lattice_parameter)
         self.assertIsInstance(particle, Decahedron)
         self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(len(particle.forms), 9)

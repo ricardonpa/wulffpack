@@ -34,3 +34,5 @@ htmlcov
 *.so
 
 .DS_Store
+
+*.xyz

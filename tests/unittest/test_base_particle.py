@@ -64,6 +64,10 @@ class TestBaseParticle(unittest.TestCase):
             self.assertEqual(len(facet.vertices), 4)
             self.assertAlmostEqual(facet.area, target_volume ** (2 / 3.))
 
+        # Check that the volume of the particle is OK
+        target_volume = self.prim.get_volume() * self.natoms / len(self.prim)
+        self.assertAlmostEqual(target_volume, particle.volume)
+
     def test_twin_form(self):
         """Tests twin form property"""
         self.assertEqual(self.particle._twin_form, None)

@@ -52,6 +52,10 @@ class TestWinterbottom(unittest.TestCase):
         self.assertAlmostEqual(proportions[(1, 0, 0)], 0.15594156)
         self.assertAlmostEqual(proportions['interface'], 0.19919779)
 
+        # Check that the volume of the particle is OK
+        target_volume = self.prim.get_volume() * self.natoms / len(self.prim)
+        self.assertAlmostEqual(target_volume, particle.volume)
+
         particle = Winterbottom(surface_energies=self.surface_energies,
                                 interface_direction=(3, 2, 1),
                                 interface_energy=self.interface_energy)
@@ -63,6 +67,10 @@ class TestWinterbottom(unittest.TestCase):
         self.assertAlmostEqual(proportions[(1, 1, 1)], 0.62751038)
         self.assertAlmostEqual(proportions[(1, 0, 0)], 0.16843563)
         self.assertAlmostEqual(proportions['interface'], 0.204053996)
+
+        # Check that the volume of the particle is OK
+        target_volume = 4.0**3 * 1000 / 4
+        self.assertAlmostEqual(target_volume, particle.volume)
 
     def test_atoms(self):
         """Tests atoms property"""

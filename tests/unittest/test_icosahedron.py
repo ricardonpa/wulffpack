@@ -3,8 +3,6 @@
 import unittest
 
 import numpy as np
-from ase.build import bulk
-from ase import Atoms
 from wulffpack import Icosahedron
 from wulffpack.icosahedron import _get_icosahedral_scale_factor
 from wulffpack.core import BaseParticle

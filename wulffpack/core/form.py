@@ -149,8 +149,8 @@ def setup_forms(surface_energies: Dict,
                                   symmetries=symmetries_restricted,
                                   parent_miller_indices=form))
         else:
-            normal = np.dot(reciprocal_cell, form) # Cartesian coords
-            normal_scaled = np.linalg.solve(cell, normal) # scaled coords
+            normal = np.dot(reciprocal_cell, form)  # Cartesian coords
+            normal_scaled = np.linalg.solve(cell, normal)  # scaled coords
             for R_r in symmetries_full:
                 transformed_normal_scaled = np.dot(R_r, normal_scaled)
 

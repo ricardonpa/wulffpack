@@ -4,7 +4,6 @@ import unittest
 
 import numpy as np
 from ase.build import bulk
-from ase import Atoms
 from wulffpack import SingleCrystal
 from wulffpack.core import BaseParticle
 
@@ -16,8 +15,8 @@ class TestSingleCrystal(unittest.TestCase):
         super(TestSingleCrystal, self).__init__(*args, **kwargs)
         self.natoms = 230
         self.surface_energies = {(1, 1, 1): 1.0,
-                                 (1, 0, 0): 2 / np.sqrt(3), # should lead to RTO
-                                 (2, 1, 1): 1.7}  
+                                 (1, 0, 0): 2 / np.sqrt(3),  # should lead to RTO
+                                 (2, 1, 1): 1.7}
         self.chemical_symbol = 'Pd'
         self.prim = bulk(self.chemical_symbol, crystalstructure='fcc', a=3.9)
 

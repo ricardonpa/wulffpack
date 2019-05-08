@@ -40,7 +40,14 @@ test:
     paths:
       - htmlcov
     expire_in: 14 days
-    
+  
+style_check:
+  stage: test
+  tags:
+    - linux
+  script:
+    - python3 tests/check_flake8__.py
+  allow_failure: true 
     
 pages:
   stage: deploy

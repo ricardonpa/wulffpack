@@ -57,11 +57,9 @@ class BaseParticle():
                  natoms: int,
                  ngrains: int = 1,
                  volume_scale: int = 1.0):
-        self.natoms = natoms
-        self._ngrains = ngrains
-        self.volume = self.natoms * primitive_structure.get_volume() / len(primitive_structure)
-        self.primitive_structure = primitive_structure
-        self.forms = forms
+        self._natoms = natoms
+        self._primitive_structure = primitive_structure
+        self._forms = forms
 
         # Find all intersections between three planes
         for form_group in itertools.combinations_with_replacement(forms, r=3):
@@ -114,14 +112,48 @@ class BaseParticle():
             facet.remove_redundant_vertices()
 
         # Scale everyting such that the volume matches the specified one
-        current_volume = 0
-        for form in self.forms:
-            current_volume += form.volume
-        current_volume *= self._ngrains
-        scale = (self.volume / (current_volume * volume_scale)) ** (1 / 3)
+        target_volume = self.natoms * primitive_structure.get_volume() / len(primitive_structure)
+        scale_factor = (target_volume / (ngrains * self.volume * volume_scale)) ** (1 / 3)
+        self._scale_size(scale_factor)
+
+    def _scale_size(self, scale_factor: float):
+        """
+        Scale the size of the particle.
+
+        Parameters
+        ----------
+        scale_factor
+            Factor that all coordinates will be scaled with.
+        """
         for facet in self._yield_facets():
             for i, vertex in enumerate(facet.vertices):
-                facet.vertices[i] = scale * vertex
+                facet.vertices[i] = scale_factor * vertex
+
+    @property
+    def natoms(self) -> List[int]:
+        """
+        The approximate number of atoms in the particle
+        (implicitly defining the volume).
+        """
+        return self._natoms
+
+    @natoms.setter
+    def natoms(self, natoms: int):
+        """
+        Change the approximate number of atoms and thus the volume.
+        """ 
+        scale_factor = (natoms / self._natoms) ** (1 / 3.)
+        self._scale_size(scale_factor)
+        self._natoms = natoms
+
+    @property
+    def forms(self) -> List[Form]:
+        """List of inequivalent forms for the particle"""
+        return self._forms
+
+    @property
+    def primitive_structure(self) -> Atoms:
+        return self._primitive_structure
 
     @property
     def _twin_form(self) -> Form:
@@ -286,7 +318,6 @@ class BaseParticle():
         ax.set_zticks([])
         ax.axis('off')
 
-
     def show(self, alpha: float=0.85, linewidth: float=0.8, colors: dict=None):
         """
         Use matplotlib to show a rendition of the particle.
@@ -320,6 +351,14 @@ class BaseParticle():
                 yield facet
 
     @property
+    def volume(self) -> float:
+        """Returns the volume of the particle"""
+        volume = 0
+        for form in self.forms:
+            volume += form.volume
+        return volume
+
+    @property
     def area(self) -> float:
         """
         Returns total area of the surface of the particle (not including
@@ -329,7 +368,7 @@ class BaseParticle():
         for form in self.forms:
             if form.parent_miller_indices != 'twin':
                 area += form.area
-        return self._ngrains * area
+        return area
 
     @property
     def surface_energy(self) -> float:
@@ -339,7 +378,7 @@ class BaseParticle():
         E = 0
         for form in self.forms:
             E += form.surface_energy
-        return self._ngrains * E
+        return E
 
     @property
     def facet_proportions(self) -> Dict[tuple, float]:

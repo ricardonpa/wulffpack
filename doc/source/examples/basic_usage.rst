@@ -57,7 +57,7 @@ In the below example, a Wulff construction based on an hexagonal close-packed
 
 .. literalinclude:: ../../../examples/basic_usage.py
    :start-after: # Wulff construction for hcp
-   :end-before: # Wulff construction for decahedron
+   :end-before: # Change number of atoms
 
 The lower symmetry of HCP compared to FCC implies that Miller indices that
 were previously equivalent (such as (100) and (010)) are now independent and
@@ -70,6 +70,16 @@ need to be specified separately.
     which the conventional, cubic cell is used even if the primitive cell is
     specified as input. Bravais-Miller indices (the four integer notation
     often used for hexagonal lattices) are *not* used in :program:`WulffPack`.
+
+If a larger atoms object with the same shape is wanted, the quickest solution
+is to simply set the ``natoms`` attribute of the same particle.
+
+.. literalinclude:: ../../../examples/basic_usage.py
+   :start-after: # Change number of atoms
+   :end-before: # Wulff construction for decahedron
+
+By doing so, all the coordinates are scaled such that the volume matches the
+new number of atoms.
 
 Wulff construction of twinned particles
 ---------------------------------------

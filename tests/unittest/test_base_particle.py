@@ -18,8 +18,8 @@ class TestBaseParticle(unittest.TestCase):
     def __init__(self, *args, **kwargs):
         super(TestBaseParticle, self).__init__(*args, **kwargs)
         self.prim = bulk('Pd', crystalstructure='fcc', a=4.0, cubic=True)
-        self.natoms = 300
-        self.ngrains = 2
+        self.natoms = 3000
+        self.ngrains = 1
         self.energy = 1.1
 
         # Will form a cube
@@ -50,7 +50,6 @@ class TestBaseParticle(unittest.TestCase):
                                 self.ngrains)
         self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(particle.natoms, self.natoms)
-        self.assertEqual(particle._ngrains, self.ngrains)
 
         target_volume = self.prim.get_volume() / len(self.prim) * self.natoms
         self.assertAlmostEqual(particle.volume, target_volume)
@@ -63,7 +62,11 @@ class TestBaseParticle(unittest.TestCase):
         # It should be a cube, simple to check areas
         for facet in particle.forms[0].facets:
             self.assertEqual(len(facet.vertices), 4)
-            self.assertAlmostEqual(facet.area, (target_volume / self.ngrains) ** (2 / 3.))
+            self.assertAlmostEqual(facet.area, target_volume ** (2 / 3.))
+
+        # Check that the volume of the particle is OK
+        target_volume = self.prim.get_volume() * self.natoms / len(self.prim)
+        self.assertAlmostEqual(target_volume, particle.volume)
 
     def test_twin_form(self):
         """Tests twin form property"""
@@ -106,7 +109,7 @@ class TestBaseParticle(unittest.TestCase):
     def test_area(self):
         """Tests area property"""
         target_volume = self.prim.get_volume() / len(self.prim) * self.natoms
-        target_area = 6 * (target_volume / self.ngrains) ** (2 / 3.) * self.ngrains
+        target_area = 6 * target_volume ** (2 / 3.)
         self.assertAlmostEqual(target_area, self.particle.area)
 
         # Test that twin boundaries are *not* included
@@ -117,7 +120,7 @@ class TestBaseParticle(unittest.TestCase):
     def test_surface_energy(self):
         """Tests surface energy property"""
         target_volume = self.prim.get_volume() / len(self.prim) * self.natoms
-        target_area = 6 * (target_volume / self.ngrains) ** (2 / 3.) * self.ngrains
+        target_area = 6 * target_volume ** (2 / 3.)
         target_energy = target_area * self.energy
         self.assertAlmostEqual(target_energy, self.particle.surface_energy)
 
@@ -195,5 +198,13 @@ class TestBaseParticle(unittest.TestCase):
     def test_get_atoms(self):
         """Tests _get_atoms function"""
         atoms = self.particle._get_atoms()
-        self.assertEqual(len(atoms), 171)
-        self.assertEqual(atoms.get_chemical_formula(), 'Pd171')
+        self.assertEqual(len(atoms), 3429)
+        self.assertEqual(atoms.get_chemical_formula(), 'Pd3429')
+
+    def test_set_natoms(self):
+        """Tests setting of natoms"""
+        natoms_before = self.particle.natoms
+        volume_before = self.particle.volume
+        self.particle.natoms = 3 * natoms_before
+        self.assertEqual(self.particle.natoms, 3 * natoms_before)
+        self.assertAlmostEqual(self.particle.volume / volume_before, 3.0)

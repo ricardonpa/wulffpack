@@ -38,22 +38,28 @@ class TestSingleCrystal(unittest.TestCase):
                                  natoms=self.natoms)
         self.assertIsInstance(particle, SingleCrystal)
         self.assertIsInstance(particle, BaseParticle)
-        self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 2)
 
         proportions = particle.facet_proportions
         self.assertAlmostEqual(proportions[(1, 1, 1)], 0.77599076)
         self.assertAlmostEqual(proportions[(1, 0, 0)], 0.22400924)
+
+        # Check that the volume of the particle is OK
+        target_volume = self.prim.get_volume() * self.natoms / len(self.prim)
+        self.assertAlmostEqual(target_volume, particle.volume)
 
         particle = SingleCrystal(surface_energies=self.surface_energies)
         self.assertIsInstance(particle, SingleCrystal)
         self.assertIsInstance(particle, BaseParticle)
-        self.assertEqual(particle._ngrains, 1)
         self.assertEqual(len(particle.forms), 2)
 
         proportions = particle.facet_proportions
         self.assertAlmostEqual(proportions[(1, 1, 1)], 0.77599076)
         self.assertAlmostEqual(proportions[(1, 0, 0)], 0.22400924)
+
+        # Check that the volume of the particle is OK
+        target_volume = 4.0**3 * 1000 / 4
+        self.assertAlmostEqual(target_volume, particle.volume)
 
     def test_atoms(self):
         """Tests atoms property"""

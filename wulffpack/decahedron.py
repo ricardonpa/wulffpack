@@ -74,7 +74,7 @@ class Decahedron(BaseParticle):
                          primitive_structure=prim,
                          natoms=natoms,
                          ngrains=5,
-                         volume_scale=_get_decahedral_scale_factor()**2)
+                         volume_scale=_get_decahedral_scale_factor())
 
         # Duplicate a single tetrahedron to form a complete decahedron
         # with five tetrahedra
@@ -116,7 +116,7 @@ class Decahedron(BaseParticle):
         # Back up the vertices in a separate list
         # (that list is useful if creating an Atoms object)
         for facet in self._yield_facets():
-            facet.single_grain_vertices = facet.vertices.copy()
+            facet.original_vertices = facet.vertices.copy()
 
         # Strain the particle to fill space
         scale = _get_decahedral_scale_factor()
@@ -133,8 +133,6 @@ class Decahedron(BaseParticle):
         for i in range(1, 5):
             rotations.append(get_rotation_matrix(i * 2 * np.pi / 5, [0, 0, 1]))
         self._duplicate_particle(rotations)
-
-        self._ngrains = 1
 
     @property
     def atoms(self) -> Atoms:

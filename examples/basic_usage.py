@@ -24,6 +24,10 @@ particle = SingleCrystal(surface_energies,
 particle.show()
 write('hcp_single_crystal.xyz', particle.atoms)
 
+# Change number of atoms
+particle.natoms = 10000
+write('hcp_single_crystal_larger.xyz', particle.atoms)
+
 # Wulff construction for decahedron
 surface_energies = {(1, 0, 0): 1.1,
                     (1, 1, 1): 1.,

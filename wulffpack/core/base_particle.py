@@ -328,6 +328,42 @@ class BaseParticle():
         plt.axis('off')
         plt.show()
 
+    def write(self, filename: str):
+        """
+        Write particle to file. The file format is derived from the
+        filename. Currently supported fileformats are:
+
+            * Wavefront .obj
+
+        Parameters
+        ---------
+        filename
+            Filename of file to write to
+        """
+        supported_file_formats = ['obj']
+        fileformat = filename.split('.')[-1]
+        if fileformat not in supported_file_formats:
+            raise ValueError('File format {} not supported, '.format(fileformat) +
+                             'supported formats are: ' + ' '.join(supported_file_formats))
+        with open(filename, 'w') as f:
+            if fileformat == 'obj':
+                f.write('# Vertices\n')
+                for form in self.forms:
+                    for facet in form.facets:
+                        for vertex in facet.ordered_vertices[:-1]:
+                            f.write('v {:15.8f} {:15.8f} {:15.8f}\n'.format(*vertex))
+
+                f.write('# Faces\n')
+                vertex_counter = 1
+                for form in self.forms:
+                    # Define a group to be able to color each form separately
+                    f.write('g {}\n'.format(form.parent_miller_indices))
+                    for facet in form.facets:
+                        # Tie the face to the right vertices. Count starts from 1.
+                        s = ['{:5d}'.format(v + vertex_counter) for v in range(len(facet.vertices))]
+                        vertex_counter += len(facet.vertices)
+                        f.write('f ' + ' '.join(s) + '\n')
+
     def _yield_facets(self, only_original_grains=False) -> Facet:
         """Generate all facets that are included in the facets dictionary."""
         for form in self.forms:

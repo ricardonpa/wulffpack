@@ -3,6 +3,7 @@
 import unittest
 
 import numpy as np
+import tempfile
 from ase.build import bulk
 from ase import Atoms
 from wulffpack.core import (BaseParticle,
@@ -208,3 +209,23 @@ class TestBaseParticle(unittest.TestCase):
         self.particle.natoms = 3 * natoms_before
         self.assertEqual(self.particle.natoms, 3 * natoms_before)
         self.assertAlmostEqual(self.particle.volume / volume_before, 3.0)
+
+    def test_write(self):
+        """Tests function for writing to file"""
+        # Test that exception is raised when file format is not recognized
+        temp_file = tempfile.NamedTemporaryFile(suffix='.jpg')
+        with self.assertRaises(ValueError) as cm:
+            self.particle.write(temp_file.name)
+        self.assertIn('File format jpg not supported', str(cm.exception))
+
+        # Test that wavefront obj can be written
+        temp_file = tempfile.NamedTemporaryFile(suffix='.obj')
+        self.particle.write(temp_file.name)
+        with open(temp_file.name, 'r') as f:
+            data = f.readlines()
+            # Some random checks
+            self.assertIn('# Vertices', data[0])
+            self.assertEqual('v     18.17120593     18.17120593     18.17120593\n', data[1])
+            self.assertEqual('f    21    22    23    24\n', data[-1])
+            self.assertEqual('g (1, 0, 0)\n', data[-7])
+            self.assertEqual(len(data), 33)

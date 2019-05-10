@@ -33,6 +33,8 @@ class Icosahedron(BaseParticle):
         Lattice parameter (side length of the conventional cubic FCC cell).
     chemical_symbol
         The chemical symbol to be used if atomic structure is returned.
+    tol
+        Numerical tolerance parameter.
 
     Example
     -------
@@ -54,7 +56,8 @@ class Icosahedron(BaseParticle):
                  twin_energy: float,
                  natoms: int = 1000,
                  lattice_parameter: float = 4.0,
-                 chemical_symbol: str = 'Au'):
+                 chemical_symbol: str = 'Au',
+                 tol: float = 1e-5):
 
         prim = bulk(chemical_symbol, crystalstructure='fcc', a=lattice_parameter)
         prim, cubic_symmetries = get_primitive_with_symmetries(prim)
@@ -72,7 +75,8 @@ class Icosahedron(BaseParticle):
                          primitive_structure=prim,
                          natoms=natoms,
                          ngrains=20,
-                         volume_scale=_get_icosahedral_scale_factor()**2)
+                         volume_scale=_get_icosahedral_scale_factor()**2,
+                         tol=tol)
 
         # Duplicate the single tetrahedron to form a complete icosahedron
         # with 20 tetrahedra

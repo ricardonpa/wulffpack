@@ -22,12 +22,15 @@ class Facet(object):
         If True, this facet is part of an "original grain", i.e.,
         in the case of decahedron/icosahedron, it is part of
         the first created tetrahedron
+    tol
+        Numerical tolerance
     """
 
     def __init__(self, normal: Union[List[float], Tuple[float]],
                  energy: float,
                  symmetry: np.ndarray,
-                 original_grain: bool=True):
+                 original_grain: bool=True,
+                 tol: float=1e-5):
         self.normal = np.array(normal) / np.linalg.norm(normal)
         self.original_normal = self.normal.copy()
         self.energy = energy
@@ -35,8 +38,9 @@ class Facet(object):
         self.vertices = []
         self.original_grain = original_grain
         self.original_vertices = []
+        self.tol = tol
 
-    def add_vertex(self, vertex: Union[List, tuple], tol: float = 1e-5):
+    def add_vertex(self, vertex: Union[List, tuple]):
         """
         Add a vertex to the list of vertices. This function checks
         that there is not already such a vertex, to ensure that
@@ -48,18 +52,16 @@ class Facet(object):
         ----------
         vertex
             The vertex in Cartesian coordinates
-        tol
-            Numerical tolerance
         """
         # Need to check that the vertex is not already added
         # (relevant if more than three planes cross at the
         # same point, such as in a non-truncated octahedron)
         for comp_vertex in self.vertices:
-            if np.linalg.norm(vertex - comp_vertex) < tol:
+            if np.linalg.norm(vertex - comp_vertex) < self.tol:
                 return None
         # Check that it is in the right plane
         if len(self.vertices) > 0:
-            if abs(np.dot(vertex, self.normal) - self.distance_from_origin) > tol:
+            if abs(np.dot(vertex, self.normal) - self.distance_from_origin) > self.tol:
                 raise ValueError('Vertex {} does not lie in the same plane '
                                  'as previously added vertices.'.format(vertex))
         self.vertices.append(vertex)
@@ -86,7 +88,7 @@ class Facet(object):
                         continue
                     v2 = vertex_k - vertex_i
                     angleish = abs(get_angle(v2, v1)) / np.pi
-                    if abs(angleish - round(angleish)) > 1e-3:
+                    if abs(angleish - round(angleish)) > self.tol:
                         continue
                     # Then we have found three vertices on a line
                     # Now we need to remove the middle one

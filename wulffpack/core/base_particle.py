@@ -49,16 +49,20 @@ class BaseParticle():
         fill space. With this parameter, the volume is scaled such
         that the volume of the particle is correct *after* this
         straining.
+    tolerance
+        Numerical tolerance
     """
 
     def __init__(self, forms: List[Form],
                  primitive_structure: Atoms,
                  natoms: int,
                  ngrains: int = 1,
-                 volume_scale: int = 1.0):
+                 volume_scale: int = 1.0,
+                 tol: float = 1e-5):
         self._natoms = natoms
         self._primitive_structure = primitive_structure
         self._forms = forms
+        self.tol = tol
 
         # Find all intersections between three planes
         for form_group in itertools.combinations_with_replacement(forms, r=3):
@@ -97,18 +101,18 @@ class BaseParticle():
                                                             new_scaled_vertex))
                         handled_forms.append(form.miller_indices)
 
-        # Delete facets without vertices
-        to_pop = []
-        for i, form in enumerate(self.forms):
-            if not form.facets[0].vertices:
-                to_pop.append(i)
-        for i in reversed(to_pop):
-            self.forms.pop(i)
-
         # Remove vertices that are on the line between two other vertices
         # (relevant in the Winterbottom case)
         for facet in self._yield_facets():
             facet.remove_redundant_vertices()
+
+        # Delete facets without less than three vertices
+        to_pop = []
+        for i, form in enumerate(self.forms):
+            if len(form.facets[0].vertices) < 3:
+                to_pop.append(i)
+        for i in reversed(to_pop):
+            self.forms.pop(i)
 
         # Scale everyting such that the volume matches the specified one
         target_volume = self.natoms * primitive_structure.get_volume() / len(primitive_structure)
@@ -461,7 +465,7 @@ class BaseParticle():
             for i, vertex in enumerate(facet.vertices):
                 facet.vertices[i] = vertex + translation
 
-    def rotate_particle(self, rotation: np.ndarray, tol: float=1e-5):
+    def rotate_particle(self, rotation: np.ndarray):
         """
         Rotate the particle.
 
@@ -469,10 +473,8 @@ class BaseParticle():
         ----------
         rotation
             Rotation matrix
-        tol
-            Numerical tolerance
         """
-        if abs(abs(np.linalg.det(rotation)) - 1.0) > tol:
+        if abs(abs(np.linalg.det(rotation)) - 1.0) > self.tol:
             raise ValueError('Provided matrix is not a rotation matrix '
                              '(its determinant does not equal 1 or -1).')
         for facet in self._yield_facets():

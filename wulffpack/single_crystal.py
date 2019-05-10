@@ -25,6 +25,8 @@ class SingleCrystal(BaseParticle):
         defines the volume of the particle. If an atomic structure
         is requested, the number of atoms will as closely as possible
         match this value.
+    tol
+        Numerical tolerance parameter.
 
     Example
     -------
@@ -45,7 +47,8 @@ class SingleCrystal(BaseParticle):
 
     def __init__(self, surface_energies: dict,
                  primitive_structure: Atoms = None,
-                 natoms: int = 1000):
+                 natoms: int = 1000,
+                 tol: float = 1e-5):
         if primitive_structure is None:
             primitive_structure = bulk('Au', crystalstructure='fcc', a=4.0)
         prim, symmetries = get_primitive_with_symmetries(primitive_structure)
@@ -55,7 +58,8 @@ class SingleCrystal(BaseParticle):
                             symmetries)
         super().__init__(forms=forms,
                          primitive_structure=prim,
-                         natoms=natoms)
+                         natoms=natoms,
+                         tol=tol)
 
     @property
     def atoms(self):

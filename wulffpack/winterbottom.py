@@ -35,6 +35,8 @@ class Winterbottom(BaseParticle):
         defines the volume of the particle. If an atomic structure
         is requested, the number of atoms will as closely as possible
         match this value.
+    tol
+        Numerical tolerance parameter.
 
     Example
     -------
@@ -62,7 +64,8 @@ class Winterbottom(BaseParticle):
                  interface_direction: tuple,
                  interface_energy: float,
                  primitive_structure: Atoms = None,
-                 natoms: int = 1000):
+                 natoms: int = 1000,
+                 tol: float = 1e-5):
         if primitive_structure is None:
             primitive_structure = bulk('Au', crystalstructure='fcc', a=4.0)
         prim, cubic_symmetries = get_primitive_with_symmetries(primitive_structure)
@@ -80,7 +83,8 @@ class Winterbottom(BaseParticle):
 
         super().__init__(forms=forms,
                          primitive_structure=prim,
-                         natoms=natoms)
+                         natoms=natoms,
+                         tol=tol)
 
         # Rotate particle such that the interface aligns with the plane z=0
         target = (0, 0, -1)

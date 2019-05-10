@@ -32,6 +32,8 @@ class Decahedron(BaseParticle):
         Lattice parameter (side length of the conventional cubic FCC cell).
     chemical_symbol
         The chemical symbol to be used if atomic structure is returned.
+    tol
+        Numerical tolerance parameter.
 
     Example
     -------
@@ -53,7 +55,8 @@ class Decahedron(BaseParticle):
                  twin_energy: float,
                  natoms: int = 1000,
                  lattice_parameter: float = 4.0,
-                 chemical_symbol: str = 'Au'):
+                 chemical_symbol: str = 'Au',
+                 tol: float = 1e-5):
 
         prim = bulk(chemical_symbol, crystalstructure='fcc', a=lattice_parameter)
         prim, cubic_symmetries = get_primitive_with_symmetries(prim)
@@ -74,7 +77,8 @@ class Decahedron(BaseParticle):
                          primitive_structure=prim,
                          natoms=natoms,
                          ngrains=5,
-                         volume_scale=_get_decahedral_scale_factor())
+                         volume_scale=_get_decahedral_scale_factor(),
+                         tol=tol)
 
         # Duplicate a single tetrahedron to form a complete decahedron
         # with five tetrahedra

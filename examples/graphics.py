@@ -1,0 +1,53 @@
+from wulffpack import (SingleCrystal,
+                       Decahedron,
+                       Icosahedron)
+
+surface_energies = {(1, 1, 1): 1.0,
+                    (1, 0, 0): 1.1,
+                    (1, 1, 0): 1.12}
+particle = Decahedron(surface_energies=surface_energies,
+                      twin_energy=0.02)
+
+# View particle
+colors = {(1, 1, 1): '#2980B9',
+          (1, 0, 0): '#FFE82C',
+          (1, 1, 0): '#E92866'}
+# Show with GUI:
+particle.view()
+# Save as file:
+particle.view(colors=colors, linewidth=0.3, alpha=0.9,
+              save_as='single_particle.png')
+
+# Make figure with subplots
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+
+fig = plt.figure(figsize=(10.0, 4.0))
+ax = fig.add_subplot(131, projection='3d', aspect=1.0)
+particle = SingleCrystal(surface_energies)
+particle.make_plot(ax, colors=colors)
+
+ax = fig.add_subplot(132, projection='3d', aspect=1.0)
+particle = Decahedron(surface_energies,
+                      twin_energy=0.05)
+particle.make_plot(ax, colors=colors)
+
+ax = fig.add_subplot(133, projection='3d', aspect=1.0)
+particle = Icosahedron(surface_energies,
+                       twin_energy=0.05)
+particle.make_plot(ax, colors=colors)
+
+plt.subplots_adjust(top=1, bottom=0, left=0,
+                    right=1, wspace=0, hspace=0)
+plt.show()
+
+# Use ase.visualize.view
+from ase.visualize import view
+view(particle.atoms)
+
+# Write atoms to file for further visualization
+from ase.io import write
+write('atoms.xyz', particle.atoms)
+
+# Write wavefront obj file
+particle.write('particle.obj')

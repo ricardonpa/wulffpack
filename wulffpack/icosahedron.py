@@ -46,7 +46,7 @@ class Icosahedron(BaseParticle):
 
         surface_energies = {(1, 1, 1): 1.0, (1, 1, 0): 1.14}
         particle = Icosahedron(surface_energies, twin_energy=0.05)
-        particle.show()
+        particle.view()
         write('icosahedron.xyz', particle.atoms) # Writes atomic structure
 
     """

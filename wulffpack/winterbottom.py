@@ -53,7 +53,7 @@ class Winterbottom(BaseParticle):
                                 interface_direction=(3, 2, 1),
                                 interface_energy=0.4,
                                 primitive_structure=prim)
-        particle.show()
+        particle.view()
         # Writes atomic structure to file
         write('winterbottom.xyz', particle.atoms)
 

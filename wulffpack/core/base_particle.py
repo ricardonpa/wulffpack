@@ -166,7 +166,7 @@ class BaseParticle():
                 return form
         return None
 
-    def make_plot(self, ax, alpha: float=0.85, linewidth: float=0.8, colors=None):
+    def make_plot(self, ax, alpha: float=0.85, linewidth: float=0.3, colors=None):
         """
         Plot a particle in an axis object. This function can be used to
         make customized plots of particles.
@@ -308,9 +308,10 @@ class BaseParticle():
         ax.set_zticks([])
         ax.axis('off')
 
-    def show(self, alpha: float=0.85, linewidth: float=0.8, colors: dict=None):
+    def view(self, alpha: float=0.85, linewidth: float=0.3, colors: dict=None,
+             save_as: str = None):
         """
-        Use matplotlib to show a rendition of the particle.
+        Use matplotlib to view a rendition of the particle.
 
         Parameters
         ----------
@@ -321,6 +322,9 @@ class BaseParticle():
         colors
             Allows custom colors for facets of all or a subset of forms,
             example `{(1, 1, 1): '#FF0000'}`
+        save_as
+            Filename to save figure as. If None, show the particle
+            with the GUI instead.
         """
         import matplotlib.pyplot as plt
         from mpl_toolkits.mplot3d import Axes3D  # NOQA
@@ -330,7 +334,10 @@ class BaseParticle():
         plt.subplots_adjust(left=0, bottom=0, right=1, top=1)
         fig.legend(frameon=False)
         plt.axis('off')
-        plt.show()
+        if save_as:
+            plt.savefig(save_as)
+        else:
+            plt.show()
 
     def write(self, filename: str):
         """

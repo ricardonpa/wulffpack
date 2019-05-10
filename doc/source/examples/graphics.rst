@@ -88,3 +88,15 @@ Such files are useful in many 3D software, such as `Blender
     
     A :class:`Winterbottom construction <wulffpack.Winterbottom>` visualized
     with `Blender <https://docs.blender.org>`__.
+
+Source code
+-----------
+
+.. container:: toggle
+
+    .. container:: header
+
+       The complete source code is available in
+       ``examples/graphics.py``
+
+    .. literalinclude:: ../../../examples/graphics.py

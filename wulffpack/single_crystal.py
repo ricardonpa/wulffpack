@@ -40,7 +40,7 @@ class SingleCrystal(BaseParticle):
         surface_energies = {(1, 1, 0): 1.0, (1, 0, 0): 1.08}
         prim = bulk('W', a=3.16, crystalstructure='bcc')
         particle = SingleCrystal(surface_energies, prim)
-        particle.show()
+        particle.view()
         write('single_crystal.xyz', particle.atoms) # Writes atomic structure to file
 
     """

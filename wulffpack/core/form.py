@@ -132,6 +132,10 @@ def setup_forms(surface_energies: Dict,
     """
     reciprocal_cell = np.linalg.inv(cell).T
     forms = []
+    if min(surface_energies.values()) < 0:
+        raise ValueError('Please use only positive '
+                         'surface/twin/interface energies')
+
     for form, energy in surface_energies.items():
         inequivalent_normals_scaled = []
         if form == 'twin':

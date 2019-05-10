@@ -44,6 +44,12 @@ class TestIcosahedron(unittest.TestCase):
         target_volume = 4.0**3 * 1000 / 4
         self.assertAlmostEqual(target_volume, particle.volume)
 
+        # Test that init with too large twin energy fails
+        with self.assertRaises(ValueError) as cm:
+            Icosahedron(surface_energies=self.surface_energies,
+                        twin_energy=1.0)
+        self.assertIn('The construction expects a twin energy', str(cm.exception))
+
     def test_atoms(self):
         """Tests atoms property"""
         atoms = self.particle.atoms

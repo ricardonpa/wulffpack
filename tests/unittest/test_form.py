@@ -140,3 +140,12 @@ class TestForm(unittest.TestCase):
         self.assertIsInstance(forms[0], Form)
         for form in forms:
             self.assertEqual(len(form.facets), 2)
+
+        # Test that it raises exception when using negative energies
+        with self.assertRaises(ValueError) as cm:
+            forms = setup_forms({(1, 1, 1): 1.2, 'twin': -0.5},
+                                cell=cell,
+                                symmetries_restricted=symmetries_restricted,
+                                symmetries_full=symmetries_full,
+                                interface=interface)
+        self.assertIn('Please use only positive', str(cm.exception))

@@ -63,6 +63,12 @@ class Icosahedron(BaseParticle):
         prim, cubic_symmetries = get_primitive_with_symmetries(prim)
 
         symmetries = break_symmetry(cubic_symmetries, [(1, 1, 1)])
+
+        if twin_energy > 0.5 * min(surface_energies.values()):
+            raise ValueError('The construction expects a twin energy '
+                             'that is smaller than 50 percent of the '
+                             'smallest surface energy.')
+        surface_energies = surface_energies.copy()
         surface_energies['twin'] = twin_energy
 
         forms = setup_forms(surface_energies,

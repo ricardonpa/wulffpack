@@ -9,7 +9,7 @@ WulffPack – a package for Wulff constructions
 =============================================
 
 WulffPack is a Python package for making Wulff constructions, typically for
-finding the equilibrium shape of nanoparticles. WulffPack constructs both
+finding equilibrium shapes of nanoparticles. WulffPack constructs both
 continuum models and atomistic structures for further modeling with, e.g.,
 molecular dynamics or electronic structure methods.
 
@@ -20,10 +20,10 @@ molecular dynamics or electronic structure methods.
     particle.show()
     write('atoms.xyz', particle)
 
-WulffPack handles the regular, single crystalline Wulff construction as well
-as decahedra, icosahedra, and particles in contact with a flat interface
-(Winterbottom construction). Resulting shapes are easily visualized with
-matplotlib.
+WulffPack handles the regular, single crystalline Wulff construction as well as
+decahedra, icosahedra, and particles in contact with a flat interface
+(Winterbottom construction). Resulting shapes are conveniently visualized with
+`matplotlib <https://matplotlib.org/>`_.
 
 .. figure:: _static/particles.png
    :alt: Three particles
@@ -48,3 +48,9 @@ Indices and tables
 * :ref:`genindex`
 * :ref:`modindex`
 * :ref:`search`
+
+.. figure:: _static/winterbottom_blender.jpg
+    :alt: Winterbottom construction visualized with Blender
+    
+    A :class:`Winterbottom construction <wulffpack.Winterbottom>` visualized
+    with `Blender <https://docs.blender.org>`__.

@@ -45,7 +45,7 @@ class Decahedron(BaseParticle):
 
         surface_energies = {(1, 1, 1): 1.0, (1, 0, 0): 1.14}
         particle = Decahedron(surface_energies, twin_energy=0.05)
-        particle.show()
+        particle.view()
         write('decahedron.xyz', particle.atoms) # Writes atomic structure
 
     """

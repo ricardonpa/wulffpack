@@ -8,3 +8,4 @@ Some examples on how to use WulffPack are collected here.
 
    basic_usage
    compare_shapes
+   graphics

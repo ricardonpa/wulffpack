@@ -10,7 +10,7 @@ surface_energies = {(1, 0, 0): 1.1,
                     (1, 1, 0): 1.15,
                     (2, 1, 1): 1.14}
 particle = SingleCrystal(surface_energies)
-particle.show()
+particle.view()
 write('single_crystal.xyz', particle.atoms)
 
 # Wulff construction for hcp crystal
@@ -21,7 +21,7 @@ surface_energies = {(1, 0, 0): 1.1,
 particle = SingleCrystal(surface_energies,
                          primitive_structure=prim,
                          natoms=5000)
-particle.show()
+particle.view()
 write('hcp_single_crystal.xyz', particle.atoms)
 
 # Change number of atoms
@@ -36,7 +36,7 @@ particle = Decahedron(surface_energies,
                       twin_energy=0.04,
                       lattice_parameter=3.9,
                       chemical_symbol='Pd')
-particle.show()
+particle.view()
 write('decahedron.xyz', particle.atoms)
 
 # Wulff construction for icosahedron
@@ -44,5 +44,5 @@ particle = Icosahedron(surface_energies,
                        twin_energy=0.04,
                        lattice_parameter=3.9,
                        chemical_symbol='Pd')
-particle.show()
+particle.view()
 write('icosahedron.xyz', particle.atoms)

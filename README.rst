@@ -36,7 +36,9 @@ or alternatively::
 libraries including
 
 * `ase <https://wiki.fysik.dtu.dk/ase>`_,
-* `spglib <https://atztogo.github.io/spglib/>`_.
+* `spglib <https://atztogo.github.io/spglib/>`_,
+* `numpy <https://www.numpy.org/>`_, and
+* `matplotlib <https://matplotlib.org/>`_.
 
 
 Credits

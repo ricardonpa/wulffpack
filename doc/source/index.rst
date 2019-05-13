@@ -17,7 +17,7 @@ molecular dynamics or electronic structure methods.
    
     surface_energies = {(1, 1, 1): 1.0, (1, 0, 0): 1.2}
     particle = SingleCrystal(surface_energies)
-    particle.show()
+    particle.view()
     write('atoms.xyz', particle)
 
 WulffPack handles the regular, single crystalline Wulff construction as well as

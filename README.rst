@@ -10,7 +10,7 @@ e.g., molecular dynamics or electronic structure methods.
    
     surface_energies = {(1, 1, 1): 1.0, (1, 0, 0): 1.2}
     particle = SingleCrystal(surface_energies)
-    particle.show()
+    particle.view()
     write('atoms.xyz', particle.atoms)
 
 
@@ -30,6 +30,7 @@ or alternatively::
 
 **WulffPack** is based on Python3 and invokes functionality from other Python
 libraries including
+
 * `ase <https://wiki.fysik.dtu.dk/ase>`_,
 * `spglib <https://atztogo.github.io/spglib/>`_.
 

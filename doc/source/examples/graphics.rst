@@ -13,7 +13,7 @@ Show a particle with matplotlib
 -------------------------------
 
 The simplest way to show a particle with :program:`WulffPack` is with the
-:func:`show() <wulffpack.core.BaseParticle.show>` function. The function uses
+:func:`view <wulffpack.core.BaseParticle.view>` function. The function uses
 `matplotlib <https://matplotlib.org/>`_ and the user can specify colors of
 facets, transparency and thickness of the lines between the facets via optional
 keywords. The keyword ``save_as`` specifies the filename to save the figure as.

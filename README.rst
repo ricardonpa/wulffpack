@@ -35,10 +35,10 @@ or alternatively::
 **WulffPack** is based on Python3 and invokes functionality from other Python
 libraries including
 
-* `ase <https://wiki.fysik.dtu.dk/ase>`_,
-* `spglib <https://atztogo.github.io/spglib/>`_,
-* `numpy <https://www.numpy.org/>`_, and
-* `matplotlib <https://matplotlib.org/>`_.
+* `ASE <https://wiki.fysik.dtu.dk/ase>`_,
+* `Spglib <https://atztogo.github.io/spglib/>`_,
+* `NumPy <https://www.numpy.org/>`_, and
+* `Matplotlib <https://matplotlib.org/>`_.
 
 
 Credits

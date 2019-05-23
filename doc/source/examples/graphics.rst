@@ -35,6 +35,12 @@ For more control over the matplotlib figure, one can also get axis objets
 directly. In the following snippet, a truncated octahedron, decahedron and
 icosahedron are created and put as subplots in the same figure.
 
+Note that it can be quite tricky to get 1:1 aspect ratio when plotting 3D with
+matplotlib. In this example, the figure size is manually set to three times as
+wide as tall, and the distance from edge of the window to plot as well as
+between plots is set to zero using `subplots_adjust()`. This ensures that the
+plots are not squeezed in any direction.
+
 .. literalinclude:: ../../../examples/graphics.py
    :start-after: # Make figure with subplots
    :end-before: # Use ase.visualize.view

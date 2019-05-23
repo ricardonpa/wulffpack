@@ -198,17 +198,17 @@ class BaseParticle():
                                 (3, 2, 1): 1.15}
             twin_energy = 0.05
 
-            fig = plt.figure(figsize=(10.0, 4.0))
-            ax = fig.add_subplot(131, projection='3d', aspect=1.0)
+            fig = plt.figure(figsize=(3*4.0, 4.0))
+            ax = fig.add_subplot(131, projection='3d')
             particle = SingleCrystal(surface_energies)
             particle.make_plot(ax)
 
-            ax = fig.add_subplot(132, projection='3d', aspect=1.0)
+            ax = fig.add_subplot(132, projection='3d')
             particle = Decahedron(surface_energies,
                                   twin_energy=0.05)
             particle.make_plot(ax)
 
-            ax = fig.add_subplot(133, projection='3d', aspect=1.0)
+            ax = fig.add_subplot(133, projection='3d')
             particle = Icosahedron(surface_energies,
                                    twin_energy=0.05)
             particle.make_plot(ax)
@@ -328,8 +328,8 @@ class BaseParticle():
         """
         import matplotlib.pyplot as plt
         from mpl_toolkits.mplot3d import Axes3D  # NOQA
-        fig = plt.figure()
-        ax = fig.add_subplot(111, projection='3d', aspect=1.0)
+        fig = plt.figure(figsize=(6, 6))
+        ax = fig.add_subplot(111, projection='3d')
         self.make_plot(ax, alpha=alpha, linewidth=linewidth, colors=colors)
         plt.subplots_adjust(left=0, bottom=0, right=1, top=1)
         fig.legend(frameon=False)

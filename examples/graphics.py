@@ -22,17 +22,17 @@ particle.view(colors=colors, linewidth=0.3, alpha=0.9,
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 
-fig = plt.figure(figsize=(10.0, 4.0))
-ax = fig.add_subplot(131, projection='3d', aspect=1.0)
+fig = plt.figure(figsize=(3*4.0, 4.0))
+ax = fig.add_subplot(131, projection='3d')
 particle = SingleCrystal(surface_energies)
 particle.make_plot(ax, colors=colors)
 
-ax = fig.add_subplot(132, projection='3d', aspect=1.0)
+ax = fig.add_subplot(132, projection='3d')
 particle = Decahedron(surface_energies,
                       twin_energy=0.05)
 particle.make_plot(ax, colors=colors)
 
-ax = fig.add_subplot(133, projection='3d', aspect=1.0)
+ax = fig.add_subplot(133, projection='3d')
 particle = Icosahedron(surface_energies,
                        twin_energy=0.05)
 particle.make_plot(ax, colors=colors)

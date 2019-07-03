@@ -55,3 +55,10 @@ print('Total surface energy (including twin energy):')
 for name, particle in zip(['Oh', 'Dh', 'Ih'], [oh, dh, ih]):
     energy = particle.surface_energy
     print('{}: {:.2f}'.format(name, energy))
+print()
+
+# Compare average surface energies
+print('Average surface energy (excluding twin energy):')
+for name, particle in zip(['Oh', 'Dh', 'Ih'], [oh, dh, ih]):
+    energy = particle.average_surface_energy
+    print('{}: {:.4f}'.format(name, energy))

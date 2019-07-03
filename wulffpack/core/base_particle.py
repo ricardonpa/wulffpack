@@ -432,6 +432,24 @@ class BaseParticle():
             surface_fractions[form] = surface_fractions[form] / total_area
         return surface_fractions
 
+    @property
+    def average_surface_energy(self) -> float:
+        """
+        Average surface energy for the Wulff construction, i.e.,
+        a weighted average over all the facets, where the weights are
+        the area fraction of each facet.
+        """
+        fractions = self.facet_proportions
+        weighted_average = 0
+        used_miller_indices = []
+        for form in self.forms:
+            if form.parent_miller_indices == 'twin' or \
+                    form.parent_miller_indices in used_miller_indices:
+                continue
+            weighted_average += form.energy * fractions[form.parent_miller_indices]
+            used_miller_indices.append(form.parent_miller_indices)
+        return weighted_average
+
     def _duplicate_particle(self, symmetries):
         """
         Duplicate the particle by applying symmetry operations.

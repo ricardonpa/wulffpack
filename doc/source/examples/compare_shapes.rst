@@ -95,12 +95,13 @@ typically lower than {100}.
 Surface energy
 --------------
 
-We may finally compare the total surface energy of the three particles, this
+We may compare the total surface energy of the three particles, this
 time including the energy of the twin boundaries in the decahedral and
 icosahedral particles:
 
 .. literalinclude:: ../../../examples/compare_shapes.py
    :start-after: # Compare total surface energies
+   :end-before: # Compare average surface energies
 
 ::
 
@@ -115,6 +116,35 @@ energies (including twin boundary energies) and no contributions from, e.g.,
 strain. Inclusion of strain energy will always make icosahedra and decahedra
 unfavorable for large enough sizes.
 
+Average surface energy
+----------------------
+
+Finally, it is sometimes of interest to extract the average surface energy
+of the particle, i.e. the average of the surface energy per facet :math:`E_f`
+weighted with the area fractions of each facet :math:`f`,
+
+.. math::
+
+  E_\text{average} = \frac{1}{A_\text{tot}} \sum_f A_f E_f,
+
+where :math:`A_f` is the area of facet :math:`f` and :math:`A_\text{tot}` is
+the total area of the particle.
+
+.. literalinclude:: ../../../examples/compare_shapes.py
+   :start-after: # Compare average surface energies
+
+::
+
+  Average surface energy (excluding twin energy):
+  Oh: 1.0277
+  Dh: 1.0239
+  Ih: 1.0000
+
+This quantity is of particular interest in the single crystalline (Oh) case,
+since it provides an estimate for the surface energy that would be measured
+experimentally.
+
+
 Source code
 -----------
 
@@ -123,7 +153,7 @@ Source code
     .. container:: header
 
        The complete source code is available in
-       ``examples/basic_usage.py``
+       ``examples/compare_shapes.py``
 
     .. literalinclude:: ../../../examples/compare_shapes.py
 

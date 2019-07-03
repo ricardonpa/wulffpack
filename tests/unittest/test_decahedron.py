@@ -66,6 +66,10 @@ class TestDecahedron(unittest.TestCase):
         """Tests retrieval of decahedral scale factor"""
         self.assertAlmostEqual(_get_decahedral_scale_factor(), 1.027486297)
 
+    def test_average_surface_energy(self):
+        """Tests average surface energy property"""
+        self.assertAlmostEqual(self.particle.average_surface_energy, 1.2)
+
 
 class TestFacetedDecahedron(unittest.TestCase):
     """Test of base class Icosahedron with more surface energies"""

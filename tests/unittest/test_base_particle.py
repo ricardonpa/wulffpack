@@ -138,6 +138,10 @@ class TestBaseParticle(unittest.TestCase):
         self.particle.forms[0].parent_miller_indices = 'twin'
         self.assertEqual(len(self.particle.facet_proportions), 0)
 
+    def test_average_surface_energy(self):
+        """Tests average surface energy property"""
+        self.assertAlmostEqual(self.particle.average_surface_energy, self.energy)
+
     def test_duplicate_particle(self):
         """Tests duplicate particle function"""
         symmetries = [np.array([[-1, 0, 0], [0, -1, 0], [0, 0, -1]])]

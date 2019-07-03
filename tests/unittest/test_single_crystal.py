@@ -18,7 +18,9 @@ class TestSingleCrystal(unittest.TestCase):
                                  (1, 0, 0): 2 / np.sqrt(3),  # should lead to RTO
                                  (2, 1, 1): 1.7}
         self.chemical_symbol = 'Pd'
-        self.prim = bulk(self.chemical_symbol, crystalstructure='fcc', a=3.9)
+        self.prim = bulk(self.chemical_symbol,
+                         crystalstructure='fcc',
+                         a=3.9)
 
     def shortDescription(self):
         """Silences unittest from printing the docstrings in test cases."""
@@ -43,22 +45,26 @@ class TestSingleCrystal(unittest.TestCase):
         self.assertAlmostEqual(proportions[(1, 1, 1)], 0.77599076)
         self.assertAlmostEqual(proportions[(1, 0, 0)], 0.22400924)
 
-        # Check that the volume of the particle is OK
-        target_volume = self.prim.get_volume() * self.natoms / len(self.prim)
-        self.assertAlmostEqual(target_volume, particle.volume)
-
         particle = SingleCrystal(surface_energies=self.surface_energies)
         self.assertIsInstance(particle, SingleCrystal)
         self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(len(particle.forms), 2)
 
-        proportions = particle.facet_proportions
+    def test_volume(self):
+        """Tests the volume property"""
+        target_volume = self.prim.get_volume() * self.natoms / len(self.prim)
+        self.assertAlmostEqual(self.particle.volume, target_volume)
+
+    def test_facet_proportions(self):
+        """Tests facet proportions properties"""
+        proportions = self.particle.facet_proportions
         self.assertAlmostEqual(proportions[(1, 1, 1)], 0.77599076)
         self.assertAlmostEqual(proportions[(1, 0, 0)], 0.22400924)
 
-        # Check that the volume of the particle is OK
-        target_volume = 4.0**3 * 1000 / 4
-        self.assertAlmostEqual(target_volume, particle.volume)
+    def test_average_surface_energy(self):
+        """Tests average surface energy property"""
+        target = 0.77599076 * 1.0 + 0.22400924 * 2 / np.sqrt(3)
+        self.assertAlmostEqual(self.particle.average_surface_energy, target)
 
     def test_atoms(self):
         """Tests atoms property"""

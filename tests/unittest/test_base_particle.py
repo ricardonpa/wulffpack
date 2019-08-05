@@ -179,7 +179,7 @@ class TestBaseParticle(unittest.TestCase):
         R = np.array([[0., 1., 0.], [1., 0., 0.], [0., 0., 1.]])
         current_vertices = []
         current_normals = []
-        current_primitive_cell = self.particle.primitive_structure.cell
+        current_primitive_cell = self.particle.primitive_structure.cell.copy()
         for facet in self.particle._yield_facets():
             for vertex in facet.vertices:
                 current_vertices.append(vertex)

@@ -21,8 +21,6 @@ methods.
 Installation
 ------------
 
-# TODO It cannot yet
-
 In the most simple case, **WulffPack** can be installed using pip as follows::
 
     pip3 install wulffpack --user

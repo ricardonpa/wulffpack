@@ -102,11 +102,11 @@ class BaseParticle():
                         handled_forms.append(form.miller_indices)
 
         # Remove vertices that are on the line between two other vertices
-        # (relevant in the Winterbottom case)
+        # (relevant in the Winterbottom case and some corner cases)
         for facet in self._yield_facets():
             facet.remove_redundant_vertices()
 
-        # Delete facets without less than three vertices
+        # Delete facets with less than three vertices
         to_pop = []
         for i, form in enumerate(self.forms):
             if len(form.facets[0].vertices) < 3:

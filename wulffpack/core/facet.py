@@ -88,7 +88,7 @@ class Facet(object):
                         continue
                     v2 = vertex_k - vertex_i
                     angleish = abs(get_angle(v2, v1)) / np.pi
-                    if abs(angleish - round(angleish)) > self.tol:
+                    if abs(angleish - round(angleish)) > self.tol / 100:
                         continue
                     # Then we have found three vertices on a line
                     # Now we need to remove the middle one

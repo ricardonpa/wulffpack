@@ -205,6 +205,36 @@ class Decahedron(BaseParticle):
         v /= np.linalg.norm(v)
         return v
 
+    @property
+    def aspect_ratio(self) -> float:
+        """
+        Returns the aspect ratio of the decahedron, here defined as
+        the ratio between the longest distance between two vertices
+        projected on the fivefold axis versus the longest distance
+        between two vertices projected on the plane perpendicular
+        to the fivefold axis.
+        """
+        z_coords = []
+        xy_coords = []
+        for facet in self._yield_facets():
+            for vertex in facet.vertices:
+                z_coords.append(vertex[2])
+                xy_coords.append(vertex[:2])
+
+        # Longest distance between two points along z axis
+        # (because the particle has been rotated so that
+        # fivefold axis aligns with z)
+        height = max(z_coords) - min(z_coords)
+
+        # Find longest distance between two points in xy plane
+        width = 0
+        for i, xy_coord_i in enumerate(xy_coords):
+            for xy_coord_j in xy_coords[i + 1:]:
+                dist = ((xy_coord_i - xy_coord_j)**2).sum()
+                if dist > width:
+                    width = dist
+        return height / width**0.5
+
 
 def _get_decahedral_scale_factor() -> float:
     return np.sqrt(10 - 4 * np.sqrt(5))

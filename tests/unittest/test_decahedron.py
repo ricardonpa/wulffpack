@@ -70,6 +70,10 @@ class TestDecahedron(unittest.TestCase):
         """Tests average surface energy property"""
         self.assertAlmostEqual(self.particle.average_surface_energy, 1.2)
 
+    def test_aspect_ratio(self):
+        """Tests aspect ratio property"""
+        self.assertAlmostEqual(self.particle.aspect_ratio, 0.71375623)
+
 
 class TestFacetedDecahedron(unittest.TestCase):
     """Test of base class Icosahedron with more surface energies"""
@@ -116,3 +120,8 @@ class TestFacetedDecahedron(unittest.TestCase):
         """Tests atoms property"""
         atoms = self.particle.atoms
         self.assertEqual(atoms.get_chemical_formula(), '{}1456'.format(self.chemical_symbol))
+
+    def test_aspect_ratio(self):
+        """Tests aspect ratio property"""
+        self.particle.view()
+        self.assertAlmostEqual(self.particle.aspect_ratio, 0.9114231)

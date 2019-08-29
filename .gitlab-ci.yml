@@ -56,7 +56,7 @@ pages:
     - test
   script:
     # prepare homepage
-    - mkdir public
+    - mkdir -p public/dev
     # letsencrypt setup
     - fname=`awk '{split($0, s, "."); print s[1]}' doc/letsencrypt-setup.html`
     - mkdir -p public/.well-known/acme-challenge/
@@ -70,7 +70,22 @@ pages:
     - python3 -m pip install sphinx_autodoc_typehints
     - python3 -m pip install sphinx-sitemap
     - python3 -m pip install sphinx_rtd_theme
+
+    # STABLE VERSION
+    - tag=$(git tag | tail -1)
+    - echo "tag= $tag"
+    - git checkout $tag
     - sphinx-build doc/source/ public/
+
+     # DEVELOPMENT VERSION
+    - git checkout master
+    - tag=$(git describe | tail -1)
+    - echo "tag= $tag"
+    # build user guide
+    - sed -i "s/version = ''/version = '$tag'/" doc/userguide/source/conf.py
+    - grep version doc/userguide/source/conf.py
+    - sphinx-build doc/userguide/source/ public/dev/
+
     # clean up
     - ls -l public/
     - chmod go-rwX -R public/

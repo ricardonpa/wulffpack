@@ -82,9 +82,9 @@ pages:
     - tag=$(git describe | tail -1)
     - echo "tag= $tag"
     # build user guide
-    - sed -i "s/version = ''/version = '$tag'/" doc/userguide/source/conf.py
-    - grep version doc/userguide/source/conf.py
-    - sphinx-build doc/userguide/source/ public/dev/
+    - sed -i "s/version = ''/version = '$tag'/" doc/source/conf.py
+    - grep version doc/source/conf.py
+    - sphinx-build doc/source/ public/dev/
 
     # clean up
     - ls -l public/

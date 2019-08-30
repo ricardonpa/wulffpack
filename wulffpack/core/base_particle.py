@@ -292,7 +292,7 @@ class BaseParticle():
         # Plot fake lines to make a legend
         for form in used_forms:
             if isinstance(form, tuple):
-                label = '{{{}{}{}}}'.format(*form)
+                label =  ('{{' + '{}'*len(form) + '}}').format(*form)
             else:
                 label = form
             ax.plot([0, 0], [0, 0], color=colors[form], linewidth=8.0, label=label)

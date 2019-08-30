@@ -28,7 +28,7 @@ class Form():
         If symmetry is broken, it may still be of interest to
         know what its form would be had not the symmetry been
         broken. This attribute contains the Miller indices for
-        a representative of such a form.
+        a representative of such a form.    
     """
 
     def __init__(self, miller_indices: tuple,
@@ -153,7 +153,11 @@ def setup_forms(surface_energies: Dict,
                                   symmetries=symmetries_restricted,
                                   parent_miller_indices=form))
         else:
-            normal = np.dot(reciprocal_cell, form)  # Cartesian coords
+            if len(form) == 4:
+                miller_indices = convert_bravais_miller_to_miller(form)
+            else:
+                miller_indices = form
+            normal = np.dot(reciprocal_cell, miller_indices)  # Cartesian coords
             normal_scaled = np.linalg.solve(cell, normal)  # scaled coords
             for R_r in symmetries_full:
                 transformed_normal_scaled = np.dot(R_r, normal_scaled)
@@ -175,3 +179,20 @@ def setup_forms(surface_energies: Dict,
                                       parent_miller_indices=form))
                     inequivalent_normals_scaled.append(transformed_normal_scaled)
     return forms
+
+
+def convert_bravais_miller_to_miller(bravais_miller_indices: tuple) -> tuple:
+    """
+    Returns the Miller indices (three integer tuple)
+    corresponding to Bravais-Miller indices (for integer
+    tuple).
+
+    Paramters
+    ---------
+    bravais_miller_indices
+        Four integer tuple
+    """
+    if sum(bravais_miller_indices[:3]) != 0:
+        raise ValueError('Invalid Bravais-Miller indices (h, k, i, l), '
+                         'h + k + i != 0')
+    return tuple(bravais_miller_indices[i] for i in [0, 1, 3])

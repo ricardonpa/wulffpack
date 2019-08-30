@@ -4,7 +4,7 @@ from ase import Atoms
 from ase.build import bulk
 from .core import BaseParticle
 from .core.form import setup_forms
-from .core.geometry import (get_primitive_with_symmetries,
+from .core.geometry import (get_symmetries,
                             get_angle,
                             get_rotation_matrix,
                             break_symmetry,
@@ -59,8 +59,9 @@ class Icosahedron(BaseParticle):
                  chemical_symbol: str = 'Au',
                  tol: float = 1e-5):
 
-        prim = bulk(chemical_symbol, crystalstructure='fcc', a=lattice_parameter)
-        prim, cubic_symmetries = get_primitive_with_symmetries(prim)
+        prim = bulk(chemical_symbol, crystalstructure='fcc',
+                    a=lattice_parameter, cubic=True)
+        cubic_symmetries = get_symmetries(prim)
 
         symmetries = break_symmetry(cubic_symmetries, [(1, 1, 1)])
 

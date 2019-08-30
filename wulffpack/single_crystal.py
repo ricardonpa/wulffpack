@@ -1,8 +1,9 @@
 from .core import BaseParticle
-from .core.geometry import get_primitive_with_symmetries
+from .core.geometry import get_symmetries
 from .core.form import setup_forms
 from ase import Atoms
 from ase.build import bulk
+from spglib import standardize_cell
 
 
 class SingleCrystal(BaseParticle):
@@ -51,13 +52,20 @@ class SingleCrystal(BaseParticle):
                  tol: float = 1e-5):
         if primitive_structure is None:
             primitive_structure = bulk('Au', crystalstructure='fcc', a=4.0)
-        prim, symmetries = get_primitive_with_symmetries(primitive_structure)
+
+        cell, scaled_positions, atomic_numbers = standardize_cell(primitive_structure)
+        primitive_structure = Atoms(atomic_numbers,
+                                    scaled_positions=scaled_positions,
+                                    cell=cell,
+                                    pbc=True)
+
+        symmetries = get_symmetries(primitive_structure)
         forms = setup_forms(surface_energies,
-                            prim.cell.T,
+                            primitive_structure.cell.T,
                             symmetries,
                             symmetries)
         super().__init__(forms=forms,
-                         primitive_structure=prim,
+                         primitive_structure=primitive_structure,
                          natoms=natoms,
                          tol=tol)
 

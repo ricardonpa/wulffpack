@@ -2,10 +2,11 @@ from typing import Dict
 import numpy as np
 from .core import BaseParticle
 from .core.form import setup_forms
-from .core.geometry import (get_primitive_with_symmetries,
+from .core.geometry import (get_symmetries,
                             break_symmetry,
                             get_angle,
                             get_rotation_matrix)
+from spglib import standardize_cell
 from ase import Atoms
 from ase.build import bulk
 
@@ -68,9 +69,15 @@ class Winterbottom(BaseParticle):
                  tol: float = 1e-5):
         if primitive_structure is None:
             primitive_structure = bulk('Au', crystalstructure='fcc', a=4.0)
-        prim, cubic_symmetries = get_primitive_with_symmetries(primitive_structure)
 
-        symmetries = break_symmetry(cubic_symmetries,
+        cell, scaled_positions, atomic_numbers = standardize_cell(primitive_structure)
+        primitive_structure = Atoms(atomic_numbers,
+                                    scaled_positions=scaled_positions,
+                                    cell=cell,
+                                    pbc=True)
+
+        full_symmetries = get_symmetries(primitive_structure)
+        symmetries = break_symmetry(full_symmetries,
                                     [interface_direction])
 
         if interface_energy > min(surface_energies.values()):
@@ -80,13 +87,13 @@ class Winterbottom(BaseParticle):
         surface_energies = surface_energies.copy()
         surface_energies['interface'] = interface_energy
         forms = setup_forms(surface_energies,
-                            prim.cell.T,
+                            primitive_structure.cell.T,
                             symmetries,
-                            cubic_symmetries,
+                            full_symmetries,
                             interface=interface_direction)
 
         super().__init__(forms=forms,
-                         primitive_structure=prim,
+                         primitive_structure=primitive_structure,
                          natoms=natoms,
                          tol=tol)
 

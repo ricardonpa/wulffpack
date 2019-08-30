@@ -95,13 +95,9 @@ def break_symmetry(full_symmetry: List[np.ndarray],
     return broken_symmetry
 
 
-def get_primitive_with_symmetries(primitive_structure: Atoms) -> (Atoms, List[np.ndarray]):
+def get_symmetries(primitive_structure: Atoms) -> (Atoms, List[np.ndarray]):
     """
-    Get symmetry operations of the point group. For fcc and bcc,
-    we make a cubic cell because everyone expects that Miller
-    indices refer to the conventional cell.
-
-    TODO: What about other cubic structures?
+    Get symmetry operations of the point group.
 
     Parameters
     ----------
@@ -111,36 +107,15 @@ def get_primitive_with_symmetries(primitive_structure: Atoms) -> (Atoms, List[np
 
     Returns
     -------
-    ASE Atoms
-        If a primitive fcc or bcc cell was provided, the
-        conventional cell is returned, otherwise the same
-        primitive structure as was provided as argument is
-        returned.
-    symmmetries : list of NumPy arrays
+    list of NumPy arrays
         The symmetry operations of the point group in matrix format.
     """
     symmetry_data = get_symmetry_dataset(primitive_structure)
-    if symmetry_data['pointgroup'] == 'm-3m' and len(primitive_structure) == 1:
-        spacegroup = symmetry_data['number']
-        if spacegroup == 225:  # fcc
-
-            primitive_structure = bulk(
-                primitive_structure[0].symbol,
-                crystalstructure='fcc',
-                a=(4 * primitive_structure.get_volume())**(1 / 3.),
-                cubic=True)
-            symmetry_data = get_symmetry_dataset(bulk('Au', a=1.0, crystalstructure='sc'))
-        elif spacegroup == 229:  # bcc
-            primitive_structure = bulk(
-                primitive_structure[0].symbol,
-                crystalstructure='bcc',
-                a=(2 * primitive_structure.get_volume())**(1 / 3.),
-                cubic=True)
-            symmetry_data = get_symmetry_dataset(bulk('Au', a=1.0, crystalstructure='sc'))
-    symmetries = []
-    for R, _ in zip(symmetry_data['rotations'], symmetry_data['translations']):
-        symmetries.append(R)
-    return primitive_structure, symmetries
+    rotations = []
+    for R in symmetry_data['rotations']:
+        if not is_array_in_arrays(R, rotations):
+            rotations.append(R)
+    return rotations
 
 
 def is_array_in_arrays(array: np.ndarray, arrays: List[np.ndarray]) -> bool:

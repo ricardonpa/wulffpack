@@ -9,7 +9,7 @@ from wulffpack.core.geometry import (get_tetrahedral_volume,
                                      get_angle,
                                      get_rotation_matrix,
                                      break_symmetry,
-                                     get_primitive_with_symmetries,
+                                     get_symmetries,
                                      is_array_in_arrays,
                                      where_is_array_in_arrays)
 
@@ -94,51 +94,41 @@ class TestGeometry(unittest.TestCase):
             break_symmetry(full_symmetry, symmetry_axes, inversion=[True])
         self.assertIn('must be a list of bools', str(cm.exception))
 
-    def test_get_primitive_with_symmetries(self):
+    def test_get_symmetries(self):
         """Tests get primitive with symmetries function"""
         # FCC, cubic cell
         prim = bulk('Ni', a=3.9, crystalstructure='fcc', cubic=True)
-        prim, symmetries = get_primitive_with_symmetries(prim)
-        self.assertIsInstance(prim, Atoms)
+        symmetries = get_symmetries(prim)
         self.assertIsInstance(symmetries, list)
-        self.assertEqual(len(prim), 4)
-        self.assertEqual(len(symmetries), 192)
+        self.assertEqual(len(symmetries), 48)
         self.assertIsInstance(symmetries[0], np.ndarray)
 
         # FCC, primitive cell
         prim = bulk('Ag', a=4.2, crystalstructure='fcc')
-        prim, symmetries = get_primitive_with_symmetries(prim)
-        self.assertIsInstance(prim, Atoms)
+        symmetries = get_symmetries(prim)
         self.assertIsInstance(symmetries, list)
-        self.assertEqual(len(prim), 4)
         self.assertEqual(len(symmetries), 48)
         self.assertIsInstance(symmetries[0], np.ndarray)
 
         # BCC
         prim = bulk('Au', a=3.0, crystalstructure='bcc')
-        prim, symmetries = get_primitive_with_symmetries(prim)
-        self.assertIsInstance(prim, Atoms)
+        symmetries = get_symmetries(prim)
         self.assertIsInstance(symmetries, list)
-        self.assertEqual(len(prim), 2)
         self.assertEqual(len(symmetries), 48)
         self.assertIsInstance(symmetries[0], np.ndarray)
 
         # SC
         prim = bulk('Au', a=3.0, crystalstructure='sc')
-        prim, symmetries = get_primitive_with_symmetries(prim)
-        self.assertIsInstance(prim, Atoms)
+        symmetries = get_symmetries(prim)
         self.assertIsInstance(symmetries, list)
-        self.assertEqual(len(prim), 1)
         self.assertEqual(len(symmetries), 48)
         self.assertIsInstance(symmetries[0], np.ndarray)
 
         # Something else
         prim = bulk('Au', a=4.0, crystalstructure='sc')
         prim.set_cell(np.array([[1.2, 0.1, 0.], [0., 1., 0.], [0., 0., 1.]]))
-        prim, symmetries = get_primitive_with_symmetries(prim)
-        self.assertIsInstance(prim, Atoms)
+        symmetries = get_symmetries(prim)
         self.assertIsInstance(symmetries, list)
-        self.assertEqual(len(prim), 1)
         self.assertEqual(len(symmetries), 4)
         self.assertIsInstance(symmetries[0], np.ndarray)
 

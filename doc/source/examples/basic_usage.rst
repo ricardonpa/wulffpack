@@ -53,23 +53,32 @@ Regular Wulff construction for an HCP crystal
 To use a crystal other than FCC, one specifies a primitive structure in the
 form of an `ASE Atoms <https://wiki.fysik.dtu.dk/ase/ase/atoms.html>`_ object.
 In the below example, a Wulff construction based on an hexagonal close-packed
-(HCP) crystal is created.
+(HCP) crystal is created. Bravais-Miller indices are used to denote facets.
 
 .. literalinclude:: ../../../examples/basic_usage.py
    :start-after: # Wulff construction for hcp
    :end-before: # Change number of atoms
 
-The lower symmetry of HCP compared to FCC implies that Miller indices that
-were previously equivalent (such as (100) and (010)) are now independent and
-need to be specified separately.
-
 .. note::
-    
-    The Miller indices should always refer to the cell specified as the
-    primitive structure, with the exception of cubic BCC and FCC crystals for
-    which the conventional, cubic cell is used even if the primitive cell is
-    specified as input. Bravais-Miller indices (the four integer notation
-    often used for hexagonal lattices) are *not* used in :program:`WulffPack`.
+
+  :program:`WulffPack` uses `Spglib <https://atztogo.github.io/spglib/>`_ to
+  standardize the input primitive structure. The Miller (or Bravais-Miller)
+  indices should always refer to this standardized version of the input
+  primitive structure. In the case of FCC, for example, the Miller indices
+  should refer to the conventional, cubic cell even if :program:`WulffPack`
+  is provided with a primitive FCC cell. The conventions
+  for the standardization are detailed in the `Spglib documentation
+  <https://atztogo.github.io/spglib/definition.html#def-idealize-cell>`_. If
+  unsure, the standardized cell is a property of the :class:`SingleCrystal
+  <wulffpack.SingleCrystal>` object:
+
+  .. code::
+
+    from ase.visualize import view
+    view(particle.primitive_structure)
+
+  The Miller indices should thus always refer to the reciprocal cell 
+  corresponding to the cell of that "primitive" structure.
 
 If a larger atoms object with the same shape is wanted, the quickest solution
 is to simply set the ``natoms`` attribute of the same particle.

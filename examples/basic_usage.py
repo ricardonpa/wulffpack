@@ -15,9 +15,9 @@ write('single_crystal.xyz', particle.atoms)
 
 # Wulff construction for hcp crystal
 prim = bulk('Co', crystalstructure='hcp')
-surface_energies = {(1, 0, 0): 1.1,
-                    (0, 0, 1): 1.0,
-                    (1, 1, 0): 1.0}
+surface_energies = {(1, 0, -1, 0): 1.1,
+                    (0, 0, 0, 1): 1.0,
+                    (1, 1, -2, 0): 1.0}
 particle = SingleCrystal(surface_energies,
                          primitive_structure=prim,
                          natoms=5000)

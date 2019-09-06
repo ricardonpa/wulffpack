@@ -16,9 +16,9 @@
    id="svg8"
    inkscape:version="0.92.3 (2405546, 2018-03-11)"
    sodipodi:docname="logo.svg"
-   inkscape:export-filename="/home/magnus/repos/wulffpack/doc/source/_static/logo.png"
-   inkscape:export-xdpi="25.536362"
-   inkscape:export-ydpi="25.536362">
+   inkscape:export-filename="/home/magnus/repos/wulffpack/doc/source/_static/logo-dark-border.png"
+   inkscape:export-xdpi="43.529182"
+   inkscape:export-ydpi="43.529182">
   <defs
      id="defs2" />
   <sodipodi:namedview
@@ -28,9 +28,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="0.7"
-     inkscape:cx="969.9835"
-     inkscape:cy="627.19402"
+     inkscape:zoom="0.98994949"
+     inkscape:cx="629.33359"
+     inkscape:cy="426.27447"
      inkscape:document-units="mm"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -38,7 +38,8 @@
      inkscape:window-height="1391"
      inkscape:window-x="0"
      inkscape:window-y="25"
-     inkscape:window-maximized="1" />
+     inkscape:window-maximized="1"
+     inkscape:snap-nodes="false" />
   <metadata
      id="metadata5">
     <rdf:RDF>
@@ -47,7 +48,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -61,23 +62,23 @@
      inkscape:label="Layer 2"
      style="display:inline">
     <path
-       style="fill:#828282;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3.77952766;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-       d="m 581.66016,276.33203 c -0.54003,0.0122 0.58407,-0.28391 0,0 -43.93569,21.35652 -84.17385,68.96476 -108.33649,92.7818 -48.04571,-13.37525 -125.05598,46.07297 -158.54214,87.43528 -44.04495,54.40457 -51.37694,16.47733 -183.39605,109.6843 303.2625,-48.02606 17.13327,149.80734 -22.91948,195.16687 245.64552,-0.0109 111.26754,-0.0391 374.634,-0.0102 -123.67343,-132.03887 57.72383,-248.07974 149.63466,-336.0846 6.4056,-6.13338 7.47788,-27.72016 -1.04226,-25.99395 -31.06456,6.2938 -59.52047,23.05422 -79.65367,28.8435 21.92472,-27.38763 37.91711,-49.85202 55.9681,-72.34121 11.41349,-14.21974 -15.42702,-46.52389 -26.34667,-79.48183 z M 453.09013,388.2443 c -3.70295,14.5366 -41.09499,25.67587 -50.33372,23.3517 20.86899,-19.20936 27.2834,-23.80938 50.33372,-23.3517 z"
+       style="fill:#c5cac0;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3.77952766;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 581.66016,276.33203 c -0.54003,0.0122 0.58407,-0.28391 0,0 -43.93569,21.35652 -84.17385,68.96476 -108.33649,92.7818 -48.04571,-13.37525 -125.05598,46.07297 -158.54214,87.43528 -44.04495,54.40457 -51.37694,16.47733 -183.39605,109.6843 303.2625,-48.02606 17.13327,149.80734 -22.91948,195.16687 245.64552,-0.0109 111.26754,-0.0391 374.634,-0.0102 -123.67343,-132.03887 57.72383,-248.07974 149.63466,-336.0846 6.4056,-6.13338 7.47788,-27.72016 -1.04226,-25.99395 -31.06456,6.2938 -59.52047,23.05422 -79.65367,28.8435 21.92472,-27.38763 37.91711,-49.85202 55.9681,-72.34121 11.41349,-14.21974 -15.42702,-46.52389 -26.34667,-79.48183 z m -120.94312,110.5196 c -2.21023,22.54004 -42.39994,36.15996 -72.38376,32.68816 17.02936,-20.37694 52.40127,-35.88053 72.38376,-32.68816 z"
        id="path830"
-       transform="scale(0.26458333)"
        inkscape:connector-curvature="0"
        sodipodi:nodetypes="cccscccsscsccccc"
        inkscape:export-filename="/home/magnus/repos/wulffpack/doc/source/_static/logo.png"
-       inkscape:export-xdpi="34.370087"
-       inkscape:export-ydpi="34.370087" />
+       inkscape:export-xdpi="25.57"
+       inkscape:export-ydpi="25.57"
+       transform="scale(0.26458333)" />
     <path
-       style="fill:#828282;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.37092176px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="fill:#c5cac0;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.37092176px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        d="m 163.09755,108.05265 c 0.64893,-2.81706 0.972,-3.09373 -2.87493,-6.54753 3.34947,1.12039 5.08838,2.76333 5.78808,4.52653 z"
        id="path853"
        inkscape:connector-curvature="0"
        sodipodi:nodetypes="cccc"
        inkscape:export-filename="/home/magnus/repos/wulffpack/doc/source/_static/logo.png"
-       inkscape:export-xdpi="34.370087"
-       inkscape:export-ydpi="34.370087" />
+       inkscape:export-xdpi="25.57"
+       inkscape:export-ydpi="25.57" />
   </g>
 </svg>

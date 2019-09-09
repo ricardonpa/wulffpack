@@ -25,7 +25,7 @@ class Icosahedron(BaseParticle):
     twin_energy
         Energy per area for twin boundaries.
     natoms
-        Together with `primitive_structure`, this parameter
+        Together with `lattice_parameter`, this parameter
         defines the volume of the particle. If an atomic structure
         is requested, the number of atoms will as closely as possible
         match this value.
@@ -79,7 +79,7 @@ class Icosahedron(BaseParticle):
                             twin_boundary=(-1, -1, 1))
 
         super().__init__(forms=forms,
-                         primitive_structure=prim,
+                         standardized_structure=prim,
                          natoms=natoms,
                          ngrains=20,
                          volume_scale=_get_icosahedral_scale_factor()**2,
@@ -206,7 +206,7 @@ class Icosahedron(BaseParticle):
         base_fivefold = np.array(sum(atom.position for atom in fivefold_atoms[0]))
         new_positions += _get_unique_coordinates(fivefold_atoms[0], symmetries, base_fivefold)
 
-        atoms = Atoms('{}{}'.format(self.primitive_structure[0].symbol,
+        atoms = Atoms('{}{}'.format(self.standardized_structure[0].symbol,
                                     len(new_positions)),
                       positions=new_positions)
         atoms.append(central_atom)

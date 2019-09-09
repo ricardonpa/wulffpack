@@ -1,9 +1,8 @@
 from .core import BaseParticle
-from .core.geometry import get_symmetries
+from .core.geometry import get_symmetries, get_standardized_structure
 from .core.form import setup_forms
 from ase import Atoms
 from ase.build import bulk
-from spglib import standardize_cell
 
 
 class SingleCrystal(BaseParticle):
@@ -18,7 +17,7 @@ class SingleCrystal(BaseParticle):
         Miller indices and values surface energies (per area)
         in a unit of choice, such as J/m^2.
     primitive_structure
-        Primitive cell to implicitly define the space group as
+        primitive cell to implicitly define the space group as
         well as the atomic structure used if an atomic structure
         is requested. By default, an Au FCC structure is used.
     natoms
@@ -50,22 +49,14 @@ class SingleCrystal(BaseParticle):
                  primitive_structure: Atoms = None,
                  natoms: int = 1000,
                  tol: float = 1e-5):
-        if primitive_structure is None:
-            primitive_structure = bulk('Au', crystalstructure='fcc', a=4.0)
-
-        cell, scaled_positions, atomic_numbers = standardize_cell(primitive_structure)
-        primitive_structure = Atoms(atomic_numbers,
-                                    scaled_positions=scaled_positions,
-                                    cell=cell,
-                                    pbc=True)
-
-        symmetries = get_symmetries(primitive_structure)
+        standardized_structure = get_standardized_structure(primitive_structure)
+        symmetries = get_symmetries(standardized_structure)
         forms = setup_forms(surface_energies,
-                            primitive_structure.cell.T,
+                            standardized_structure.cell.T,
                             symmetries,
                             symmetries)
         super().__init__(forms=forms,
-                         primitive_structure=primitive_structure,
+                         standardized_structure=standardized_structure,
                          natoms=natoms,
                          tol=tol)
 

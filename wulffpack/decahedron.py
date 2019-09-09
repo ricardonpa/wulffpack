@@ -24,7 +24,7 @@ class Decahedron(BaseParticle):
     twin_energy
         Energy per area for twin boundaries
     natoms
-        Together with `primitive_structure`, this parameter
+        Together with `lattice_parameter`, this parameter
         defines the volume of the particle. If an atomic structure
         is requested, the number of atoms will as closely as possible
         match this value.
@@ -58,9 +58,9 @@ class Decahedron(BaseParticle):
                  chemical_symbol: str = 'Au',
                  tol: float = 1e-5):
 
-        prim = bulk(chemical_symbol, crystalstructure='fcc',
-                    a=lattice_parameter, cubic=True)
-        cubic_symmetries = get_symmetries(prim)
+        structure = bulk(chemical_symbol, crystalstructure='fcc',
+                         a=lattice_parameter, cubic=True)
+        cubic_symmetries = get_symmetries(structure)
 
         twin_boundaries = [(-1, 1, 1), (1, -1, 1)]
         symmetry_axes = [(0, 0, 1), np.cross(*twin_boundaries)]
@@ -74,13 +74,13 @@ class Decahedron(BaseParticle):
         surface_energies = surface_energies.copy()
         surface_energies['twin'] = twin_energy
         forms = setup_forms(surface_energies,
-                            prim.cell.T,
+                            structure.cell.T,
                             symmetries,
                             cubic_symmetries,
                             twin_boundary=twin_boundaries[0])
 
         super().__init__(forms=forms,
-                         primitive_structure=prim,
+                         standardized_structure=structure,
                          natoms=natoms,
                          ngrains=5,
                          volume_scale=_get_decahedral_scale_factor(),
@@ -186,7 +186,7 @@ class Decahedron(BaseParticle):
         for R in rotations:
             for atom in atoms:
                 new_positions.append(np.dot(R, atom.position))
-        atoms += Atoms('{}{}'.format(self.primitive_structure[0].symbol,
+        atoms += Atoms('{}{}'.format(self.standardized_structure[0].symbol,
                                      len(new_positions)),
                        positions=new_positions)
         atoms += fivefold_atoms

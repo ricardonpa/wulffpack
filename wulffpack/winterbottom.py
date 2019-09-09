@@ -5,8 +5,8 @@ from .core.form import setup_forms
 from .core.geometry import (get_symmetries,
                             break_symmetry,
                             get_angle,
-                            get_rotation_matrix)
-from spglib import standardize_cell
+                            get_rotation_matrix,
+                            get_standardized_structure)
 from ase import Atoms
 from ase.build import bulk
 
@@ -27,8 +27,8 @@ class Winterbottom(BaseParticle):
         Miller indices for the interface facet.
     interface_energy
         Energy per area for twin boundaries.
-    primitive_structure
-        Primitive cell to implicitly define the space group as
+    primtive_structure
+        primitive structure to implicitly define the space group as
         well as the atomic structure used if an atomic structure
         is requested. By default, an Au FCC structure is used.
     natoms
@@ -67,16 +67,8 @@ class Winterbottom(BaseParticle):
                  primitive_structure: Atoms = None,
                  natoms: int = 1000,
                  tol: float = 1e-5):
-        if primitive_structure is None:
-            primitive_structure = bulk('Au', crystalstructure='fcc', a=4.0)
-
-        cell, scaled_positions, atomic_numbers = standardize_cell(primitive_structure)
-        primitive_structure = Atoms(atomic_numbers,
-                                    scaled_positions=scaled_positions,
-                                    cell=cell,
-                                    pbc=True)
-
-        full_symmetries = get_symmetries(primitive_structure)
+        standardized_structure = get_standardized_structure(primitive_structure)
+        full_symmetries = get_symmetries(standardized_structure)
         symmetries = break_symmetry(full_symmetries,
                                     [interface_direction])
 
@@ -87,13 +79,13 @@ class Winterbottom(BaseParticle):
         surface_energies = surface_energies.copy()
         surface_energies['interface'] = interface_energy
         forms = setup_forms(surface_energies,
-                            primitive_structure.cell.T,
+                            standardized_structure.cell.T,
                             symmetries,
                             full_symmetries,
                             interface=interface_direction)
 
         super().__init__(forms=forms,
-                         primitive_structure=primitive_structure,
+                         standardized_structure=standardized_structure,
                          natoms=natoms,
                          tol=tol)
 

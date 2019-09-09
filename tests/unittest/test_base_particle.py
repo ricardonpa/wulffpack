@@ -55,7 +55,7 @@ class TestBaseParticle(unittest.TestCase):
         target_volume = self.prim.get_volume() / len(self.prim) * self.natoms
         self.assertAlmostEqual(particle.volume, target_volume)
 
-        self.assertIsInstance(particle.primitive_structure, Atoms)
+        self.assertIsInstance(particle.standardized_structure, Atoms)
 
         self.assertEqual(len(particle.forms), 1)
         self.assertIsInstance(particle.forms[0], Form)
@@ -179,7 +179,7 @@ class TestBaseParticle(unittest.TestCase):
         R = np.array([[0., 1., 0.], [1., 0., 0.], [0., 0., 1.]])
         current_vertices = []
         current_normals = []
-        current_primitive_cell = self.particle.primitive_structure.cell.copy()
+        current_cell = self.particle.standardized_structure.cell.copy()
         for facet in self.particle._yield_facets():
             for vertex in facet.vertices:
                 current_vertices.append(vertex)
@@ -191,8 +191,8 @@ class TestBaseParticle(unittest.TestCase):
                 self.assertTrue(np.allclose(vertex, np.dot(R, current_vertices[i])))
                 i += 1
             self.assertTrue(np.allclose(facet.normal, np.dot(R, current_normals[i_facet])))
-        self.assertTrue(np.allclose(self.particle.primitive_structure.cell,
-                                    np.dot(R, current_primitive_cell)))
+        self.assertTrue(np.allclose(self.particle.standardized_structure.cell,
+                                    np.dot(R, current_cell)))
 
         # Test that rotation fails with a matrix that is not a rotation matrix
         R[0, 1] = 3.0

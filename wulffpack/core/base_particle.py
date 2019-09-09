@@ -32,14 +32,13 @@ class BaseParticle():
     ----------
     forms
         List of forms belonging to the system at hand
-    primitive_structure
+    standardized_structure
         The structural unit implicitly carrying information about
-        basis vectors etc. For cubic material, the conventional
-        unit cell is preferred over the primitive one.
+        basis vectors etc.
     natoms
         Used as a target number of atoms if an atomistic structure
-        is requested. Together with `primitive_structure`, `natoms`
-        also defines the volume of the particle.
+        is requested. Together with `standardized_structure`,
+        `natoms` also defines the volume of the particle.
     ngrains
         If only a part of a complete particle is to be constructed,
         for example a fifth of a decahedron, this should be reflected
@@ -54,13 +53,13 @@ class BaseParticle():
     """
 
     def __init__(self, forms: List[Form],
-                 primitive_structure: Atoms,
+                 standardized_structure: Atoms,
                  natoms: int,
                  ngrains: int = 1,
                  volume_scale: int = 1.0,
                  tol: float = 1e-5):
         self._natoms = natoms
-        self._primitive_structure = primitive_structure
+        self._standardized_structure = standardized_structure
         self._forms = forms
         self.tol = tol
 
@@ -86,7 +85,7 @@ class BaseParticle():
                 else:
                     # Then we have found a vertex that should be saved
                     # Get vertex in scaled coordinates
-                    scaled_vertex = np.linalg.solve(primitive_structure.cell.T, vertex)
+                    scaled_vertex = np.linalg.solve(standardized_structure.cell.T, vertex)
 
                     handled_forms = []
                     for form, facet in zip(form_group, [facet_i, facet_j, facet_k]):
@@ -97,7 +96,7 @@ class BaseParticle():
                         for facet_sym in form.facets:
                             for R in facet_sym.symmetries:
                                 new_scaled_vertex = np.dot(R, scaled_vertex_representative)
-                                facet_sym.add_vertex(np.dot(primitive_structure.cell.T,
+                                facet_sym.add_vertex(np.dot(standardized_structure.cell.T,
                                                             new_scaled_vertex))
                         handled_forms.append(form.miller_indices)
 
@@ -115,7 +114,7 @@ class BaseParticle():
             self.forms.pop(i)
 
         # Scale everyting such that the volume matches the specified one
-        target_volume = self.natoms * primitive_structure.get_volume() / len(primitive_structure)
+        target_volume = self.natoms * standardized_structure.get_volume() / len(standardized_structure)
         scale_factor = (target_volume / (ngrains * self.volume * volume_scale)) ** (1 / 3)
         self._scale_size(scale_factor)
 
@@ -155,8 +154,8 @@ class BaseParticle():
         return self._forms
 
     @property
-    def primitive_structure(self) -> Atoms:
-        return self._primitive_structure
+    def standardized_structure(self) -> Atoms:
+        return self._standardized_structure
 
     @property
     def _twin_form(self) -> Form:
@@ -292,7 +291,7 @@ class BaseParticle():
         # Plot fake lines to make a legend
         for form in used_forms:
             if isinstance(form, tuple):
-                label =  ('{{' + '{}'*len(form) + '}}').format(*form)
+                label = ('{{' + '{}'*len(form) + '}}').format(*form)
             else:
                 label = form
             ax.plot([0, 0], [0, 0], color=colors[form], linewidth=8.0, label=label)
@@ -507,8 +506,8 @@ class BaseParticle():
                 facet.vertices[i] = np.dot(rotation, vertex)
             facet.normal = np.dot(rotation, facet.normal)
             facet.original_normal = np.dot(rotation, facet.original_normal)
-        self.primitive_structure.cell = np.dot(rotation, self.primitive_structure.cell.T).T
-        for atom in self.primitive_structure:
+        self.standardized_structure.cell = np.dot(rotation, self.standardized_structure.cell.T).T
+        for atom in self.standardized_structure:
             atom.position = np.dot(rotation, atom.position)
 
     def _get_atoms(self) -> Atoms:
@@ -528,7 +527,7 @@ class BaseParticle():
             else:
                 vertices = facet.vertices
             for vertex in vertices:
-                scaled_vertex = np.linalg.solve(self.primitive_structure.cell.T, vertex)
+                scaled_vertex = np.linalg.solve(self.standardized_structure.cell.T, vertex)
                 for i, v in enumerate(scaled_vertex):
                     if v < mins[i]:
                         mins[i] = v
@@ -539,8 +538,8 @@ class BaseParticle():
         mins = [int(i) - 1 for i in mins]
         maxs = [int(np.ceil(i)) + 1 for i in maxs]
         repeat = [int(np.ceil(i)) - int(j) for i, j in zip(maxs, mins)]
-        atoms = self.primitive_structure.repeat(repeat)
-        atoms.translate(np.dot(self.primitive_structure.cell.T, mins))
+        atoms = self.standardized_structure.repeat(repeat)
+        atoms.translate(np.dot(self.standardized_structure.cell.T, mins))
 
         # Loop over all scaled coordinates and check whether
         # they are within all facets

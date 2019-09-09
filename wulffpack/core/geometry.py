@@ -2,7 +2,7 @@ from typing import List
 import numpy as np
 from ase import Atoms
 from ase.build import bulk
-from spglib import get_symmetry_dataset
+from spglib import get_symmetry_dataset, standardize_cell
 
 
 def get_tetrahedral_volume(triangle, origin):
@@ -54,6 +54,27 @@ def get_rotation_matrix(theta, u):
     return R
 
 
+def get_standardized_structure(structure: Atoms = None) -> Atoms:
+    """
+    Returns a standardized structure based on a primitive one,
+    using the spglib routine `standardize_cell`.
+
+    Parameters
+    ----------
+    structure
+        Structure that should be standardized. If None,
+        FCC Au with lattice parameter 4.0 is returned.
+    """
+    if structure is None:
+        structure = bulk('Au', crystalstructure='fcc', a=4.0)
+
+    cell, scaled_positions, atomic_numbers = standardize_cell(structure)
+    return Atoms(atomic_numbers,
+                 scaled_positions=scaled_positions,
+                 cell=cell,
+                 pbc=True)
+
+
 def break_symmetry(full_symmetry: List[np.ndarray],
                    symmetry_axes: List[np.ndarray],
                    inversion: List[bool] = None) -> List[np.ndarray]:
@@ -95,14 +116,14 @@ def break_symmetry(full_symmetry: List[np.ndarray],
     return broken_symmetry
 
 
-def get_symmetries(primitive_structure: Atoms) -> (Atoms, List[np.ndarray]):
+def get_symmetries(structure: Atoms) -> (Atoms, List[np.ndarray]):
     """
     Get symmetry operations of the point group.
 
     Parameters
     ----------
-    primitive_structure
-        The primitive structure for which the symmetry operations
+    structure
+        The structure for which the symmetry operations
         is to be extracted
 
     Returns
@@ -110,7 +131,7 @@ def get_symmetries(primitive_structure: Atoms) -> (Atoms, List[np.ndarray]):
     list of NumPy arrays
         The symmetry operations of the point group in matrix format.
     """
-    symmetry_data = get_symmetry_dataset(primitive_structure)
+    symmetry_data = get_symmetry_dataset(structure)
     rotations = []
     for R in symmetry_data['rotations']:
         if not is_array_in_arrays(R, rotations):

@@ -28,7 +28,7 @@ class Form():
         If symmetry is broken, it may still be of interest to
         know what its form would be had not the symmetry been
         broken. This attribute contains the Miller indices for
-        a representative of such a form.    
+        a representative of such a form.
     """
 
     def __init__(self, miller_indices: tuple,

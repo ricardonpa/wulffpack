@@ -1,8 +1,7 @@
+from ase import Atoms
 from .core import BaseParticle
 from .core.geometry import get_symmetries, get_standardized_structure
 from .core.form import setup_forms
-from ase import Atoms
-from ase.build import bulk
 
 
 class SingleCrystal(BaseParticle):

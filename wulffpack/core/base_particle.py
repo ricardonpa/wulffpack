@@ -155,6 +155,11 @@ class BaseParticle():
 
     @property
     def standardized_structure(self) -> Atoms:
+        """
+        The standardized atomic structure that defines the geometry
+        and thus the meaning of the Miller indices. Also forms the building
+        blocks when `particle.atoms` is called.
+        """
         return self._standardized_structure
 
     @property

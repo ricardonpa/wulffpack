@@ -1,5 +1,6 @@
 from typing import Dict
 import numpy as np
+from ase import Atoms
 from .core import BaseParticle
 from .core.form import setup_forms
 from .core.geometry import (get_symmetries,
@@ -7,8 +8,6 @@ from .core.geometry import (get_symmetries,
                             get_angle,
                             get_rotation_matrix,
                             get_standardized_structure)
-from ase import Atoms
-from ase.build import bulk
 
 
 class Winterbottom(BaseParticle):

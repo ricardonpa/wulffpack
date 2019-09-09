@@ -75,10 +75,10 @@ In the below example, a Wulff construction based on an hexagonal close-packed
   .. code::
 
     from ase.visualize import view
-    view(particle.primitive_structure)
+    view(particle.standardized_structure)
 
   The Miller indices should thus always refer to the reciprocal cell 
-  corresponding to the cell of that "primitive" structure.
+  corresponding to the cell of that standardized structure.
 
 If a larger atoms object with the same shape is wanted, the quickest solution
 is to simply set the ``natoms`` attribute of the same particle.

@@ -21,7 +21,7 @@ With the help of `ASE <https://wiki.fysik.dtu.dk/ase>`_ and
 `Spglib <https://atztogo.github.io/spglib/>`_, **WulffPack** handles any
 crystalline symmetry. **WulffPack** also provides the backbone of 
 `a web application in the Virtual Materials Lab
-<https://vml.materialsmodelin.org/wulff_construction`>_,
+<https://vml.materialsmodeling.org/wulff_construction>`_,
 in which Wulff constructions for cubic crystals can be created interactively.
 
 Installation

@@ -20,9 +20,10 @@ molecular dynamics or electronic structure methods.
     particle.view()
     write('atoms.xyz', particle)
 
-WulffPack handles the regular, single crystalline Wulff construction as well as
+WulffPack constructs the regular, single crystalline Wulff shape as well as
 decahedra, icosahedra, and particles in contact with a flat interface
-(Winterbottom construction). Resulting shapes are conveniently visualized with
+(Winterbottom construction). Any crystal symmetry can be handled.
+Resulting shapes are conveniently visualized with
 `matplotlib <https://matplotlib.org/>`_.
 
 .. figure:: _static/particles.png
@@ -31,6 +32,15 @@ decahedra, icosahedra, and particles in contact with a flat interface
    Three equilibrium shapes created by WulffPack: truncated octahedron (left),
    truncated decahedron (middle), and truncated icosahedron (right). The
    figure was created with the code in :ref:`this example <subplots>`.
+
+Wulff constructions in a web application
+----------------------------------------
+
+**WulffPack** provides the backbone of 
+`a web application in the Virtual Materials Lab
+<https://vml.materialsmodeling.org/wulff_construction>`_,
+in which Wulff constructions for cubic crystals can be created very easily.
+
 
 .. toctree::
    :maxdepth: 2
@@ -43,7 +53,7 @@ decahedra, icosahedra, and particles in contact with a flat interface
    bibliography
 
 Indices and tables
-==================
+------------------
 
 * :ref:`genindex`
 * :ref:`modindex`

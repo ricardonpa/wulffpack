@@ -1,8 +1,7 @@
 .. raw:: html
 
   <p>
-  <a href="https://gitlab.com/materials-modeling/wulffpack/commits/master"><img alt="pipeline status" src="https://gitlab.com/materials-modeling/wulffpack/badges/master/pipeline.svg" /></a>
-  <a href="https://materials-modeling.gitlab.io/wulffpack/coverage"><img alt="coverage report" src="https://gitlab.com/materials-modeling/wulffpack/badges/master/coverage.svg" /></a>
+    <a href="https://badge.fury.io/py/wulffpack"><img alt="pypi" src="https://badge.fury.io/py/wulffpack.svg"/></a>
   </p>
 
 WulffPack – a package for Wulff constructions

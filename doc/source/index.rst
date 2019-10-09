@@ -10,7 +10,7 @@ WulffPack – a package for Wulff constructions
 WulffPack is a Python package for making Wulff constructions, typically for
 finding equilibrium shapes of nanoparticles. WulffPack constructs both
 continuum models and atomistic structures for further modeling with, e.g.,
-molecular dynamics or electronic structure methods.
+molecular dynamics or density functional theory.
 
 .. code-block:: python
    

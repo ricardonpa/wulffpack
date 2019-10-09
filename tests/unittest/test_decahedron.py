@@ -7,6 +7,7 @@ from wulffpack import Decahedron
 from wulffpack.decahedron import _get_decahedral_scale_factor
 from wulffpack.core import BaseParticle
 from wulffpack.core.geometry import get_angle
+from matplotlib.colors import to_hex
 
 
 class TestDecahedron(unittest.TestCase):
@@ -74,6 +75,14 @@ class TestDecahedron(unittest.TestCase):
         """Tests aspect ratio property"""
         self.assertAlmostEqual(self.particle.aspect_ratio, 0.71375623)
 
+    def test_get_continuous_color_scheme(self):
+        """Tests that retrieval of a continuous color scheme works."""
+        colors = self.particle.get_continuous_color_scheme()
+        adapted_ret_val = {key: to_hex(val) for key, val in colors.items()}
+        target_val = {(1, 1, 1): '#2980b9'}
+        self.assertDictEqual(adapted_ret_val, target_val)
+
+
 
 class TestFacetedDecahedron(unittest.TestCase):
     """Test of base class Icosahedron with more surface energies"""
@@ -123,5 +132,4 @@ class TestFacetedDecahedron(unittest.TestCase):
 
     def test_aspect_ratio(self):
         """Tests aspect ratio property"""
-        self.particle.view()
         self.assertAlmostEqual(self.particle.aspect_ratio, 0.9114231)

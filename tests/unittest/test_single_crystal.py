@@ -6,6 +6,7 @@ import numpy as np
 from ase.build import bulk
 from wulffpack import SingleCrystal
 from wulffpack.core import BaseParticle
+from matplotlib.colors import to_hex
 
 
 class TestSingleCrystal(unittest.TestCase):
@@ -70,3 +71,34 @@ class TestSingleCrystal(unittest.TestCase):
         """Tests atoms property"""
         atoms = self.particle.atoms
         self.assertEqual(atoms.get_chemical_formula(), '{}201'.format(self.chemical_symbol))
+
+    def test_get_continuous_color_scheme(self):
+        """Tests that retrieval of a continuous color scheme works."""
+        # Test default colors
+        surface_energies = {(1, 1, 1): 1.0,
+                            (1, 0, 0): 1.1,
+                            (2, 1, 0): 1.05}
+        particle = SingleCrystal(surface_energies=surface_energies)
+        colors = particle.get_continuous_color_scheme()
+        adapted_ret_val = {key: to_hex(val) for key, val in colors.items()}
+        target_val = {(1, 1, 1): '#2980b9',
+                      (1, 0, 0): '#ffe82c',
+                      (2, 1, 0): '#ffa76d'}
+        self.assertDictEqual(adapted_ret_val, target_val)
+
+        # Test with normalize
+        colors = particle.get_continuous_color_scheme(normalize=True)
+        adapted_ret_val = {key: to_hex(val) for key, val in colors.items()}
+        target_val = {(1, 0, 0): '#bbaa20',
+                      (1, 1, 1): '#2e8fce',
+                      (2, 1, 0): '#dc6c47'}
+        self.assertDictEqual(adapted_ret_val, target_val)
+
+        # Test with non-default colors
+        base_colors = {(1, 1, 1): 'r'}
+        colors = particle.get_continuous_color_scheme(base_colors=base_colors)
+        adapted_ret_val = {key: to_hex(val) for key, val in colors.items()}
+        target_val = {(1, 0, 0): '#ffe82c',
+                      (1, 1, 1): '#ff0000',
+                      (2, 1, 0): '#ffa76d'}
+        self.assertDictEqual(adapted_ret_val, target_val)

@@ -170,6 +170,64 @@ class BaseParticle():
                 return form
         return None
 
+    def get_continuous_color_scheme(self,
+                                    base_colors: dict = None,
+                                    normalize: bool = False) -> dict:
+        """
+        Returns a dictionary with RGB colors for each form.
+        The colors smoothly interpolate between three
+        base colors, corresponding to (1, 1, 1), (1, 1, 0) and
+        (1, 0, 0). Note that this is sensible primarily for
+        cubic systems.
+
+        Parameters
+        ----------
+        base_colors
+            User chosen colors for one or several of (1, 1, 1),
+            (1, 1, 0) and (1, 0, 0). To enforce, say, green
+            (1, 1, 1), use ``base_colors={(1, 1, 1): 'g'}``
+        normalize
+            If True, the norm of the RGB vectors will be 1. Note
+            that this may affect the ``base_colors`` too.
+        """
+        from matplotlib.colors import to_rgba
+
+        # Adapt base_colors dictionary
+        new_base_colors = {}
+        if base_colors:
+            for key in base_colors.keys():
+                adapted_key = tuple(sorted(abs(i) for i in key))
+                new_base_colors[adapted_key] = base_colors[key]
+
+        # Make sure base_colors is complete
+        default_colors = {(1, 1, 1): '#2980B9',
+                          (0, 1, 1): '#E92866',
+                          (0, 0, 1): '#FFE82C'}
+        for key, color in default_colors.items():
+            if key not in new_base_colors:
+                new_base_colors[key] = color
+        A = [(1, 1, 1), (0, 1, 1), (0, 0, 1)]
+        base_color_matrix = np.array([to_rgba(new_base_colors[f])[:3] for f in A]).T
+
+        # Normalize rows in A
+        A = np.array([np.array(miller) / np.linalg.norm(miller) for miller in A]).T
+
+        # Calculate color for each form
+        colors = {}
+        for form in self.forms:
+            if type(form.parent_miller_indices) is not tuple:
+                continue
+            miller = np.array(sorted(abs(i) for i in form.parent_miller_indices))
+            color = np.linalg.solve(A, miller)
+            color /= np.linalg.norm(color)
+            color = np.dot(base_color_matrix, color)
+            if normalize:
+                color /= np.linalg.norm(color)
+            else:
+                color = [min(1, c) for c in color]
+            colors[form.parent_miller_indices] = color
+        return colors
+
     def make_plot(self, ax, alpha: float=0.85, linewidth: float=0.3, colors=None):
         """
         Plot a particle in an axis object. This function can be used to
@@ -296,7 +354,7 @@ class BaseParticle():
         # Plot fake lines to make a legend
         for form in used_forms:
             if isinstance(form, tuple):
-                label = ('{{' + '{}'*len(form) + '}}').format(*form)
+                label = ('{{' + '{}' * len(form) + '}}').format(*form)
             else:
                 label = form
             ax.plot([0, 0], [0, 0], color=colors[form], linewidth=8.0, label=label)

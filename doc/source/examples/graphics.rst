@@ -21,9 +21,25 @@ If none is specified, the particle is shown with the matplotlib GUI.
 
 .. literalinclude:: ../../../examples/graphics.py
    :start-after: # View particle
-   :end-before: # Make figure with subplots
+   :end-before: # Use continuous
 
 .. figure:: ../_static/single_particle.png
+   :alt: Single particle
+
+If the particle contains vicinal surfaces, it can be advantageous to
+highlight the vicinality between surfaces with a continuous color scheme,
+such that surfaces that are similar have similar colors.
+:program:`WulffPack` has a function
+:func:`get_continuous_color_scheme
+<wulffpack.core.BaseParticle.get_continuous_color_scheme>`, which creates
+such color schemes automatically. Note that these color schemes are
+sensible primarily for crystals with cubic symmetry.
+
+.. literalinclude:: ../../../examples/graphics.py
+   :start-after: # Use continuous
+   :end-before: # Make figure with subplots
+
+.. figure:: ../_static/vicinal_particle.png
    :alt: Single particle
 
 .. _subplots:

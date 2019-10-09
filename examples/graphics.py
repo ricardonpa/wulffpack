@@ -18,11 +18,21 @@ particle.view()
 particle.view(colors=colors, linewidth=0.3, alpha=0.9,
               save_as='single_particle.png')
 
+# Use continuous color scheme
+surface_energies_vicinal = {(1, 1, 1): 1.0,
+                            (1, 1, 0): 1.1,
+                            (1, 0, 0): 1.1,
+                            (3, 3, 2): 1.05,
+                            (2, 1, 0): 1.15}
+particle_vicinal = SingleCrystal(surface_energies_vicinal)
+continuous_colors = particle_vicinal.get_continuous_color_scheme()
+particle_vicinal.view(colors=continuous_colors)
+
 # Make figure with subplots
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 
-fig = plt.figure(figsize=(3*4.0, 4.0))
+fig = plt.figure(figsize=(3 * 4.0, 4.0))
 ax = fig.add_subplot(131, projection='3d')
 particle = SingleCrystal(surface_energies)
 particle.make_plot(ax, colors=colors)

@@ -184,7 +184,8 @@ class BaseParticle():
         ----------
         base_colors
             User chosen colors for one or several of (1, 1, 1),
-            (1, 1, 0) and (1, 0, 0).
+            (1, 1, 0) and (1, 0, 0). To enforce, say, green
+            (1, 1, 1), use ``base_colors={(1, 1, 1): 'g'}``
         normalize
             If True, the norm of the RGB vectors will be 1. Note
             that this may affect the ``base_colors`` too.
@@ -214,6 +215,8 @@ class BaseParticle():
         # Calculate color for each form
         colors = {}
         for form in self.forms:
+            if type(form.parent_miller_indices) is not tuple:
+                continue
             miller = np.array(sorted(abs(i) for i in form.parent_miller_indices))
             color = np.linalg.solve(A, miller)
             color /= np.linalg.norm(color)

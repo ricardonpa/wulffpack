@@ -101,5 +101,4 @@ class TestSingleCrystal(unittest.TestCase):
         target_val = {(1, 0, 0): '#ffe82c',
                       (1, 1, 1): '#ff0000',
                       (2, 1, 0): '#ffa76d'}
-        particle.view(colors=colors)
         self.assertDictEqual(adapted_ret_val, target_val)

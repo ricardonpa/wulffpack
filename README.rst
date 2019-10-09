@@ -7,8 +7,7 @@ functionality provided as well as an extensive tutorial can be found in the
 `user guide <https://materials-modeling.gitlab.io/wulffpack>`_.
 
 **WulffPack** constructs both continuum models and atomistic structures for
-further modeling with, e.g., molecular dynamics or electronic structure
-methods.
+further modeling with, e.g., molecular dynamics or density functional theory.
 
 .. code-block:: python
    

@@ -12,3 +12,18 @@
 .toggle .header.open:after {
     content: " ▲";
 }
+
+/* Custom color */
+
+.wy-side-nav-search, .wy-nav-top { /* above navigation, behind logo */
+   background: #1a6699;
+}
+
+
+.highlight { /* code blocks */
+    background: #fbf8e2;
+} 
+
+.admonition-title { /* notes, title */
+    background: #1a6699 !important; 
+}

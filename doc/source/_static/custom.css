@@ -13,17 +13,40 @@
     content: " ▲";
 }
 
-/* Custom color */
+/* Custom colors */
 
 .wy-side-nav-search, .wy-nav-top { /* above navigation, behind logo */
-   background: #1a6699;
+    background: #e4f0e1; 
 }
 
+.icon.icon-home { /* link above logo */
+    color: #7da275;
+}
+
+.version { /* version spec under logo */
+    color: #7da275 !important;
+}
 
 .highlight { /* code blocks */
-    background: #fbf8e2;
+    background: #f6faf5;
 } 
 
 .admonition-title { /* notes, title */
-    background: #1a6699 !important; 
+    background: #7da275 !important; 
+}
+
+.admonition { /* notes */
+    background: #eef9ec !important;
+}
+
+.rst-content dl:not(.docutils) dt { /* class definitions */
+    background: #e3f4fa;
+    color: black;
+    border-top: solid 3px #0053b5;
+}
+
+.rst-content dl:not(.docutils) dl dt{ /* functions */
+    background: #e3f4fa;
+    color: black;
+    border-left:solid 3px #0053b5;
 }

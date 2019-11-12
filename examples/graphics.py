@@ -9,9 +9,9 @@ particle = Decahedron(surface_energies=surface_energies,
                       twin_energy=0.02)
 
 # View particle
-colors = {(1, 1, 1): '#2980B9',
-          (1, 0, 0): '#FFE82C',
-          (1, 1, 0): '#E92866'}
+colors = {(1, 1, 1): '#7da275',
+          (1, 0, 0): '#0053b5',
+          (1, 1, 0): '#f6faf5'}
 # Show with GUI:
 particle.view()
 # Save as file:
@@ -49,7 +49,9 @@ particle.make_plot(ax, colors=colors)
 
 plt.subplots_adjust(top=1, bottom=0, left=0,
                     right=1, wspace=0, hspace=0)
+plt.savefig('particles.png')
 plt.show()
+
 
 # Use ase.visualize.view
 from ase.visualize import view

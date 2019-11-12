@@ -313,6 +313,7 @@ class BaseParticle():
         poly3d = []
 
         used_forms = []
+        color_counter = 0
         for form in self.forms:
             if form.parent_miller_indices == 'twin':
                 continue
@@ -321,9 +322,9 @@ class BaseParticle():
             if form.parent_miller_indices in colors:
                 color = colors[form.parent_miller_indices]
             else:
-                color = default_colors[0]
+                color = default_colors[color_counter % len(default_colors)]
                 colors[form.parent_miller_indices] = color
-                default_colors.pop(0)
+                color_counter += 1
 
             # Save the used forms to be able to make a legend
             # (the colors dict may contain forms that are not present

@@ -114,7 +114,8 @@ class BaseParticle():
             self.forms.pop(i)
 
         # Scale everyting such that the volume matches the specified one
-        target_volume = self.natoms * standardized_structure.get_volume() / len(standardized_structure)
+        target_volume = self.natoms * standardized_structure.get_volume() / \
+            len(standardized_structure)
         scale_factor = (target_volume / (ngrains * self.volume * volume_scale)) ** (1 / 3)
         self._scale_size(scale_factor)
 
@@ -129,7 +130,9 @@ class BaseParticle():
         """
         for facet in self._yield_facets():
             for i, vertex in enumerate(facet.vertices):
-                facet.vertices[i] = scale_factor * vertex
+                facet.vertices[i] *= scale_factor
+                if facet.original_vertices:
+                    facet.original_vertices[i] *= scale_factor
 
     @property
     def natoms(self) -> List[int]:

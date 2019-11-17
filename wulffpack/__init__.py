@@ -5,7 +5,7 @@ from .winterbottom import Winterbottom
 
 __project__ = 'WulffPack'
 __description__ = 'A package for making Wulff constructions'
-__version__ = '0.2.1'
+__version__ = '0.3'
 __all__ = ['SingleCrystal',
            'Decahedron',
            'Icosahedron',

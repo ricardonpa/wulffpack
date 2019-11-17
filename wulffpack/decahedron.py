@@ -58,9 +58,9 @@ class Decahedron(BaseParticle):
                  chemical_symbol: str = 'Au',
                  tol: float = 1e-5):
 
-        structure = bulk(chemical_symbol, crystalstructure='fcc',
-                         a=lattice_parameter, cubic=True)
-        cubic_symmetries = get_symmetries(structure)
+        prim = bulk(chemical_symbol, crystalstructure='fcc',
+                    a=lattice_parameter, cubic=True)
+        cubic_symmetries = get_symmetries(prim)
 
         twin_boundaries = [(-1, 1, 1), (1, -1, 1)]
         symmetry_axes = [(0, 0, 1), np.cross(*twin_boundaries)]
@@ -74,13 +74,13 @@ class Decahedron(BaseParticle):
         surface_energies = surface_energies.copy()
         surface_energies['twin'] = twin_energy
         forms = setup_forms(surface_energies,
-                            structure.cell.T,
+                            prim.cell.T,
                             symmetries,
                             cubic_symmetries,
                             twin_boundary=twin_boundaries[0])
 
         super().__init__(forms=forms,
-                         standardized_structure=structure,
+                         standardized_structure=prim,
                          natoms=natoms,
                          ngrains=5,
                          volume_scale=_get_decahedral_scale_factor(),
@@ -126,7 +126,7 @@ class Decahedron(BaseParticle):
         # Back up the vertices in a separate list
         # (that list is useful if creating an Atoms object)
         for facet in self._yield_facets():
-            facet.original_vertices = facet.vertices.copy()
+            facet.original_vertices = [vertex.copy() for vertex in facet.vertices]
 
         # Strain the particle to fill space
         scale = _get_decahedral_scale_factor()

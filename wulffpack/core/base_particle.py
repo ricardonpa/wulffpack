@@ -129,10 +129,10 @@ class BaseParticle():
             Factor that all coordinates will be scaled with.
         """
         for facet in self._yield_facets():
-            for i, vertex in enumerate(facet.vertices):
+            for i, _ in enumerate(facet.vertices):
                 facet.vertices[i] *= scale_factor
-                if facet.original_vertices:
-                    facet.original_vertices[i] *= scale_factor
+            for i, _ in enumerate(facet.original_vertices):
+                facet.original_vertices[i] *= scale_factor
 
     @property
     def natoms(self) -> List[int]:

@@ -100,7 +100,7 @@ class Icosahedron(BaseParticle):
         # Back up the vertices in a separate list
         # (that list is useful if creating an Atoms object)
         for facet in self._yield_facets():
-            facet.original_vertices = facet.vertices.copy()
+            facet.original_vertices = [vertex.copy() for vertex in facet.vertices]
 
         # Increase the distance from 111 to fill space
         middle = np.array([1., 1., 1.])

@@ -45,11 +45,11 @@ class TestWinterbottom(unittest.TestCase):
         self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(len(particle.forms), 6)
 
-        proportions = particle.facet_proportions
-        self.assertEqual(len(proportions), 3)
-        self.assertAlmostEqual(proportions[(1, 1, 1)], 0.64486065)
-        self.assertAlmostEqual(proportions[(1, 0, 0)], 0.15594156)
-        self.assertAlmostEqual(proportions['interface'], 0.19919779)
+        fractions = particle.facet_fractions
+        self.assertEqual(len(fractions), 3)
+        self.assertAlmostEqual(fractions[(1, 1, 1)], 0.64486065)
+        self.assertAlmostEqual(fractions[(1, 0, 0)], 0.15594156)
+        self.assertAlmostEqual(fractions['interface'], 0.19919779)
 
         # Check that the volume of the particle is OK
         target_volume = self.prim.get_volume() * self.natoms / len(self.prim)
@@ -62,10 +62,10 @@ class TestWinterbottom(unittest.TestCase):
         self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(len(particle.forms), 13)
 
-        proportions = particle.facet_proportions
-        self.assertAlmostEqual(proportions[(1, 1, 1)], 0.62751038)
-        self.assertAlmostEqual(proportions[(1, 0, 0)], 0.16843563)
-        self.assertAlmostEqual(proportions['interface'], 0.204053996)
+        fractions = particle.facet_fractions
+        self.assertAlmostEqual(fractions[(1, 1, 1)], 0.62751038)
+        self.assertAlmostEqual(fractions[(1, 0, 0)], 0.16843563)
+        self.assertAlmostEqual(fractions['interface'], 0.204053996)
 
         # Check that the volume of the particle is OK
         target_volume = 4.0**3 * 1000 / 4

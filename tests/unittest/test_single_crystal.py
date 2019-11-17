@@ -42,9 +42,9 @@ class TestSingleCrystal(unittest.TestCase):
         self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(len(particle.forms), 2)
 
-        proportions = particle.facet_proportions
-        self.assertAlmostEqual(proportions[(1, 1, 1)], 0.77599076)
-        self.assertAlmostEqual(proportions[(1, 0, 0)], 0.22400924)
+        fractions = particle.facet_fractions
+        self.assertAlmostEqual(fractions[(1, 1, 1)], 0.77599076)
+        self.assertAlmostEqual(fractions[(1, 0, 0)], 0.22400924)
 
         particle = SingleCrystal(surface_energies=self.surface_energies)
         self.assertIsInstance(particle, SingleCrystal)
@@ -56,11 +56,11 @@ class TestSingleCrystal(unittest.TestCase):
         target_volume = self.prim.get_volume() * self.natoms / len(self.prim)
         self.assertAlmostEqual(self.particle.volume, target_volume)
 
-    def test_facet_proportions(self):
-        """Tests facet proportions properties"""
-        proportions = self.particle.facet_proportions
-        self.assertAlmostEqual(proportions[(1, 1, 1)], 0.77599076)
-        self.assertAlmostEqual(proportions[(1, 0, 0)], 0.22400924)
+    def test_facet_fractions(self):
+        """Tests facet fractions properties"""
+        fractions = self.particle.facet_fractions
+        self.assertAlmostEqual(fractions[(1, 1, 1)], 0.77599076)
+        self.assertAlmostEqual(fractions[(1, 0, 0)], 0.22400924)
 
     def test_average_surface_energy(self):
         """Tests average surface energy property"""

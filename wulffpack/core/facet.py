@@ -199,7 +199,7 @@ class Facet(object):
         """Returns the total surface energy of the facet."""
         return self.area * self.energy
 
-    def get_volume(self, origin: Union[List, tuple]=(0, 0, 0)) -> float:
+    def get_volume(self, origin: Union[List, tuple]=None) -> float:
         """
         Calculate the volume formed by the pyramid having the face as
         its base and the specified origin as its tip.
@@ -213,7 +213,10 @@ class Facet(object):
         -------
         The total volume
         """
-        origin = np.array(origin)
+        if origin is None:
+            origin = np.array([0, 0, 0])
+        else:
+            origin = np.array(origin)
 
         volume = 0
         for triangle in self.face_as_triangles:

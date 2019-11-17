@@ -480,23 +480,23 @@ class BaseParticle():
         return E
 
     @property
-    def facet_proportions(self) -> Dict[tuple, float]:
+    def facet_fractions(self) -> Dict[tuple, float]:
         """
         Returns a dict specifying fraction of each form
         (not including twin boundaries).
         """
-        surface_fractions = {}
+        facet_fractions = {}
         total_area = 0
         for form in self.forms:
             if form.parent_miller_indices == 'twin':
                 continue
             area = form.area
             total_area += area
-            surface_fractions[form.parent_miller_indices] = surface_fractions.get(
+            facet_fractions[form.parent_miller_indices] = facet_fractions.get(
                 form.parent_miller_indices, 0) + area
-        for form in surface_fractions:
-            surface_fractions[form] = surface_fractions[form] / total_area
-        return surface_fractions
+        for form in facet_fractions:
+            facet_fractions[form] = facet_fractions[form] / total_area
+        return facet_fractions
 
     @property
     def average_surface_energy(self) -> float:
@@ -505,7 +505,7 @@ class BaseParticle():
         a weighted average over all the facets, where the weights are
         the area fraction of each facet.
         """
-        fractions = self.facet_proportions
+        fractions = self.facet_fractions
         weighted_average = 0
         used_miller_indices = []
         for form in self.forms:

@@ -46,7 +46,7 @@ print()
 # Compare fractions of {100} facets
 print('Fraction of {100} facets:')
 for name, particle in zip(['Oh', 'Dh', 'Ih'], [oh, dh, ih]):
-    fraction = particle.facet_proportions.get((1, 0, 0), 0.)
+    fraction = particle.facet_fractions.get((1, 0, 0), 0.)
     print('{}: {:.4f}'.format(name, fraction))
 print()
 

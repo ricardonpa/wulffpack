@@ -129,14 +129,14 @@ class TestBaseParticle(unittest.TestCase):
         self.particle.forms[0].parent_miller_indices = 'twin'
         self.assertAlmostEqual(target_energy, self.particle.surface_energy)
 
-    def test_facet_proportions(self):
-        """Tests facet proportions properties"""
-        self.assertEqual(len(self.particle.facet_proportions), 1)
-        self.assertAlmostEqual(self.particle.facet_proportions[(1, 0, 0)], 1.0)
+    def test_facet_fractions(self):
+        """Tests facet fractions properties"""
+        self.assertEqual(len(self.particle.facet_fractions), 1)
+        self.assertAlmostEqual(self.particle.facet_fractions[(1, 0, 0)], 1.0)
 
         # Test that twin boundaries are *not* included
         self.particle.forms[0].parent_miller_indices = 'twin'
-        self.assertEqual(len(self.particle.facet_proportions), 0)
+        self.assertEqual(len(self.particle.facet_fractions), 0)
 
     def test_average_surface_energy(self):
         """Tests average surface energy property"""

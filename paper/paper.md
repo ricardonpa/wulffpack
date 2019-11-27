@@ -1,5 +1,5 @@
 ---
-title: 'Gala: A Python package for galactic dynamics'
+title: 'WulffPack: A Python package for Wulff constructions'
 tags:
   - Python
   - Wulff construction

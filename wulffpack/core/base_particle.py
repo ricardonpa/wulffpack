@@ -4,6 +4,7 @@ from ase import Atoms
 from .facet import Facet
 from .form import Form
 from scipy.spatial import ConvexHull
+from .geometry import is_array_in_arrays
 
 
 class BaseParticle():
@@ -84,7 +85,6 @@ class BaseParticle():
             len(standardized_structure)
         scale_factor = (target_volume / (ngrains * self.volume * volume_scale)) ** (1 / 3)
         self._scale_size(scale_factor)
-
 
     def _scale_size(self, scale_factor: float):
         """
@@ -441,6 +441,28 @@ class BaseParticle():
             if form.parent_miller_indices != 'twin':
                 area += form.area
         return area
+
+    @property
+    def edge_length(self) -> float:
+        """Returns total edge length of the particle."""
+        edge_length = 0
+        for form in self.forms:
+            if form.parent_miller_indices != 'twin':
+                edge_length += form.edge_length / 2  # Every edge comes twice
+        return edge_length
+
+    @property
+    def number_of_corners(self) -> float:
+        """Returns the number of corners (vertices) on the particle."""
+        unique_vertices = []
+        for form in self.forms:
+            if form.parent_miller_indices == 'twin':
+                continue
+            for facet in form.facets:
+                for vertex in facet.vertices:
+                    if not is_array_in_arrays(vertex, unique_vertices):
+                        unique_vertices.append(vertex)
+        return len(unique_vertices)
 
     @property
     def surface_energy(self) -> float:

@@ -222,3 +222,12 @@ class Facet(object):
         for triangle in self.face_as_triangles:
             volume += get_tetrahedral_volume(triangle, origin)
         return volume
+
+    @property
+    def perimeter_length(self) -> float:
+        """Returns the length of the perimeter"""
+        length = 0.0
+        ordered_vertices = self.ordered_vertices
+        for i, vertex in enumerate(ordered_vertices[1:]):
+            length += np.linalg.norm(vertex - ordered_vertices[i])
+        return length

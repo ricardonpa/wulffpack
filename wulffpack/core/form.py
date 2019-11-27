@@ -65,20 +65,26 @@ class Form():
 
     @property
     def area(self) -> float:
-        """Return the total area of the facets in this form."""
+        """Returns the total area of the facets in this form."""
         return len(self.facets) * self.facets[0].area
 
     @property
     def surface_energy(self) -> float:
-        """Return the total surface energy of the facets in this form."""
+        """Returns the total surface energy of the facets in this form."""
         return len(self.facets) * self.facets[0].surface_energy
 
     @property
     def volume(self) -> float:
         """
-        Return the total volume formed by pyramids formed by each
-        facet and the origin."""
+        Returns the total volume formed by pyramids formed by each
+        facet and the origin.
+        """
         return len(self.facets) * self.facets[0].get_volume()
+
+    @property
+    def edge_length(self) -> float:
+        """Returns the length of all facets in the form."""
+        return len(self.facets) * self.facets[0].perimeter_length
 
 
 def setup_forms(surface_energies: Dict,
@@ -101,15 +107,15 @@ def setup_forms(surface_energies: Dict,
     families of facets that in the cubic case would all have been equivalent
     facets belonging to the {111} form. These three families are, respectively,
     the twin facets, the usually large facets "on top and underneath" the
-    particle as well as the re-entrance facets (the "notches"). All of these
+    particle as well as the re-entrance facets(the "notches"). All of these
     will get their own key in the dictionary, describing a representative
     member of the form.
 
     Parameters
     ----------
     surface_energies
-        keys are either tuples with three integer (describing a form in the
-        cubic case) or the string `'twin'/'interface`, values are
+        keys are either tuples with three integers (describing a form in the
+        cubic case) or the string `'twin'`/`'interface'`, values are
         corresponding surface energies
     cell
         the basis vectors as columns
@@ -118,15 +124,15 @@ def setup_forms(surface_energies: Dict,
     symmetry_full
         the matrices for the symmetry elements in the case of full symmetry
         (for example the 48 symmetry elements of the m-3m point group)
-    twin_boundary : tuple
+    twin_boundary: tuple
         Miller index for a twin boundary if there is one
-    interface : tuple of three elements
-        Miller index for an interface (to a substrate for example)
+    interface: tuple of three elements
+        Miller index for an interface(to a substrate for example)
 
     Returns
     -------
     dictionary
-        keys are tuples describing the form (for each inequivalent form in the
+        keys are tuples describing the form(for each inequivalent form in the
         broken symmetry case) with three integer, values are corresponding
         surface energies
     """
@@ -183,8 +189,8 @@ def setup_forms(surface_energies: Dict,
 
 def convert_bravais_miller_to_miller(bravais_miller_indices: tuple) -> tuple:
     """
-    Returns the Miller indices (three integer tuple)
-    corresponding to Bravais-Miller indices (for integer
+    Returns the Miller indices(three integer tuple)
+    corresponding to Bravais-Miller indices(for integer
     tuple).
 
     Paramters

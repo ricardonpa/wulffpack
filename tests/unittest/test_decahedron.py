@@ -71,6 +71,10 @@ class TestDecahedron(unittest.TestCase):
         """Tests average surface energy property"""
         self.assertAlmostEqual(self.particle.average_surface_energy, 1.2)
 
+    def test_number_of_corners(self):
+        """Tests number of corners property"""
+        self.assertEqual(self.particle.number_of_corners, 27)
+
     def test_aspect_ratio(self):
         """Tests aspect ratio property"""
         self.assertAlmostEqual(self.particle.aspect_ratio, 0.71375623)
@@ -81,7 +85,6 @@ class TestDecahedron(unittest.TestCase):
         adapted_ret_val = {key: to_hex(val) for key, val in colors.items()}
         target_val = {(1, 1, 1): '#2980b9'}
         self.assertDictEqual(adapted_ret_val, target_val)
-
 
 
 class TestFacetedDecahedron(unittest.TestCase):

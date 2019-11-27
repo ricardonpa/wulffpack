@@ -123,3 +123,10 @@ class TestFacet(unittest.TestCase):
                                          self.vertices[1] - self.vertices[0])) / 2
         target *= self.facet.distance_from_origin / 3
         self.assertAlmostEqual(self.facet.get_volume(), target)
+
+    def test_perimeter_length(self):
+        """Tests perimeter length function"""
+        for vertex in self.vertices[:3]:
+            self.facet.add_vertex(vertex)
+        self.assertAlmostEqual(self.facet.perimeter_length,
+                               np.sqrt(5) + np.sqrt(9 + 4.5**2) + np.sqrt(13 + 3.5**2))

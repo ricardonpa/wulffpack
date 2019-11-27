@@ -149,3 +149,13 @@ class TestForm(unittest.TestCase):
                                 symmetries_full=symmetries_full,
                                 interface=interface)
         self.assertIn('Please use only positive', str(cm.exception))
+
+    def test_edge_length(self):
+        """Tests edge length property"""
+        for vertex in self.vertices:
+            self.form.facets[0].add_vertex(vertex)
+            self.form.facets[1].add_vertex(vertex)
+        target_value = 2 * (np.linalg.norm(self.vertices[1] - self.vertices[0]) +
+                            np.linalg.norm(self.vertices[2] - self.vertices[0]) +
+                            np.linalg.norm(self.vertices[2] - self.vertices[1]))
+        self.assertEqual(self.form.edge_length, target_value)

@@ -1,9 +1,9 @@
-import itertools
 from typing import Dict, List
 import numpy as np
 from ase import Atoms
 from .facet import Facet
 from .form import Form
+from scipy.spatial import ConvexHull
 
 
 class BaseParticle():
@@ -63,6 +63,22 @@ class BaseParticle():
         self._forms = forms
         self.tol = tol
 
+        # Calculate convex hull of dual vertices
+        duals = []
+        facets = [facet for facet in self._yield_facets()]
+        for facet in self._yield_facets():
+            facet_points = facet.normal * facet.energy
+            duals.append(facet_points / np.dot(facet_points, facet_points))
+        hull = ConvexHull(duals)
+
+        # Calculate vertices of dual again (i.e., back to original shape)
+        for i, j, k in hull.simplices:
+            normal = np.cross(duals[j] - duals[i], duals[k] - duals[i])
+            normal *= facets[i].energy / np.dot(normal, facets[i].normal)
+            for facet_i in (i, j, k):
+                facets[facet_i].add_vertex(normal.copy())
+
+        '''
         # Find all intersections between three planes
         for form_group in itertools.combinations_with_replacement(forms, r=3):
             form_i, form_j, form_k = form_group
@@ -99,6 +115,8 @@ class BaseParticle():
                                 facet_sym.add_vertex(np.dot(standardized_structure.cell.T,
                                                             new_scaled_vertex))
                         handled_forms.append(form.miller_indices)
+        '''
+
 
         # Remove vertices that are on the line between two other vertices
         # (relevant in the Winterbottom case and some corner cases)
@@ -118,6 +136,7 @@ class BaseParticle():
             len(standardized_structure)
         scale_factor = (target_volume / (ngrains * self.volume * volume_scale)) ** (1 / 3)
         self._scale_size(scale_factor)
+
 
     def _scale_size(self, scale_factor: float):
         """

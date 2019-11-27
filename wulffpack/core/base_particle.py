@@ -290,10 +290,7 @@ class BaseParticle():
         if colors is None:
             colors = {}
 
-        default_colors = ['#4f81f1',
-                          '#f8c73b',
-                          '#2CA02C',
-                          '#D62728',
+        default_colors = ['#D62728',
                           '#E377C2',
                           '#8C564B',
                           '#7F7F7F',
@@ -324,6 +321,15 @@ class BaseParticle():
             # Determine color
             if form.parent_miller_indices in colors:
                 color = colors[form.parent_miller_indices]
+            elif form.parent_miller_indices == (1, 1, 1):
+                color = '#4f81f1'
+                colors[form.parent_miller_indices] = color
+            elif tuple(sorted(form.parent_miller_indices)) == (0, 0, 1):
+                color = '#f8c73b'
+                colors[form.parent_miller_indices] = color
+            elif tuple(sorted(form.parent_miller_indices)) == (0, 1, 1):
+                color = '#2CA02C'
+                colors[form.parent_miller_indices] = color
             else:
                 color = default_colors[color_counter % len(default_colors)]
                 colors[form.parent_miller_indices] = color

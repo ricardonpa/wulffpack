@@ -40,7 +40,8 @@ libraries including
 
 * `ASE <https://wiki.fysik.dtu.dk/ase>`_,
 * `Spglib <https://atztogo.github.io/spglib/>`_,
-* `NumPy <https://www.numpy.org/>`_, and
+* `NumPy <https://www.numpy.org/>`_,
+* `SciPy <https://docs.scipy.org>`_, and
 * `Matplotlib <https://matplotlib.org/>`_.
 
 

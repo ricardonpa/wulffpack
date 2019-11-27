@@ -454,7 +454,6 @@ class BaseParticle():
     @property
     def number_of_corners(self) -> float:
         """Returns the number of corners (vertices) on the particle."""
-        start = time.time()
         unique_vertices = []
         for form in self.forms:
             if form.parent_miller_indices == 'twin':

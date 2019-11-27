@@ -11,22 +11,10 @@ class BaseParticle():
     Base class for Wulff constructions, useful for systems of
     (almost) any symmetry.
 
-    The Wulff construction proceeds in four steps:
-
-    1. The intersections between all inequivalent sets of three
-       facets are identified. Intersections whose projections
-       on any facet is larger than the surface energy of that facet
-       are discarded. All other intersections are saved in a list
-       in the corresponding `Facet` object. For efficiency, not
-       all triplets of three planes are checked, but symmetry is
-       exploited as to reduce the number of intersections that
-       are checked.
-    2. Facets without intersections are discarded.
-    3. Intersections that are exactly midway between to other
-       intersections are removed (that may for example occur
-       in the Winterbottom constrution).
-    4. Coordinates are scaled such that the volume of the particle
-       is correct.
+    The Wulff construction calculates the vertices of the dual,
+    calculates the convex hull of those vertices using scipy's
+    ConvexHull, and then converts the dual back to the Wulff
+    shape.
 
     Parameters
     ----------
@@ -71,52 +59,12 @@ class BaseParticle():
             duals.append(facet_points / np.dot(facet_points, facet_points))
         hull = ConvexHull(duals)
 
-        # Calculate vertices of dual again (i.e., back to original shape)
+        # Calculate vertices of dual again (i.e., back to Wulff shape)
         for i, j, k in hull.simplices:
             normal = np.cross(duals[j] - duals[i], duals[k] - duals[i])
             normal *= facets[i].energy / np.dot(normal, facets[i].normal)
             for facet_i in (i, j, k):
                 facets[facet_i].add_vertex(normal.copy())
-
-        '''
-        # Find all intersections between three planes
-        for form_group in itertools.combinations_with_replacement(forms, r=3):
-            form_i, form_j, form_k = form_group
-            facet_i = form_i.facets[0]  # Only need to consider one representative for each form
-            for facet_j, facet_k in itertools.product(form_j.facets, form_k.facets):
-                try:
-                    vertex = np.linalg.solve(np.array([facet_i.normal,
-                                                       facet_j.normal,
-                                                       facet_k.normal]),
-                                             np.array([facet_i.energy,
-                                                       facet_j.energy,
-                                                       facet_k.energy]))
-                except np.linalg.LinAlgError:
-                    continue
-
-                # Check if vertex is "outside" any plane
-                for facet in self._yield_facets():
-                    if np.dot(vertex, facet.normal) > facet.energy + 1e-5:
-                        break
-                else:
-                    # Then we have found a vertex that should be saved
-                    # Get vertex in scaled coordinates
-                    scaled_vertex = np.linalg.solve(standardized_structure.cell.T, vertex)
-
-                    handled_forms = []
-                    for form, facet in zip(form_group, [facet_i, facet_j, facet_k]):
-                        if form.miller_indices in handled_forms:
-                            continue  # Only need each form once
-                        scaled_vertex_representative = np.linalg.solve(
-                            facet.symmetries[0], scaled_vertex)
-                        for facet_sym in form.facets:
-                            for R in facet_sym.symmetries:
-                                new_scaled_vertex = np.dot(R, scaled_vertex_representative)
-                                facet_sym.add_vertex(np.dot(standardized_structure.cell.T,
-                                                            new_scaled_vertex))
-                        handled_forms.append(form.miller_indices)
-        '''
-
 
         # Remove vertices that are on the line between two other vertices
         # (relevant in the Winterbottom case and some corner cases)

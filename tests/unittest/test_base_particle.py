@@ -229,7 +229,7 @@ class TestBaseParticle(unittest.TestCase):
             data = f.readlines()
             # Some random checks
             self.assertIn('# Vertices', data[0])
-            self.assertEqual('v     18.17120593     18.17120593     18.17120593\n', data[1])
+            self.assertIn('v     18.17120593     18.17120593     18.17120593\n', data)
             self.assertEqual('f    21    22    23    24\n', data[-1])
             self.assertEqual('g (1, 0, 0)\n', data[-7])
             self.assertEqual(len(data), 33)

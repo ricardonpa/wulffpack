@@ -31,17 +31,18 @@ the nanoparticles, but also their shape. It is thus of great importance for
 nanoscientists to be able to predict the shape of nanoparticles of different
 sizes and materials.
 
-In the continuum limit, the equilibrium shape of nanoparticles can be determined
-with the so-called Wulff construction. Wulff's theorem states that the distance
-from the center of the nanoparticle to a facet is proportional to the surface
-energy of that facet. The equilbibrium shape, often referred to as the Wulff
-shape, can thus be determined provided that the orientation-dependent surface
-energy is known. The Wulff construction has further been generalized to
-nanoparticles of icosahedral and decahedral geometry [@Mar83], as well as
-nanoparticles on surfaces (so-called Winterbottom constructions [@Win67]). There
-exists several software that solve the Wulff construction and/or some of its
-generalizations [@ZucChaDah12; @RooMcCCar98; @PinDavJai13] but a user-friendly
-implementation including the relevant generalizations has been lacking.
+In the continuum limit, the equilibrium shape of nanoparticles can be
+determined with the so-called Wulff construction [@Wul01]. Wulff's theorem
+states that the distance from the center of the nanoparticle to a facet is
+proportional to the surface energy of that facet. The equilbibrium shape,
+often referred to as the Wulff shape, can thus be determined provided that the
+orientation-dependent surface energy is known. The Wulff construction has
+further been generalized to nanoparticles of icosahedral and decahedral
+geometry [@Mar83], as well as nanoparticles on surfaces (so-called
+Winterbottom constructions [@Win67]). There exists several software that solve
+the Wulff construction and/or some of its generalizations [@ZucChaDah12;
+@RooMcCCar98; @PinDavJai13] but a user-friendly implementation including the
+relevant generalizations has been lacking.
 
 ``WulffPack`` is a Python package that carries out the Wulff construction and
 its generalizations using an efficient algorithm based on calculation of the

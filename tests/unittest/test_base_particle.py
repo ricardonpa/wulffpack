@@ -142,6 +142,11 @@ class TestBaseParticle(unittest.TestCase):
         """Tests average surface energy property"""
         self.assertAlmostEqual(self.particle.average_surface_energy, self.energy)
 
+    def test_edge_length(self):
+        """Tests average surface energy property"""
+        target_value = 3 * 4 * self.particle.volume ** (1 / 3.)
+        self.assertAlmostEqual(self.particle.edge_length, target_value)
+
     def test_duplicate_particle(self):
         """Tests duplicate particle function"""
         symmetries = [np.array([[-1, 0, 0], [0, -1, 0], [0, 0, -1]])]

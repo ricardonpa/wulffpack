@@ -85,7 +85,6 @@ class BaseParticle():
         scale_factor = (target_volume / (ngrains * self.volume * volume_scale)) ** (1 / 3)
         self._scale_size(scale_factor)
 
-
     def _scale_size(self, scale_factor: float):
         """
         Scale the size of the particle.
@@ -441,6 +440,15 @@ class BaseParticle():
             if form.parent_miller_indices != 'twin':
                 area += form.area
         return area
+
+    @property
+    def edge_length(self) -> float:
+        """Returns total edge length of the particle."""
+        edge_length = 0
+        for form in self.forms:
+            if form.parent_miller_indices != 'twin':
+                edge_length += form.edge_length / 2  # Every edge comes twice
+        return edge_length
 
     @property
     def surface_energy(self) -> float:

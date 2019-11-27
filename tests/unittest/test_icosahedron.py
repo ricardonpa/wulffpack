@@ -16,7 +16,7 @@ class TestIcosahedron(unittest.TestCase):
         super(TestIcosahedron, self).__init__(*args, **kwargs)
         self.natoms = 500
         self.surface_energies = {(1, 1, 1): 1.2}
-        self.twin_energy = 0.1
+        self.twin_energy = 1e-9  # Very small value removes reentrance surfaces
         self.lattice_parameter = 4.0
         self.chemical_symbol = 'Pd'
 
@@ -38,7 +38,7 @@ class TestIcosahedron(unittest.TestCase):
                                twin_energy=self.twin_energy)
         self.assertIsInstance(particle, Icosahedron)
         self.assertIsInstance(particle, BaseParticle)
-        self.assertEqual(len(particle.forms), 3)
+        self.assertEqual(len(particle.forms), 2)
 
         # Check that the volume of the particle is OK
         target_volume = 4.0**3 * 1000 / 4
@@ -67,6 +67,18 @@ class TestIcosahedron(unittest.TestCase):
     def test_icosahedral_scale_factor(self):
         """Tests retrieval of icosahedral scale factor"""
         self.assertAlmostEqual(_get_icosahedral_scale_factor(), 1.08036303)
+
+    def test_edge_length(self):
+        """Tests retrieval of edge length"""
+        edge = (self.particle.volume * 12 / (5 * (3 + np.sqrt(5))))**(1 / 3)
+        target_edge_length = 20 * 3 * edge / 2
+        self.assertAlmostEqual(self.particle.edge_length, target_edge_length)
+
+    def test_area(self):
+        """Tests retrieval of edge length"""
+        edge = (self.particle.volume * 12 / (5 * (3 + np.sqrt(5))))**(1 / 3)
+        target_area = 5 * np.sqrt(3) * edge**2
+        self.assertAlmostEqual(self.particle.area, target_area)
 
 
 class TestFacetedIcosahedron(unittest.TestCase):

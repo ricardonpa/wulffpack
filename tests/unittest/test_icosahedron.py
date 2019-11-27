@@ -80,6 +80,10 @@ class TestIcosahedron(unittest.TestCase):
         target_area = 5 * np.sqrt(3) * edge**2
         self.assertAlmostEqual(self.particle.area, target_area)
 
+    def test_number_of_corners(self):
+        """Tests number of corners property"""
+        self.assertEqual(self.particle.number_of_corners, 12)
+
 
 class TestFacetedIcosahedron(unittest.TestCase):
     """Test of base class Icosahedron with more surface energies"""
@@ -126,3 +130,7 @@ class TestFacetedIcosahedron(unittest.TestCase):
         """Tests atoms property"""
         atoms = self.particle.atoms
         self.assertEqual(atoms.get_chemical_formula(), '{}1343'.format(self.chemical_symbol))
+
+    def test_number_of_corners(self):
+        """Tests number of corners property"""
+        self.assertEqual(self.particle.number_of_corners, 252)

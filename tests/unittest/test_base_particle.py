@@ -147,6 +147,10 @@ class TestBaseParticle(unittest.TestCase):
         target_value = 3 * 4 * self.particle.volume ** (1 / 3.)
         self.assertAlmostEqual(self.particle.edge_length, target_value)
 
+    def test_number_of_corners(self):
+        """Tests number of corners property"""
+        self.assertEqual(self.particle.number_of_corners, 8)
+
     def test_duplicate_particle(self):
         """Tests duplicate particle function"""
         symmetries = [np.array([[-1, 0, 0], [0, -1, 0], [0, 0, -1]])]

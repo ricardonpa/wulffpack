@@ -4,6 +4,7 @@ from ase import Atoms
 from .facet import Facet
 from .form import Form
 from scipy.spatial import ConvexHull
+from .geometry import is_array_in_arrays
 
 
 class BaseParticle():
@@ -449,6 +450,20 @@ class BaseParticle():
             if form.parent_miller_indices != 'twin':
                 edge_length += form.edge_length / 2  # Every edge comes twice
         return edge_length
+
+    @property
+    def number_of_corners(self) -> float:
+        """Returns the number of corners (vertices) on the particle."""
+        start = time.time()
+        unique_vertices = []
+        for form in self.forms:
+            if form.parent_miller_indices == 'twin':
+                continue
+            for facet in form.facets:
+                for vertex in facet.vertices:
+                    if not is_array_in_arrays(vertex, unique_vertices):
+                        unique_vertices.append(vertex)
+        return len(unique_vertices)
 
     @property
     def surface_energy(self) -> float:

@@ -67,6 +67,10 @@ class TestSingleCrystal(unittest.TestCase):
         target = 0.77599076 * 1.0 + 0.22400924 * 2 / np.sqrt(3)
         self.assertAlmostEqual(self.particle.average_surface_energy, target)
 
+    def test_number_of_corners(self):
+        """Tests number of corners property"""
+        self.assertEqual(self.particle.number_of_corners, 24)
+
     def test_atoms(self):
         """Tests atoms property"""
         atoms = self.particle.atoms

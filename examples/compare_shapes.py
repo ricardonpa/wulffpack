@@ -12,7 +12,7 @@ prim = bulk(chemical_symbol,
             a=lattice_parameter)
 surface_energies = {(1, 0, 0): 1.1,
                     (1, 1, 1): 1.}
-twin_energy = 0.01
+twin_energy = 0.03
 
 # Create one particle per type
 oh = SingleCrystal(surface_energies,
@@ -62,3 +62,13 @@ print('Average surface energy (excluding twin energy):')
 for name, particle in zip(['Oh', 'Dh', 'Ih'], [oh, dh, ih]):
     energy = particle.average_surface_energy
     print('{}: {:.4f}'.format(name, energy))
+print()
+
+# Compare edge length and number of corners
+print('Number of corners and total edge length:')
+for name, particle in zip(['Oh', 'Dh', 'Ih'], [oh, dh, ih]):
+    ncorners = particle.number_of_corners
+    edge_length = particle.edge_length
+    print('{}: {} corners, edge length: {:.2f}'.format(name,
+                                                       ncorners,
+                                                       edge_length))

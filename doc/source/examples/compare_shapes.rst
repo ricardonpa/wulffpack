@@ -119,7 +119,7 @@ unfavorable for large enough sizes.
 Average surface energy
 ----------------------
 
-Finally, it is sometimes of interest to extract the average surface energy
+It is sometimes of interest to extract the average surface energy
 of the particle, i.e. the average of the surface energy per facet :math:`E_f`
 weighted with the area fractions of each facet :math:`f`,
 
@@ -132,6 +132,7 @@ the total area of the particle.
 
 .. literalinclude:: ../../../examples/compare_shapes.py
    :start-after: # Compare average surface energies
+   :end-before: # Compare edge length and number of corners
 
 ::
 
@@ -144,6 +145,30 @@ This quantity is of particular interest in the single crystalline (Oh) case,
 since it provides an estimate for the surface energy that would be measured
 experimentally.
 
+Number of corners and total edge length
+---------------------------------------
+
+Finally, it can be interesting to compare how many corners (vertices) the
+particles have, as well as the total length of their edges. Note that these
+only includes corners and edges on the surface of the particle, not the 1D or
+2D defects inside decahedra and icosahedra.
+
+.. literalinclude:: ../../../examples/compare_shapes.py
+   :start-after: # Compare edge length and number of corners
+
+::
+
+  Number of corners and total edge length:
+  Oh: 24 corners, edge length: 409.48
+  Dh: 42 corners, edge length: 610.03
+  Ih: 72 corners, edge length: 614.70
+
+Note that for both the decahedron and the icosahedron, there are very small
+"reentrant" surfaces close to where the grains meet at the fivefold axis.
+These reentrant surfaces increase the number of corners significantly, but are
+unlikely to manifest in an atomistic representation of these shapes. One can
+in principle remove these facets by specifying a very small value for the twin
+energy.
 
 Source code
 -----------

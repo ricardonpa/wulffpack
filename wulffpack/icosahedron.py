@@ -4,7 +4,8 @@ from ase import Atoms
 from ase.build import bulk
 from .core import BaseParticle
 from .core.form import setup_forms
-from .core.geometry import (get_symmetries,
+from .core.geometry import (get_standardized_structure,
+                            get_symmetries,
                             get_angle,
                             get_rotation_matrix,
                             break_symmetry,
@@ -23,16 +24,17 @@ class Icosahedron(BaseParticle):
         Miller indices and values surface energies (per area)
         in a unit of choice, such as J/m^2.
     twin_energy
-        Energy per area for twin boundaries.
+        Energy per area for twin boundaries
+    primitive_structure
+        Primitive cell to implicitly define the point group as
+        well as the atomic structure used if an atomic structure
+        is requested. By default, an Au FCC structure is used.
+        The crystal has to have cubic symmetry.
     natoms
         Together with `lattice_parameter`, this parameter
         defines the volume of the particle. If an atomic structure
         is requested, the number of atoms will as closely as possible
         match this value.
-    lattice_paramter
-        Lattice parameter (side length of the conventional cubic FCC cell).
-    chemical_symbol
-        The chemical symbol to be used if atomic structure is returned.
     tol
         Numerical tolerance parameter.
 
@@ -41,29 +43,31 @@ class Icosahedron(BaseParticle):
     The following example illustrates some possible uses of an
     `Icosahedron` object::
 
-        from wulffpack import Icosahedron
-        from ase.io import write
-
-        surface_energies = {(1, 1, 1): 1.0, (1, 1, 0): 1.14}
-        particle = Icosahedron(surface_energies, twin_energy=0.05)
-        particle.view()
-        write('icosahedron.xyz', particle.atoms) # Writes atomic structure
+        >>> from wulffpack import Icosahedron
+        >>> from ase.build import bulk
+        >>> from ase.io import write
+        >>> surface_energies = {(1, 1, 1): 1.0, (1, 0, 0): 1.14}
+        >>> particle = Icosahedron(surface_energies,
+        ...                        twin_energy=0.03,
+        ...                        primitive_structure=bulk('Au'))
+        >>> particle.view()
+        >>> write('decahedron.xyz', particle.atoms) # Writes atomic structure
 
     """
 
     def __init__(self,
                  surface_energies: Dict[tuple, float],
                  twin_energy: float,
+                 primitive_structure: Atoms = None,
                  natoms: int = 1000,
-                 lattice_parameter: float = 4.0,
-                 chemical_symbol: str = 'Au',
                  tol: float = 1e-5):
+        standardized_structure = get_standardized_structure(primitive_structure)
+        symmetries = get_symmetries(standardized_structure)
+        if len(symmetries) < 48:
+            raise ValueError('An icosahedron can only be created with a '
+                             'primitive structure that has cubic symmetry')
 
-        prim = bulk(chemical_symbol, crystalstructure='fcc',
-                    a=lattice_parameter, cubic=True)
-        cubic_symmetries = get_symmetries(prim)
-
-        symmetries = break_symmetry(cubic_symmetries, [(1, 1, 1)])
+        broken_symmetries = break_symmetry(symmetries, [(1, 1, 1)])
 
         if twin_energy > 0.5 * min(surface_energies.values()):
             raise ValueError('The construction expects a twin energy '
@@ -73,13 +77,13 @@ class Icosahedron(BaseParticle):
         surface_energies['twin'] = twin_energy
 
         forms = setup_forms(surface_energies,
-                            prim.cell.T,
+                            standardized_structure.cell.T,
+                            broken_symmetries,
                             symmetries,
-                            cubic_symmetries,
                             twin_boundary=(-1, -1, 1))
 
         super().__init__(forms=forms,
-                         standardized_structure=prim,
+                         standardized_structure=standardized_structure,
                          natoms=natoms,
                          ngrains=20,
                          volume_scale=_get_icosahedral_scale_factor()**2,

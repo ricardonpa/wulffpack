@@ -1,6 +1,7 @@
 import os
 import sys
 import unittest
+import doctest
 
 
 class ScriptTestCase(unittest.TestCase):
@@ -32,20 +33,14 @@ class ScriptTestCase(unittest.TestCase):
         return "ScriptTestCase(filename='%s')" % self.filename
 
 
-def find_script_tests(suite, script_dir):
-
+def find_potential_doctest_files(suite, script_dir):
     tests = []
     for root, dirs, files in os.walk(script_dir):
         for f in files:
             if f.endswith('.py'):
                 tests.append(os.path.join(root, f))
-
     tests.sort()
-    for test in tests:
-        if test.endswith('__.py'):
-            continue
-        test = ScriptTestCase(filename=test)
-        suite.addTest(test)
+    suite.addTests(doctest.DocFileSuite(*tests, module_relative=False))
 
 
 if __name__ == "__main__":
@@ -53,9 +48,11 @@ if __name__ == "__main__":
     # Find testing dirs
     main_dir = os.path.dirname(__file__)
     unittest_dir = os.path.join(main_dir, 'unittest')
+    module_dir = os.path.join(main_dir, '../wulffpack')
 
     # Collect tests
     suite = unittest.TestLoader().discover(unittest_dir, pattern="*.py")
+    find_potential_doctest_files(suite, module_dir)
 
     # Run tests
     ttr = unittest.TextTestRunner(stream=sys.stdout, verbosity=2)

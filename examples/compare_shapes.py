@@ -4,12 +4,10 @@ from wulffpack import (SingleCrystal,
 from ase.build import bulk
 
 # Specify parameters
-lattice_parameter = 4.0
-chemical_symbol = 'Au'
-natoms = 1000
-prim = bulk(chemical_symbol,
+prim = bulk('Au',
             crystalstructure='fcc',
-            a=lattice_parameter)
+            a=4.0)
+natoms = 1000
 surface_energies = {(1, 0, 0): 1.1,
                     (1, 1, 1): 1.}
 twin_energy = 0.03
@@ -20,14 +18,12 @@ oh = SingleCrystal(surface_energies,
                    natoms=natoms)
 dh = Decahedron(surface_energies,
                 twin_energy=twin_energy,
-                natoms=natoms,
-                lattice_parameter=lattice_parameter,
-                chemical_symbol=chemical_symbol)
+                primitive_structure=prim,
+                natoms=natoms)
 ih = Icosahedron(surface_energies,
                  twin_energy=twin_energy,
-                 natoms=natoms,
-                 lattice_parameter=lattice_parameter,
-                 chemical_symbol=chemical_symbol)
+                 primitive_structure=prim,
+                 natoms=natoms)
 
 # Compare volumes
 print('Volume (sanity check):')

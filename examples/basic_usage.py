@@ -32,17 +32,16 @@ write('hcp_single_crystal_larger.xyz', particle.atoms)
 surface_energies = {(1, 0, 0): 1.1,
                     (1, 1, 1): 1.,
                     (1, 1, 0): 1.15}
+prim = bulk('Pd', a=3.9)
 particle = Decahedron(surface_energies,
                       twin_energy=0.04,
-                      lattice_parameter=3.9,
-                      chemical_symbol='Pd')
+                      primitive_structure=prim)
 particle.view()
 write('decahedron.xyz', particle.atoms)
 
 # Wulff construction for icosahedron
 particle = Icosahedron(surface_energies,
                        twin_energy=0.04,
-                       lattice_parameter=3.9,
-                       chemical_symbol='Pd')
+                       primitive_structure=prim)
 particle.view()
 write('icosahedron.xyz', particle.atoms)

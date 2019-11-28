@@ -94,9 +94,9 @@ Wulff construction of twinned particles
 ---------------------------------------
 
 :program:`WulffPack` can also construct decahedral and icosahedral particles
-using the so-called modified Wulff construction [Mar83]_. In this case, an FCC
-crystal is always assumed but chemical element and lattice parameter can be
-changed. For this construction, it is also mandatory to specify a twin
+using the so-called modified Wulff construction [Mar83]_. In this case a cubic
+crystal is required, and FCC is probably the only crystal structure that makes
+physical sense. For this construction, it is also mandatory to specify a twin
 boundary energy.
 
 .. literalinclude:: ../../../examples/basic_usage.py

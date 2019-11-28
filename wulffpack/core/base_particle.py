@@ -474,21 +474,6 @@ class BaseParticle():
             E += form.surface_energy
         return E
 
-    def get_total_energy(self, shear_modulus: float, poissons_ratio: float) -> float:
-        """
-        Returns the sum of the surface energy (including twin
-        boundaries) and strain energy.
-
-        Parameters
-        ----------
-        shear_modulus
-            Shear modulus of the material
-        poissons_ratio
-            Poisson's ratio of the material
-        """
-        return self.surface_energy + self.get_strain_energy(
-            shear_modulus=shear_modulus, poissons_ratio=poissons_ratio)
-
     @property
     def facet_fractions(self) -> Dict[tuple, float]:
         """

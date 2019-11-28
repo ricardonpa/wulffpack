@@ -7,9 +7,9 @@
 WulffPack – a package for Wulff constructions
 =============================================
 
-WulffPack is a Python package for making Wulff constructions, typically for
-finding equilibrium shapes of nanoparticles. WulffPack constructs both
-continuum models and atomistic structures for further modeling with, e.g.,
+:program:`WulffPack` is a Python package for making Wulff constructions,
+typically for finding equilibrium shapes of nanoparticles. WulffPack constructs
+both continuum models and atomistic structures for further modeling with, e.g.,
 molecular dynamics or density functional theory.
 
 .. code-block:: python
@@ -19,23 +19,32 @@ molecular dynamics or density functional theory.
     particle.view()
     write('atoms.xyz', particle)
 
-WulffPack constructs the regular, single crystalline Wulff shape as well as
-decahedra, icosahedra, and particles in contact with a flat interface
-(Winterbottom construction). Any crystal symmetry can be handled.
+:program:`WulffPack` constructs the regular, single crystalline Wulff shape
+as well as decahedra, icosahedra, and particles in contact with a flat
+interface (Winterbottom construction). Any crystal symmetry can be handled.
 Resulting shapes are conveniently visualized with
-`matplotlib <https://matplotlib.org/>`_.
+`Matplotlib <https://matplotlib.org/>`_.
 
 .. figure:: _static/particles.png
    :alt: Three particles
 
-   Three equilibrium shapes created by WulffPack: truncated octahedron (left),
+   Three equilibrium shapes created by :program:`WulffPack`: truncated octahedron (left),
    truncated decahedron (middle), and truncated icosahedron (right). The
    figure was created with the code in :ref:`this example <subplots>`.
+
+:program:`WulffPack` has been developed at the Department of Physics of
+Chalmers University of Technology in Gothenburg, Sweden. :program:`WulffPack`
+and its development are hosted on `gitlab
+<https://gitlab.com/materials-modeling/wulffpack>`_.  Bugs and feature
+requests are ideally submitted via the `gitlab issue tracker
+<https://gitlab.com/materials-modeling/wulffpack/issues>`_.  The
+development team can also be reached by email via
+wulffpack@materialsmodeling.org.
 
 Wulff constructions in a web application
 ----------------------------------------
 
-**WulffPack** provides the backbone of 
+:program:`WulffPack` provides the backbone of 
 `a web application in the Virtual Materials Lab
 <https://vml.materialsmodeling.org/wulff_construction>`_,
 in which Wulff constructions for cubic crystals can be created very easily.

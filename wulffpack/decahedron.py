@@ -116,8 +116,8 @@ class Decahedron(BaseParticle):
 
         # Check that rotation did its job
         assert np.linalg.norm(max_vertex[:2] - min_vertex[:2]) < 1e-5
-        translation = - np.array([min_vertex[0], min_vertex[1],
-                                  (min_vertex[2] + max_vertex[2]) / 2])
+        translation = np.array([-min_vertex[0], -min_vertex[1],
+                                -(min_vertex[2] + max_vertex[2]) / 2])
         self.translate_particle(translation)
 
         # Rotate such that Ino facet aligns with a Cartesian vector
@@ -211,6 +211,31 @@ class Decahedron(BaseParticle):
         v /= np.linalg.norm(v)
         return v
 
+    def get_strain_energy(self, shear_modulus: float, poissons_ratio: float) -> float:
+        """
+        Return strain energy as estimated with the formula provided in
+        A. Howie and L. D. Marks in Phil. Mag. A **49**, 95 (1984)
+        [HowMar84]_ (Eq. 10), which assumes an inhomogeneous strain in
+        the particle.
+
+        Warning
+        -------
+        This value is only approximate. If the decahedron is
+        heavily truncated, the returned strain energy may be highly
+        inaccurate.
+
+        Parameters
+        ----------
+        shear_modulus
+            Shear modulus of the material
+        poissons_ratio
+            Poisson's ratio of the material
+        """
+        eps_D = 0.0205
+        strain_energy_density = shear_modulus * eps_D ** 2 / 4
+        strain_energy_density /= (1 - poissons_ratio)
+        return strain_energy_density * self.volume
+
     @property
     def aspect_ratio(self) -> float:
         """
@@ -240,7 +265,6 @@ class Decahedron(BaseParticle):
                 if dist > width:
                     width = dist
         return height / width**0.5
-
 
 def _get_decahedral_scale_factor() -> float:
     return np.sqrt(10 - 4 * np.sqrt(5))

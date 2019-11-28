@@ -98,6 +98,15 @@ class TestIcosahedron(unittest.TestCase):
             poissons_ratio=poissons_ratio, shear_modulus=shear_modulus)
         self.assertAlmostEqual(strain_energy, 2.9220582857142823)
 
+    def test_set_natoms(self):
+        """Tests setting of natoms"""
+        natoms_before = self.particle.natoms
+        volume_before = self.particle.volume
+        self.particle.natoms = 3 * natoms_before
+        self.assertEqual(self.particle.natoms, 3 * natoms_before)
+        self.assertAlmostEqual(self.particle.volume / volume_before, 3.0)
+        self.assertEqual(self.particle.atoms.get_chemical_formula(), 'Au1415')
+
 
 class TestFacetedIcosahedron(unittest.TestCase):
     """Test of base class Icosahedron with more surface energies"""

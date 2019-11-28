@@ -220,34 +220,34 @@ class BaseParticle():
         In the following example, three different particles are
         plotted in the same figure::
 
-            from wulffpack import SingleCrystal, Decahedron, Icosahedron
-            import matplotlib.pyplot as plt
-            from mpl_toolkits.mplot3d import Axes3D
-
-            surface_energies = {(1, 1, 1): 1.0,
-                                (1, 0, 0): 1.1,
-                                (1, 1, 0): 1.15,
-                                (3, 2, 1): 1.15}
-            twin_energy = 0.05
-
-            fig = plt.figure(figsize=(3*4.0, 4.0))
-            ax = fig.add_subplot(131, projection='3d')
-            particle = SingleCrystal(surface_energies)
-            particle.make_plot(ax)
-
-            ax = fig.add_subplot(132, projection='3d')
-            particle = Decahedron(surface_energies,
-                                  twin_energy=0.05)
-            particle.make_plot(ax)
-
-            ax = fig.add_subplot(133, projection='3d')
-            particle = Icosahedron(surface_energies,
-                                   twin_energy=0.05)
-            particle.make_plot(ax)
-
-            plt.subplots_adjust(top=1, bottom=0, left=0,
-                                right=1, wspace=0, hspace=0)
-            plt.savefig('particles.png')
+            >>> from wulffpack import SingleCrystal, Decahedron, Icosahedron
+            >>> import matplotlib.pyplot as plt
+            >>> from mpl_toolkits.mplot3d import Axes3D
+            >>> 
+            >>> surface_energies = {(1, 1, 1): 1.0,
+            ...                     (1, 0, 0): 1.1,
+            ...                     (1, 1, 0): 1.15,
+            ...                     (3, 2, 1): 1.15}
+            >>> twin_energy = 0.05
+            >>> 
+            >>> fig = plt.figure(figsize=(3*4.0, 4.0))
+            >>> ax = fig.add_subplot(131, projection='3d')
+            >>> particle = SingleCrystal(surface_energies)
+            >>> particle.make_plot(ax)
+            >>> 
+            >>> ax = fig.add_subplot(132, projection='3d')
+            >>> particle = Decahedron(surface_energies,
+            ...                       twin_energy=0.05)
+            >>> particle.make_plot(ax)
+            >>> 
+            >>> ax = fig.add_subplot(133, projection='3d')
+            >>> particle = Icosahedron(surface_energies,
+            ...                        twin_energy=0.05)
+            >>> particle.make_plot(ax)
+            >>> 
+            >>> plt.subplots_adjust(top=1, bottom=0, left=0,
+            ...                     right=1, wspace=0, hspace=0)
+            >>> plt.savefig('particles.png')
 
         """
         from mpl_toolkits.mplot3d.art3d import (Poly3DCollection,

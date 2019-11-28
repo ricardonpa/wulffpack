@@ -7,6 +7,7 @@ from wulffpack import Icosahedron
 from wulffpack.icosahedron import _get_icosahedral_scale_factor
 from wulffpack.core import BaseParticle
 from wulffpack.core.geometry import get_angle
+from ase.build import bulk
 
 
 class TestIcosahedron(unittest.TestCase):
@@ -17,8 +18,7 @@ class TestIcosahedron(unittest.TestCase):
         self.natoms = 500
         self.surface_energies = {(1, 1, 1): 1.2}
         self.twin_energy = 1e-9  # Very small value removes reentrance surfaces
-        self.lattice_parameter = 4.0
-        self.chemical_symbol = 'Pd'
+        self.primitive_structure = bulk('Au', a=4.0)
 
     def shortDescription(self):
         """Silences unittest from printing the docstrings in test cases."""
@@ -28,9 +28,8 @@ class TestIcosahedron(unittest.TestCase):
         """Setup before each test."""
         self.particle = Icosahedron(surface_energies=self.surface_energies,
                                     twin_energy=self.twin_energy,
-                                    natoms=self.natoms,
-                                    chemical_symbol=self.chemical_symbol,
-                                    lattice_parameter=self.lattice_parameter)
+                                    primitive_structure=self.primitive_structure,
+                                    natoms=self.natoms)
 
     def test_init(self):
         """Tests that initialization of tested class works."""
@@ -50,10 +49,17 @@ class TestIcosahedron(unittest.TestCase):
                         twin_energy=1.0)
         self.assertIn('The construction expects a twin energy', str(cm.exception))
 
+        # Test that init with non-cubic crystal fails
+        with self.assertRaises(ValueError) as cm:
+            Icosahedron(surface_energies=self.surface_energies,
+                        primitive_structure=bulk('Ti', crystalstructure='hcp'),
+                        twin_energy=1.0)
+        self.assertIn('cubic symmetry', str(cm.exception))
+
     def test_atoms(self):
         """Tests atoms property"""
         atoms = self.particle.atoms
-        self.assertEqual(atoms.get_chemical_formula(), '{}561'.format(self.chemical_symbol))
+        self.assertEqual(atoms.get_chemical_formula(), 'Au561')
 
     def test_get_two_fivefold_axes(self):
         """Tests function to get two fivefold axes"""
@@ -84,6 +90,14 @@ class TestIcosahedron(unittest.TestCase):
         """Tests number of corners property"""
         self.assertEqual(self.particle.number_of_corners, 12)
 
+    def test_get_strain_energy(self):
+        """Tests strain energy property"""
+        shear_modulus = 0.169
+        poissons_ratio = 0.44
+        strain_energy = self.particle.get_strain_energy(
+            poissons_ratio=poissons_ratio, shear_modulus=shear_modulus)
+        self.assertAlmostEqual(strain_energy, 2.9220582857142823)
+
 
 class TestFacetedIcosahedron(unittest.TestCase):
     """Test of base class Icosahedron with more surface energies"""
@@ -95,9 +109,8 @@ class TestFacetedIcosahedron(unittest.TestCase):
                                  (1, 0, 0): 1.2,
                                  (1, 1, 0): 1.2,
                                  (2, 1, 0): 1.2}
+        self.primitive_structure = bulk('H', crystalstructure='sc', a=1.0)
         self.twin_energy = 0.05
-        self.lattice_parameter = 1.0
-        self.chemical_symbol = 'H'
 
     def shortDescription(self):
         """Silences unittest from printing the docstrings in test cases."""
@@ -107,29 +120,27 @@ class TestFacetedIcosahedron(unittest.TestCase):
         """Setup before each test."""
         self.particle = Icosahedron(surface_energies=self.surface_energies,
                                     twin_energy=self.twin_energy,
-                                    natoms=self.natoms,
-                                    chemical_symbol=self.chemical_symbol,
-                                    lattice_parameter=self.lattice_parameter)
+                                    primitive_structure=self.primitive_structure,
+                                    natoms=self.natoms)
 
     def test_init(self):
         """Tests that initialization of tested class works."""
         particle = Icosahedron(surface_energies=self.surface_energies,
                                twin_energy=self.twin_energy,
-                               natoms=self.natoms,
-                               chemical_symbol=self.chemical_symbol,
-                               lattice_parameter=self.lattice_parameter)
+                               primitive_structure=self.primitive_structure,
+                               natoms=self.natoms)
         self.assertIsInstance(particle, Icosahedron)
         self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(len(particle.forms), 4)
 
         # Check that the volume of the particle is OK
-        target_volume = self.lattice_parameter**3 * self.natoms / 4
+        target_volume = self.primitive_structure.get_volume() * self.natoms
         self.assertAlmostEqual(target_volume, particle.volume)
 
     def test_atoms(self):
         """Tests atoms property"""
         atoms = self.particle.atoms
-        self.assertEqual(atoms.get_chemical_formula(), '{}1343'.format(self.chemical_symbol))
+        self.assertEqual(atoms.get_chemical_formula(), 'H1189')
 
     def test_number_of_corners(self):
         """Tests number of corners property"""

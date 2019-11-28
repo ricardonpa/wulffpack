@@ -16,7 +16,7 @@ class SingleCrystal(BaseParticle):
         Miller indices and values surface energies (per area)
         in a unit of choice, such as J/m^2.
     primitive_structure
-        primitive cell to implicitly define the space group as
+        primitive cell to implicitly define the point group as
         well as the atomic structure used if an atomic structure
         is requested. By default, an Au FCC structure is used.
     natoms
@@ -32,15 +32,14 @@ class SingleCrystal(BaseParticle):
     The following example illustrates some possible uses of a
     `SingleCrystal` object::
 
-        from wulffpack import SingleCrystal
-        from ase.build import bulk
-        from ase.io import write
-
-        surface_energies = {(1, 1, 0): 1.0, (1, 0, 0): 1.08}
-        prim = bulk('W', a=3.16, crystalstructure='bcc')
-        particle = SingleCrystal(surface_energies, prim)
-        particle.view()
-        write('single_crystal.xyz', particle.atoms) # Writes atomic structure to file
+        >>> from wulffpack import SingleCrystal
+        >>> from ase.build import bulk
+        >>> from ase.io import write
+        >>> surface_energies = {(1, 1, 0): 1.0, (1, 0, 0): 1.08}
+        >>> prim = bulk('W', a=3.16, crystalstructure='bcc')
+        >>> particle = SingleCrystal(surface_energies, prim)
+        >>> particle.view()
+        >>> write('single_crystal.xyz', particle.atoms) # Writes atomic structure to file
 
     """
 

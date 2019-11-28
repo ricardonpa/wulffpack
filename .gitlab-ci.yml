@@ -1,9 +1,4 @@
-image: python:3.7
-    
-stages:
-  - build
-  - test
-  - deploy
+image: python:3.6
 
 build:
   stage: build
@@ -57,10 +52,6 @@ pages:
   script:
     # prepare homepage
     - mkdir -p public/dev
-    # letsencrypt setup
-    - fname=`awk '{split($0, s, "."); print s[1]}' doc/letsencrypt-setup.html`
-    - mkdir -p public/.well-known/acme-challenge/
-    - mv doc/letsencrypt-setup.html public/.well-known/acme-challenge/$fname
     # code coverage report
     - cp -dr htmlcov/ public/coverage/
     # build user guide
@@ -94,4 +85,3 @@ pages:
       - public
   only:
     - master
-

@@ -27,7 +27,7 @@ class Winterbottom(BaseParticle):
     interface_energy
         Energy per area for twin boundaries.
     primtive_structure
-        primitive structure to implicitly define the space group as
+        primitive structure to implicitly define the point group as
         well as the atomic structure used if an atomic structure
         is requested. By default, an Au FCC structure is used.
     natoms
@@ -43,19 +43,17 @@ class Winterbottom(BaseParticle):
     The following example illustrates some possible uses of a
     `Winterbottom` object::
 
-        from wulffpack import Winterbottom
-        from ase.build import bulk
-        from ase.io import write
-
-        surface_energies = {(1, 1, 0): 1.0, (1, 0, 0): 1.08}
-        prim = bulk('Ag', a=4.1, crystalstructure='fcc')
-        particle = Winterbottom(surface_energies=surface_energies,
-                                interface_direction=(3, 2, 1),
-                                interface_energy=0.4,
-                                primitive_structure=prim)
-        particle.view()
-        # Writes atomic structure to file
-        write('winterbottom.xyz', particle.atoms)
+        >>> from wulffpack import Winterbottom
+        >>> from ase.build import bulk
+        >>> from ase.io import write
+        >>> surface_energies = {(1, 1, 0): 1.0, (1, 0, 0): 1.08}
+        >>> prim = bulk('Fe', a=4.1, crystalstructure='bcc')
+        >>> particle = Winterbottom(surface_energies=surface_energies,
+        ...                         interface_direction=(3, 2, 1),
+        ...                         interface_energy=0.4,
+        ...                         primitive_structure=prim)
+        >>> particle.view()
+        >>> write('winterbottom.xyz', particle.atoms)  # Writes atomic structure to file
 
     """
 
@@ -68,8 +66,8 @@ class Winterbottom(BaseParticle):
                  tol: float = 1e-5):
         standardized_structure = get_standardized_structure(primitive_structure)
         full_symmetries = get_symmetries(standardized_structure)
-        symmetries = break_symmetry(full_symmetries,
-                                    [interface_direction])
+        broken_symmetries = break_symmetry(full_symmetries,
+                                           [interface_direction])
 
         if interface_energy > min(surface_energies.values()):
             raise ValueError('The construction expects an interface energy '
@@ -79,7 +77,7 @@ class Winterbottom(BaseParticle):
         surface_energies['interface'] = interface_energy
         forms = setup_forms(surface_energies,
                             standardized_structure.cell.T,
-                            symmetries,
+                            broken_symmetries,
                             full_symmetries,
                             interface=interface_direction)
 

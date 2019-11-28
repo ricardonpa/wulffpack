@@ -2,17 +2,16 @@ from wulffpack import (SingleCrystal,
                        Decahedron,
                        Icosahedron)
 from ase.build import bulk
+import numpy as np
 
 # Specify parameters
-lattice_parameter = 4.0
-chemical_symbol = 'Au'
-natoms = 1000
-prim = bulk(chemical_symbol,
+prim = bulk('Au',
             crystalstructure='fcc',
-            a=lattice_parameter)
-surface_energies = {(1, 0, 0): 1.1,
-                    (1, 1, 1): 1.}
-twin_energy = 0.03
+            a=4.08)
+surface_energies = {(1, 0, 0): 0.066,
+                    (1, 1, 1): 0.06}
+twin_energy = 1e-3
+natoms = 1000
 
 # Create one particle per type
 oh = SingleCrystal(surface_energies,
@@ -20,14 +19,12 @@ oh = SingleCrystal(surface_energies,
                    natoms=natoms)
 dh = Decahedron(surface_energies,
                 twin_energy=twin_energy,
-                natoms=natoms,
-                lattice_parameter=lattice_parameter,
-                chemical_symbol=chemical_symbol)
+                primitive_structure=prim,
+                natoms=natoms)
 ih = Icosahedron(surface_energies,
                  twin_energy=twin_energy,
-                 natoms=natoms,
-                 lattice_parameter=lattice_parameter,
-                 chemical_symbol=chemical_symbol)
+                 primitive_structure=prim,
+                 natoms=natoms)
 
 # Compare volumes
 print('Volume (sanity check):')
@@ -62,6 +59,16 @@ print('Average surface energy (excluding twin energy):')
 for name, particle in zip(['Oh', 'Dh', 'Ih'], [oh, dh, ih]):
     energy = particle.average_surface_energy
     print('{}: {:.4f}'.format(name, energy))
+print()
+
+# Compare strain energies
+shear_modulus = 0.17  # eV / Angstrom^3
+poissons_ratio = 0.42  # unitless
+print('Estimated strain energies:')
+for name, particle in zip(['Dh', 'Ih'], [dh, ih]):
+    energy = particle.get_strain_energy(shear_modulus=shear_modulus,
+                                        poissons_ratio=poissons_ratio)
+    print('{}: {:.2f}'.format(name, energy))
 print()
 
 # Compare edge length and number of corners

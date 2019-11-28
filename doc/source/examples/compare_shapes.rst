@@ -17,7 +17,9 @@ Preparations
 Before creating the particles, some parameters should be chosen (the values
 here are arbitrary). For simplicity, we will only consider {111} and {100}
 facets, but :program:`WulffPack` can handle an arbitrary number of facets
-(although the code may take a long time to run).
+(although the code may take a fairly long time to run). When doing
+quantitative analyses of the particles, it is recommended to use electronvolts
+as unit for energy and Ångström as unit for distance.
 
 .. literalinclude:: ../../../examples/compare_shapes.py
    :end-before: # Create one particle per type
@@ -46,9 +48,9 @@ This snippet produces the following output:
 ::
 
   Volume (sanity check):
-  Oh: 16000.00
-  Dh: 16000.00
-  Ih: 16000.00
+  Oh: 16979.33
+  Dh: 16979.33
+  Ih: 16979.33
 
 Area
 ----
@@ -63,9 +65,9 @@ the same as for the volume:
 ::
 
   Total surface area (excluding twin boundaries):
-  Oh: 3352.57
-  Dh: 3273.83
-  Ih: 3268.94
+  Oh: 3488.01
+  Dh: 3468.81
+  Ih: 3400.92
 
 As one might have expected, the surface area of the nearly spherical
 icosahedron is the smallest.
@@ -84,7 +86,7 @@ say, {100}:
 
   Fraction of {100} facets:
   Oh: 0.2775
-  Dh: 0.2392
+  Dh: 0.2373
   Ih: 0.0000
 
 The truncated octahedron has the largest fraction of {100} facets, which is
@@ -106,15 +108,14 @@ icosahedral particles:
 ::
 
   Total surface energy (including twin energy):
-  Oh: 3445.60
-  Dh: 3371.09
-  Ih: 3314.74
+  Oh: 215.09
+  Dh: 215.07
+  Ih: 208.82
 
 The output indicates that the icosahedron is the most stable shape, followed
 by the decahedron. Note, however, that this model only includes surface
 energies (including twin boundary energies) and no contributions from, e.g.,
-strain. Inclusion of strain energy will always make icosahedra and decahedra
-unfavorable for large enough sizes.
+strain (see below).
 
 Average surface energy
 ----------------------
@@ -132,18 +133,41 @@ the total area of the particle.
 
 .. literalinclude:: ../../../examples/compare_shapes.py
    :start-after: # Compare average surface energies
-   :end-before: # Compare edge length and number of corners
+   :end-before: # Compare strain energies
 
 ::
 
   Average surface energy (excluding twin energy):
-  Oh: 1.0277
-  Dh: 1.0239
-  Ih: 1.0000
+  Oh: 0.0617
+  Dh: 0.0614
+  Ih: 0.0600
 
 This quantity is of particular interest in the single crystalline (Oh) case,
 since it provides an estimate for the surface energy that would be measured
 experimentally.
+
+Strain energy
+-------------
+
+Decahedral and icosahedral particles can be built from FCC crystalline grain
+only if they are strained. This strain energy can be estimated based on
+continuum mechanics if we know the shear modulus and Poisson's ratio of the
+material [HowMar84]_.
+
+.. literalinclude:: ../../../examples/compare_shapes.py
+   :start-after: # Compare strain energies
+   :end-before: # Compare edge length and number of corners
+
+::
+
+  Estimated strain energies:
+  Dh: 0.52
+  Ih: 5.94
+
+We note that for this size, the strain energy is sufficient to make the
+decahedron less stable than the truncated octahedron (the sum of total surface
+energy and strain energy is larger for the decahedron). Note that these strain
+energies should only be taken as fairly crude approximations.
 
 Number of corners and total edge length
 ---------------------------------------

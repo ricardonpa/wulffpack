@@ -4,8 +4,8 @@ import re
 import sys
 from setuptools import setup, find_packages
 
-if sys.version_info < (3, 5, 0, 'final', 0):
-    raise SystemExit('Python 3.5 or later is required!')
+if sys.version_info < (3, 6, 0, 'final', 0):
+    raise SystemExit('Python 3.6 or later is required!')
 
 with open('README.rst', encoding='utf-8') as fd:
     long_description = fd.read()
@@ -13,38 +13,43 @@ with open('README.rst', encoding='utf-8') as fd:
 with open('wulffpack/__init__.py') as fd:
     lines = '\n'.join(fd.readlines())
 
+author_list = ['J. Magnus Rahm',
+               'Paul Erhart']
+authors = ', '.join(author_list)
+
 version = re.search("__version__ = '(.*)'", lines).group(1)
-#maintainer = re.search("__maintainer__ = '(.*)'", lines).group(1)
-#maintainer_email = re.search("__maintainer_email__ = '(.*)'", lines).group(1)
-#url = re.search("__url__ = '(.*)'", lines).group(1)
-#license = re.search("__license__ = '(.*)'", lines).group(1)
+maintainer = re.search("__maintainer__ = '(.*)'", lines).group(1)
+email = re.search("__email__ = '(.*)'", lines).group(1)
 description = re.search("__description__ = '(.*)'", lines).group(1)
+url = re.search("__url__ = '(.*)'", lines).group(1)
+license = re.search("__license__ = '(.*)'", lines).group(1)
 
-# PyPI name
-name = 'wulffpack'
+classifiers = [
+    'Development Status :: 4 - Beta',
+    'Operating System :: OS Independent',
+    'Programming Language :: Python :: 3 :: Only',
+    'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3.6',
+    'Programming Language :: Python :: 3.7',
+    'Intended Audience :: Science/Research',
+    'License :: OSI Approved :: {}'.format(license),
+    'Topic :: Scientific/Engineering :: Physics']
 
-setup(name=name,
-      version=version,
-      description=description,
-      #long_description=long_description,
-      #url=url,
-      #maintainer=maintainer,
-      #maintainer_email=maintainer_email,
-      platforms=['unix'],
-      install_requires=['ase',
-                        'numpy>=1.12',
-                        'scipy>=0.12.0',
-                        'spglib',
-                        'matplotlib'],
-      packages=find_packages(),
-      classifiers=[
-          'Development Status :: 4 - Beta',
-          'Operating System :: OS Independent',
-          'Programming Language :: Python :: 3 :: Only',
-          'Programming Language :: Python :: 3',
-          'Programming Language :: Python :: 3.5',
-          'Programming Language :: Python :: 3.6',
-          'Programming Language :: Python :: 3.7',
-          'Intended Audience :: Science/Research',
-          'License :: OSI Approved :: MIT License',
-          'Topic :: Scientific/Engineering :: Physics'])
+
+setup(
+    name='wulffpack',
+    version=version,
+    author=authors,
+    author_email=email,
+    description=description,
+    long_description=long_description,
+    install_requires=['ase',
+                      'numpy>=1.12',
+                      'scipy>=0.12.0',
+                      'spglib',
+                      'matplotlib'],
+    packages=find_packages(),
+    classifiers=classifiers,
+    license=license,
+    url=url,
+)

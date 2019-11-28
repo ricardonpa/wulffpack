@@ -93,6 +93,14 @@ class TestDecahedron(unittest.TestCase):
         target_val = {(1, 1, 1): '#2980b9'}
         self.assertDictEqual(adapted_ret_val, target_val)
 
+    def test_get_strain_energy(self):
+        """Tests strain energy property"""
+        shear_modulus = 0.169
+        poissons_ratio = 0.44
+        strain_energy = self.particle.get_strain_energy(
+            poissons_ratio=poissons_ratio, shear_modulus=shear_modulus)
+        self.assertAlmostEqual(strain_energy, 0.2536508928571428)
+
 
 class TestFacetedDecahedron(unittest.TestCase):
     """Test of base class Icosahedron with more surface energies"""

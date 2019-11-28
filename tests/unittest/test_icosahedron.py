@@ -18,7 +18,7 @@ class TestIcosahedron(unittest.TestCase):
         self.natoms = 500
         self.surface_energies = {(1, 1, 1): 1.2}
         self.twin_energy = 1e-9  # Very small value removes reentrance surfaces
-        self.primitive_structure = bulk('Au')
+        self.primitive_structure = bulk('Au', a=4.0)
 
     def shortDescription(self):
         """Silences unittest from printing the docstrings in test cases."""
@@ -89,6 +89,14 @@ class TestIcosahedron(unittest.TestCase):
     def test_number_of_corners(self):
         """Tests number of corners property"""
         self.assertEqual(self.particle.number_of_corners, 12)
+
+    def test_get_strain_energy(self):
+        """Tests strain energy property"""
+        shear_modulus = 0.169
+        poissons_ratio = 0.44
+        strain_energy = self.particle.get_strain_energy(
+            poissons_ratio=poissons_ratio, shear_modulus=shear_modulus)
+        self.assertAlmostEqual(strain_energy, 2.9220582857142823)
 
 
 class TestFacetedIcosahedron(unittest.TestCase):

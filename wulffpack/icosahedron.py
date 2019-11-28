@@ -277,6 +277,31 @@ class Icosahedron(BaseParticle):
         assert len(symmetries) == 19
         return symmetries
 
+    def get_strain_energy(self, shear_modulus, poissons_ratio):
+        """
+        Return a strain energy as estimated with the formula provided in
+        A. Howie and L. D. Marks in Phil. Mag. A **49**, 95 (1984)
+        [HowMar84]_ (Eq. 23), which assumes an inhomogeneous strain in
+        the particle.
+
+        Warning
+        -------
+        This value is only approximate. If the icosahedron is
+        heavily truncated, the returned strain energy may be highly
+        inaccurate.
+
+        Parameters
+        ----------
+        shear_modulus
+            Shear modulus of the material
+        poissons_ratio
+            Poisson's ratio of the material
+        """
+        eps_I = 0.0615
+        strain_energy_density = 2 * shear_modulus * eps_I ** 2 / 9
+        strain_energy_density *= (1 + poissons_ratio) / (1 - poissons_ratio)
+        return strain_energy_density * self.volume
+
 
 def _get_unique_coordinates(atoms: Atoms,
                             symmetries: List[np.ndarray],

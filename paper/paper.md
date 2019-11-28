@@ -61,7 +61,7 @@ Environment [@LarMorBlo17], an atomistic representation of the Wulff shape can
 also be extracted.
 
 An extensive user guide including a documentation of the API is available at
-[`http://wulffpack.materialsmodeling.org/`](http://wulffpack.materialsmodeling.org/).
+[`http://wulffpack.materialsmodeling.org/`](https://wulffpack.materialsmodeling.org/).
 
 ![Truncated octahedron (left), decahedron (middle) and icosahedron (right), as
 visualized in ``WulffPack``.](particles.png)
@@ -69,8 +69,6 @@ visualized in ``WulffPack``.](particles.png)
 # Acknowledgements
 
 This work was funded by the Knut and Alice Wallenberg Foundation and the Swedish
-Research Council. Computer time allocations by the Swedish National
-Infrastructure for Computing at NSC (Linköping) and PDC (Stockholm) are
-gratefully acknowledged.
+Research Council.
 
 # References

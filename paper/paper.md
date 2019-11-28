@@ -9,17 +9,16 @@ tags:
   - Winterbottom
 authors:
   - name: J. Magnus Rahm
-    orcid: 
+    orcid: 0000-0002-6777-0371
     affiliation: 1
   - name: Paul Erhart
-    orcid:
+    orcid: 0000-0002-2516-6061
     affiliation: 1
 affiliations:
  - name: Department of Physics, Chalmers University of Technology, Gothenburg, Sweden
    index: 1
 date: 27 November 2019
 bibliography: paper.bib
-
 ---
 
 # Summary

@@ -15,7 +15,7 @@ from .core.geometry import (get_standardized_structure,
 class Icosahedron(BaseParticle):
     """
     An `Icosahedron` object is a generalized Wulff construction
-    of a icosahedral particle.
+    of an icosahedral particle.
 
     Parameters
     ----------
@@ -26,9 +26,8 @@ class Icosahedron(BaseParticle):
     twin_energy
         Energy per area for twin boundaries
     primitive_structure
-        Primitive cell to implicitly define the point group as
-        well as the atomic structure used if an atomic structure
-        is requested. By default, an Au FCC structure is used.
+        Primitive cell to define the atomic structure used if an atomic
+        structure is requested. By default, an Au FCC structure is used.
         The crystal has to have cubic symmetry.
     natoms
         Together with `lattice_parameter`, this parameter

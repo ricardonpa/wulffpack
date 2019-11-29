@@ -222,6 +222,7 @@ class TestBaseParticle(unittest.TestCase):
         self.particle.natoms = 3 * natoms_before
         self.assertEqual(self.particle.natoms, 3 * natoms_before)
         self.assertAlmostEqual(self.particle.volume / volume_before, 3.0)
+        self.assertEqual(self.particle._get_atoms().get_chemical_formula(), 'Pd9841')
 
     def test_write(self):
         """Tests function for writing to file"""

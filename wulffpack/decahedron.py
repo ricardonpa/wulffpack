@@ -25,9 +25,8 @@ class Decahedron(BaseParticle):
     twin_energy
         Energy per area for twin boundaries
     primitive_structure
-        Primitive cell to implicitly define the point group as
-        well as the atomic structure used if an atomic structure
-        is requested. By default, an Au FCC structure is used.
+        Primitive cell to define the atomic structure used if an atomic
+        structure is requested. By default, an Au FCC structure is used.
         The crystal has to have cubic symmetry.
     natoms
         Together with `lattice_parameter`, this parameter
@@ -265,6 +264,7 @@ class Decahedron(BaseParticle):
                 if dist > width:
                     width = dist
         return height / width**0.5
+
 
 def _get_decahedral_scale_factor() -> float:
     return np.sqrt(10 - 4 * np.sqrt(5))

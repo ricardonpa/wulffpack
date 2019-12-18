@@ -37,12 +37,18 @@ proportional to the surface energy of that facet. The equilbibrium shape,
 often referred to as the Wulff shape, can thus be determined provided that the
 orientation-dependent surface energy is known.
 
-The Wulff construction has been generalized to nanoparticles of icosahedral and
-decahedral geometry [@Mar83] as well as nanoparticles on surfaces (so-called
-Winterbottom constructions [@Win67]). Several software packages exist that solve
-the Wulff construction and/or some of its generalizations [@ZucChaDah12;
-@RooMcCCar98; @PinDavJai13] but a user-friendly implementation including the
-relevant generalizations has been lacking.
+The Wulff construction has been generalized to nanoparticles of icosahedral
+and decahedral geometry [@Mar83] as well as nanoparticles on surfaces (so-
+called Winterbottom constructions [@Win67]). The regular Wulff construction
+has been implemented in several software packages, including a submodule of
+the Python package ``pymatgen`` [@PinDacJai13], a no longer maintained C++
+package [@RooMcCCar98], and a Wolfram Mathematica implementation with a
+graphical user interace [@ZucChaDah12]. While the latter code has support for
+Winterbottom constructions, we have found no publicly available software that
+implements the icosahedral and decahedral Wulff construction. The
+aforementioned codes also seem to lack the ability to transform the created
+shapes into an atomistic representation, a feature of critical importance if
+the Wulff construction is to be used for atomistic simulations.
 
 ``WulffPack`` is a Python package that carries out the Wulff construction and
 its generalizations using an efficient algorithm based on calculation of the

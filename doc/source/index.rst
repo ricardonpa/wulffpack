@@ -14,6 +14,8 @@ molecular dynamics or density functional theory.
 
 .. code-block:: python
    
+    from wulffpack import SingleCrystal
+    from ase.io import write
     surface_energies = {(1, 1, 1): 1.0, (1, 0, 0): 1.2}
     particle = SingleCrystal(surface_energies)
     particle.view()

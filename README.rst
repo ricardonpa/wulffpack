@@ -58,4 +58,4 @@ Contribute
 Bugs and feature requests are ideally submitted via the
 `gitlab issue tracker <https://gitlab.com/materials-modeling/wulffpack/issues>`_.
 The development team can also be reached by email via
-`wulffpack@materialsmodeling.org`.
+wulffpack@materialsmodeling.org.

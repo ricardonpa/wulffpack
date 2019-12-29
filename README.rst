@@ -44,8 +44,18 @@ libraries including
 * `SciPy <https://docs.scipy.org>`_, and
 * `Matplotlib <https://matplotlib.org/>`_.
 
-
 Credits
 -------
 
 * J Magnus Rahm
+
+**WulffPack** has been developed at the Department of Physics of Chalmers
+University of Technology in Gothenburg, Sweden.
+
+Contribute
+----------
+
+Bugs and feature requests are ideally submitted via the
+[gitlab issue tracker](https://gitlab.com/materials-modeling/wulffpack/issues).
+The development team can also be reached by email via
+[wulffpack@materialsmodeling.org](wulffpack@materialsmodeling.org).

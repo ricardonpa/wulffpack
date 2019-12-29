@@ -10,7 +10,8 @@ functionality provided as well as an extensive tutorial can be found in the
 further modeling with, e.g., molecular dynamics or density functional theory.
 
 .. code-block:: python
-   
+    from wulffpack import SingleCrystal
+    from ase.io import write
     surface_energies = {(1, 1, 1): 1.0, (1, 0, 0): 1.2}
     particle = SingleCrystal(surface_energies)
     particle.view()
@@ -44,8 +45,18 @@ libraries including
 * `SciPy <https://docs.scipy.org>`_, and
 * `Matplotlib <https://matplotlib.org/>`_.
 
-
 Credits
 -------
 
 * J Magnus Rahm
+
+**WulffPack** has been developed at the Department of Physics of Chalmers
+University of Technology in Gothenburg, Sweden.
+
+Contribute
+----------
+
+Bugs and feature requests are ideally submitted via the
+`gitlab issue tracker <https://gitlab.com/materials-modeling/wulffpack/issues>`_.
+The development team can also be reached by email via
+wulffpack@materialsmodeling.org.

@@ -69,6 +69,7 @@ pages:
     - sphinx-build doc/source/ public/
 
     # make tests and examples downloadable
+    - apt-get install zip
     - find examples/ -print | zip public/examples.zip -@
     - find tests/ -print | zip public/tests.zip -@
 

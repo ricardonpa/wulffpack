@@ -28,14 +28,14 @@ the last few decades due to their remarkable properties that differ from the
 same materials in bulk. These properties are dependent on not only the size of
 the nanoparticles but also their shape. It is thus of great importance for
 nanoscientists to be able to predict the shape of nanoparticles of different
-materials and in different environments.
+materials and in different environments [@MarPen16].
 
-In the continuum limit, the equilibrium shape of nanoparticles can be
-determined with the so-called Wulff construction [@Wul01]. Wulff's theorem
-states that the distance from the center of the nanoparticle to a facet is
-proportional to the surface energy of that facet. The equilbibrium shape,
-often referred to as the Wulff shape, can thus be determined provided that the
-orientation-dependent surface energy is known.
+In the continuum (large particle) limit, the equilibrium shape of
+nanoparticles can be determined with the so-called Wulff construction
+[@Wul01]. Wulff's theorem states that the distance from the center of the
+nanoparticle to a facet is proportional to the surface energy of that facet.
+The equilbibrium shape, often referred to as the Wulff shape, can thus be
+determined provided that the orientation-dependent surface energy is known.
 
 The Wulff construction has been generalized to nanoparticles of icosahedral
 and decahedral geometry [@Mar83] as well as nanoparticles on surfaces (so-
@@ -47,8 +47,9 @@ graphical user interace [@ZucChaDah12]. While the latter code has support for
 Winterbottom constructions, we have found no publicly available software that
 implements the icosahedral and decahedral Wulff construction. The
 aforementioned codes also seem to lack the ability to transform the created
-shapes into an atomistic representation, a feature of critical importance if
-the Wulff construction is to be used for atomistic simulations.
+shapes into an atomistic representation, i.e., a nanoparticle of the Wulff
+shape consisting of atoms in a crystal structure, a feature of critical
+importance if the Wulff construction is to be used for atomistic simulations.
 
 ``WulffPack`` is a Python package that carries out the Wulff construction and
 its generalizations using an efficient algorithm based on calculation of the

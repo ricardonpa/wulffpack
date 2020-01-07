@@ -2,13 +2,14 @@ from wulffpack import (SingleCrystal,
                        Decahedron,
                        Icosahedron)
 
+# Define energies and create particle
 surface_energies = {(1, 1, 1): 1.0,
                     (1, 0, 0): 1.1,
                     (1, 1, 0): 1.12}
 particle = Decahedron(surface_energies=surface_energies,
                       twin_energy=0.02)
 
-# View particle
+# Define colors (optional)
 colors = {(1, 1, 1): '#7da275',
           (1, 0, 0): '#0053b5',
           (1, 1, 0): '#f6faf5'}

@@ -49,8 +49,6 @@ pages:
   dependencies:
     - build
     - test
-  before_script:
-    - rm /etc/apt/sources.list.d/additional.list
   script:
     # prepare homepage
     - mkdir -p public/dev
@@ -71,7 +69,8 @@ pages:
     - sphinx-build doc/source/ public/
 
     # make tests and examples downloadable
-    - apt-get install zip unzip
+    - apt-get update
+    - apt-get install -y zip unzip
     - find examples/ -print | zip public/examples.zip -@
     - find tests/ -print | zip public/tests.zip -@
 

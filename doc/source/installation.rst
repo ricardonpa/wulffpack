@@ -5,13 +5,24 @@ Installation
 ************
 
 
-Setup
-=====
+Installing via `pip`
+====================
 
 In the most simple case, :program:`WulffPack` can be simply installed
 via `pip`::
 
     pip install wulffpack
+
+It is always a good idea to test that your installation works as advertised.
+To this end, you should run the test suite, which can be accomplished
+as follows::
+
+    curl -O https://wulffpack.materialsmodeling.org/tests.zip
+    unzip tests.zip
+    python3 tests/main.py
+
+Cloning the repository
+======================
 
 If you want to get the absolutely latest version you can clone the
 repo::

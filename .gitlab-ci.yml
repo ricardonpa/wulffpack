@@ -68,7 +68,11 @@ pages:
     - git checkout $tag
     - sphinx-build doc/source/ public/
 
-     # DEVELOPMENT VERSION
+    # make tests and examples downloadable
+    - find examples/ -print | zip public/examples.zip -@
+    - find tests/ -print | zip public/tests.zip -@
+
+    # DEVELOPMENT VERSION
     - git checkout master
     - tag=$(git describe | tail -1)
     - echo "tag= $tag"
@@ -76,6 +80,10 @@ pages:
     - sed -i "s/version = ''/version = '$tag'/" doc/source/conf.py
     - grep version doc/source/conf.py
     - sphinx-build doc/source/ public/dev/
+
+    # make tests and examples downloadable
+    - find examples/ -print | zip public/dev/examples.zip -@
+    - find tests/ -print | zip public/dev/tests.zip -@
 
     # clean up
     - ls -l public/

@@ -20,7 +20,7 @@ keywords. The keyword ``save_as`` specifies the filename to save the figure as.
 If none is specified, the particle is shown with the matplotlib GUI.
 
 .. literalinclude:: ../../../examples/graphics.py
-   :start-after: # View particle
+   :start-after: # Define energies
    :end-before: # Use continuous
 
 .. figure:: ../_static/single_particle.png

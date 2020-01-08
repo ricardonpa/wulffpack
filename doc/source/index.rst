@@ -1,7 +1,10 @@
 .. raw:: html
 
   <p>
-    <a href="https://badge.fury.io/py/wulffpack"><img alt="pypi" src="https://badge.fury.io/py/wulffpack.svg"/></a>
+    <a href="https://badge.fury.io/py/wulffpack"><img alt="pypi badge" src="https://badge.fury.io/py/wulffpack.svg"/></a>
+    <a style="border-width:0" href="https://doi.org/10.21105/joss.01944">
+      <img src="https://joss.theoj.org/papers/10.21105/joss.01944/status.svg" alt="DOI badge" >
+    </a>
   </p>
 
 WulffPack – a package for Wulff constructions
@@ -61,6 +64,7 @@ in which Wulff constructions for cubic crystals can be created very easily.
    examples/index
    moduleref/index
    bibliography
+   credits
 
 Indices and tables
 ------------------

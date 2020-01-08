@@ -49,10 +49,16 @@ libraries including
 Credits
 -------
 
-* J Magnus Rahm
+**WulffPack** has been developed at Chalmers University of Technology in
+Gothenburg (Sweden) in the `Materials and Surface Theory division
+<https://www.materialsmodeling.org>`_ at the Department of Physics.
 
-**WulffPack** has been developed at the Department of Physics of Chalmers
-University of Technology in Gothenburg, Sweden.
+When using **WulffPack** in your research please cite
+
+| J. Magnus Rahm and Paul Erhart
+| *WulffPack: A Python package for Wulff constructions*
+| J. Open Source Softw. **5**, 1944 (2020)
+| `doi: 10.21105/joss.01944 <https://doi.org/10.21105/joss.01944>`_
 
 Contribute
 ----------

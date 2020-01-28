@@ -100,7 +100,7 @@ Use wavefront .obj files
 The :func:`write <wulffpack.core.BaseParticle.write>` can write particles to
 `Wavefront .obj <https://en.wikipedia.org/wiki/Wavefront_.obj_file>`_ files.
 Such files are useful in many 3D software, such as `Blender
-<https://docs.blender.org/manual/en/latest/addons/io_obj.html>`__.
+<https://docs.blender.org/manual/en/2.80/addons/io_scene_obj.html>`_.
 
 .. literalinclude:: ../../../examples/graphics.py
    :start-after: # Write wavefront obj file

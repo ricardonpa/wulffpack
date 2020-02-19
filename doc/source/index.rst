@@ -50,8 +50,8 @@ Wulff constructions in a web application
 ----------------------------------------
 
 :program:`WulffPack` provides the backbone of 
-`a web application in the Virtual Materials Lab
-<https://vml.materialsmodeling.org/wulff_construction>`_,
+`a web application in SHARC
+<https://sharc.materialsmodeling.org/wulff_construction>`_,
 in which Wulff constructions for cubic crystals can be created very easily.
 
 

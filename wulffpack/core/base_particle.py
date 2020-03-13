@@ -348,7 +348,7 @@ class BaseParticle():
         ax.axis('off')
 
     def view(self, alpha: float=0.85, linewidth: float=0.3, colors: dict=None,
-             save_as: str = None):
+             legend: bool=True, save_as: str = None):
         """
         Use matplotlib to view a rendition of the particle.
 
@@ -361,6 +361,8 @@ class BaseParticle():
         colors
             Allows custom colors for facets of all or a subset of forms,
             example `{(1, 1, 1): '#FF0000'}`
+        legend
+            Whether or not to show a legend with facet-color definitions
         save_as
             Filename to save figure as. If None, show the particle
             with the GUI instead.
@@ -371,10 +373,11 @@ class BaseParticle():
         ax = fig.add_subplot(111, projection='3d')
         self.make_plot(ax, alpha=alpha, linewidth=linewidth, colors=colors)
         plt.subplots_adjust(left=0, bottom=0, right=1, top=1)
-        fig.legend(frameon=False)
+        if legend:
+            fig.legend(frameon=False)
         plt.axis('off')
         if save_as:
-            plt.savefig(save_as)
+            plt.savefig(save_as, transparent=True)
         else:
             plt.show()
 

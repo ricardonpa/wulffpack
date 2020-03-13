@@ -62,8 +62,9 @@ class Facet(object):
         # Check that it is in the right plane
         if self.vertices:
             if abs(np.dot(vertex, self.normal) - self.distance_from_origin) > self.tol:
-                raise ValueError('Vertex {} does not lie in the same plane '
-                                 'as previously added vertices.'.format(vertex))
+                raise ValueError('Vertex {} corresponding to facet with normal {} '
+                                 'does not lie in the same plane '
+                                 'as previously added vertices.'.format(vertex, self.normal))
         self.vertices.append(vertex)
 
     @property

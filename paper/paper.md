@@ -74,7 +74,8 @@ visualized in ``WulffPack``.](particles.png)
 
 # Acknowledgements
 
-This work was funded by the Knut and Alice Wallenberg Foundation and the Swedish
-Research Council.
+This work was funded by the Knut and Alice Wallenberg Foundation, the Swedish
+Research Council, and the Swedish Foundation for Strategic Research
+Materials framework grant RMA15-0052.
 
 # References

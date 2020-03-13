@@ -63,6 +63,8 @@ class BaseParticle():
         # Calculate vertices of dual again (i.e., back to Wulff shape)
         for i, j, k in hull.simplices:
             normal = np.cross(duals[j] - duals[i], duals[k] - duals[i])
+            if np.linalg.norm(normal) < 1e-12:
+                continue # Rare instances of duals on a line
             normal *= facets[i].energy / np.dot(normal, facets[i].normal)
             for facet_i in (i, j, k):
                 facets[facet_i].add_vertex(normal.copy())

@@ -70,7 +70,6 @@ Indices and tables
 ------------------
 
 * :ref:`genindex`
-* :ref:`modindex`
 * :ref:`search`
 
 .. figure:: _static/winterbottom_blender.jpg

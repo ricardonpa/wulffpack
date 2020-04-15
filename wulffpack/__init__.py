@@ -11,7 +11,7 @@ __email__ = 'wulffpack@materialsmodeling.org'
 __license__ = 'Mozilla Public License 2.0 (MPL 2.0)'
 __maintainer__ = 'The WulffPack developers team'
 __url__ = 'https://wulffpack.materialsmodeling.org/'
-__version__ = '1.1'
+__version__ = '1.1.1'
 
 __all__ = ['SingleCrystal',
            'Decahedron',

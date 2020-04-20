@@ -50,7 +50,7 @@ class Icosahedron(BaseParticle):
         ...                        twin_energy=0.03,
         ...                        primitive_structure=bulk('Au'))
         >>> particle.view()
-        >>> write('decahedron.xyz', particle.atoms) # Writes atomic structure
+        >>> write('icosahedron.xyz', particle.atoms) # Writes atomic structure
 
     """
 

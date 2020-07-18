@@ -373,6 +373,10 @@ class BaseParticle():
         from mpl_toolkits.mplot3d import Axes3D  # NOQA
         fig = plt.figure(figsize=(6, 6))
         ax = fig.add_subplot(111, projection='3d')
+        try:
+            ax.set_box_aspect((1, 1, 1))
+        except:
+            pass
         self.make_plot(ax, alpha=alpha, linewidth=linewidth, colors=colors)
         plt.subplots_adjust(left=0, bottom=0, right=1, top=1)
         if legend:

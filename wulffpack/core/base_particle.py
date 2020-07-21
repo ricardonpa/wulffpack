@@ -375,7 +375,8 @@ class BaseParticle():
         ax = fig.add_subplot(111, projection='3d')
         try:
             ax.set_box_aspect((1, 1, 1))
-        except:
+        except AttributeError:
+            # set_box_aspect only available in recent versions of matplotlib
             pass
         self.make_plot(ax, alpha=alpha, linewidth=linewidth, colors=colors)
         plt.subplots_adjust(left=0, bottom=0, right=1, top=1)

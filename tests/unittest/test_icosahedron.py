@@ -53,8 +53,22 @@ class TestIcosahedron(unittest.TestCase):
         with self.assertRaises(ValueError) as cm:
             Icosahedron(surface_energies=self.surface_energies,
                         primitive_structure=bulk('Ti', crystalstructure='hcp'),
-                        twin_energy=1.0)
+                        twin_energy=self.twin_energy)
         self.assertIn('cubic symmetry', str(cm.exception))
+
+        # Test that it fails when equivalent facets are specified
+        with self.assertRaises(ValueError) as cm:
+            Icosahedron(surface_energies={(1, 1, 1): 1, (-1, 1, 1): 1.2},
+                        twin_energy=self.twin_energy)
+        self.assertIn('(-1, 1, 1) are equivalent to (1, 1, 1) by symmetry', str(cm.exception))
+
+        # Should still work if they have the same energy
+        particle = Icosahedron(surface_energies={(1, 1, 1): 1, (-1, 1, 1): 1},
+                               twin_energy=self.twin_energy)
+        self.assertIsInstance(particle, Icosahedron)
+        self.assertIsInstance(particle, BaseParticle)
+        self.assertEqual(len(particle.forms), 2)
+        particle.view()
 
     def test_atoms(self):
         """Tests atoms property"""
@@ -154,3 +168,7 @@ class TestFacetedIcosahedron(unittest.TestCase):
     def test_number_of_corners(self):
         """Tests number of corners property"""
         self.assertEqual(self.particle.number_of_corners, 252)
+
+
+if __name__ == '__main__':
+    unittest.main()

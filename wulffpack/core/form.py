@@ -91,8 +91,9 @@ def setup_forms(surface_energies: Dict,
                 cell: np.ndarray,
                 symmetries_restricted: List[np.ndarray],
                 symmetries_full: List[np.ndarray],
-                twin_boundary: Union[List, tuple]=None,
-                interface: Union[List, tuple]=None) -> Dict:
+                twin_boundary: Union[List, tuple] = None,
+                interface: Union[List, tuple] = None,
+                tol: float = 1e-6) -> Dict:
     """
     Create an adapted dictionary of surface energies based on
     the symmetries specified.
@@ -124,10 +125,12 @@ def setup_forms(surface_energies: Dict,
     symmetry_full
         the matrices for the symmetry elements in the case of full symmetry
         (for example the 48 symmetry elements of the m-3m point group)
-    twin_boundary: tuple
+    twin_boundary
         Miller index for a twin boundary if there is one
-    interface: tuple of three elements
+    interface
         Miller index for an interface(to a substrate for example)
+    tol
+        Numerical tolerance when checking if energies are identical
 
     Returns
     -------
@@ -138,6 +141,8 @@ def setup_forms(surface_energies: Dict,
     """
     reciprocal_cell = np.linalg.inv(cell).T
     forms = []
+    scaled_normals = []  # To be able to identify over-specified facets
+    ordered_facets = []  # --"--
     if min(surface_energies.values()) < 0:
         raise ValueError('Please use only positive '
                          'surface/twin/interface energies')
@@ -165,25 +170,50 @@ def setup_forms(surface_energies: Dict,
                 miller_indices = form
             normal = np.dot(reciprocal_cell, miller_indices)  # Cartesian coords
             normal_scaled = np.linalg.solve(cell, normal)  # scaled coords
+
+            # Check that this facet is not symmetrically equivalent to another
+            scaled_normals.append(normal_scaled)
+            ordered_facets.append((form, energy))
             for R_r in symmetries_full:
                 transformed_normal_scaled = np.dot(R_r, normal_scaled)
 
-                for R_f in symmetries_restricted:
-                    if is_array_in_arrays(np.dot(R_f, transformed_normal_scaled),
-                                          inequivalent_normals_scaled):
+                previous_index = where_is_array_in_arrays(transformed_normal_scaled,
+                                                          scaled_normals[:-1])
+                if previous_index != -1:
+                    # Then this facet is redundant.
+                    # If it has the same energy, we just skip it,
+                    # otherwise we need to throw an exception.
+                    if abs(energy - ordered_facets[previous_index][1]) > tol:
+                        raise ValueError(
+                            'The Miller indices {} '.format(form) +
+                            'are equivalent to {} '.format(ordered_facets[previous_index][0]) +
+                            'by symmetry. If your system is such that they should be ' +
+                            'inequivalent, please specify a primitive_structure with ' +
+                            'the appropriate point group symmetry.')
+                    else:
                         break
-                else:
-                    transformed_normal = np.dot(cell, transformed_normal_scaled)
-                    miller = np.linalg.solve(reciprocal_cell, transformed_normal)
-                    rounded_miller = np.round(miller)
-                    assert np.allclose(miller, rounded_miller)
-                    rounded_miller = tuple(int(i) for i in rounded_miller)
-                    forms.append(Form(miller_indices=rounded_miller,
-                                      energy=energy,
-                                      cell=cell,
-                                      symmetries=symmetries_restricted,
-                                      parent_miller_indices=form))
-                    inequivalent_normals_scaled.append(transformed_normal_scaled)
+            else:
+                # Then this facet is not symmetrically equivalent to another.
+                # Now we need to look at all symmetrically equivalent versions
+                # and check whether broken symmetry makes them inequivalent.
+                for R_r in symmetries_full:
+                    transformed_normal_scaled = np.dot(R_r, normal_scaled)
+                    for R_f in symmetries_restricted:
+                        if is_array_in_arrays(np.dot(R_f, transformed_normal_scaled),
+                                              inequivalent_normals_scaled):
+                            break
+                    else:
+                        transformed_normal = np.dot(cell, transformed_normal_scaled)
+                        miller = np.linalg.solve(reciprocal_cell, transformed_normal)
+                        rounded_miller = np.round(miller)
+                        assert np.allclose(miller, rounded_miller)
+                        rounded_miller = tuple(int(i) for i in rounded_miller)
+                        forms.append(Form(miller_indices=rounded_miller,
+                                          energy=energy,
+                                          cell=cell,
+                                          symmetries=symmetries_restricted,
+                                          parent_miller_indices=form))
+                        inequivalent_normals_scaled.append(transformed_normal_scaled)
     return forms
 
 

@@ -143,12 +143,41 @@ class TestForm(unittest.TestCase):
 
         # Test that it raises exception when using negative energies
         with self.assertRaises(ValueError) as cm:
-            forms = setup_forms({(1, 1, 1): 1.2, 'twin': -0.5},
-                                cell=cell,
-                                symmetries_restricted=symmetries_restricted,
-                                symmetries_full=symmetries_full,
-                                interface=interface)
+            setup_forms({(1, 1, 1): 1.2, 'twin': -0.5},
+                        cell=cell,
+                        symmetries_restricted=symmetries_restricted,
+                        symmetries_full=symmetries_full,
+                        interface=interface)
         self.assertIn('Please use only positive', str(cm.exception))
+
+        # Test that exception is raised when using
+        # symmetrically equivalent facets
+        surface_energies[(-1, 0, 0)] = 2.0
+        with self.assertRaises(ValueError) as cm:
+            setup_forms(surface_energies,
+                        cell=cell,
+                        symmetries_restricted=symmetries_restricted,
+                        symmetries_full=symmetries_full)
+        self.assertIn('(-1, 0, 0) are equivalent to (1, 0, 0) by symmetry', str(cm.exception))
+
+        # The same thing goes if restricted and full symmetries are the same
+        with self.assertRaises(ValueError) as cm:
+            setup_forms(surface_energies,
+                        cell=cell,
+                        symmetries_restricted=symmetries_full,
+                        symmetries_full=symmetries_full)
+        self.assertIn('(-1, 0, 0) are equivalent to (1, 0, 0) by symmetry', str(cm.exception))
+
+        # It should work if energies are the same
+        surface_energies[(-1, 0, 0)] = surface_energies[(1, 0, 0)]
+        forms = setup_forms(surface_energies,
+                            cell=cell,
+                            symmetries_restricted=symmetries_restricted,
+                            symmetries_full=symmetries_full)
+        self.assertEqual(len(forms), 4)
+        self.assertIsInstance(forms[0], Form)
+        for form in forms:
+            self.assertEqual(len(form.facets), 2)
 
     def test_edge_length(self):
         """Tests edge length property"""
@@ -159,3 +188,7 @@ class TestForm(unittest.TestCase):
                             np.linalg.norm(self.vertices[2] - self.vertices[0]) +
                             np.linalg.norm(self.vertices[2] - self.vertices[1]))
         self.assertEqual(self.form.edge_length, target_value)
+
+
+if __name__ == '__main__':
+    unittest.main()

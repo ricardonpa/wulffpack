@@ -52,6 +52,17 @@ class TestSingleCrystal(unittest.TestCase):
         self.assertIsInstance(particle, BaseParticle)
         self.assertEqual(len(particle.forms), 2)
 
+        # Test that it fails when equivalent facets are specified
+        with self.assertRaises(ValueError) as cm:
+            SingleCrystal(surface_energies={(1, 0, 0): 1, (-1, 0, 0): 2})
+        self.assertIn('(-1, 0, 0) are equivalent to (1, 0, 0) by symmetry', str(cm.exception))
+
+        # Should still work if they have the same energy
+        particle = SingleCrystal(surface_energies={(1, 0, 0): 1, (-1, 0, 0): 1})
+        self.assertIsInstance(particle, SingleCrystal)
+        self.assertIsInstance(particle, BaseParticle)
+        self.assertEqual(len(particle.forms), 1)
+
     def test_volume(self):
         """Tests the volume property"""
         target_volume = self.prim.get_volume() * self.natoms / len(self.prim)
@@ -164,3 +175,7 @@ class TestSingleCrystalHexagonal(unittest.TestCase):
         self.assertEqual(len(fractions), len(target_fractions))
         for key in target_fractions:
             self.assertAlmostEqual(fractions[key], target_fractions[key])
+
+
+if __name__ == '__main__':
+    unittest.main()

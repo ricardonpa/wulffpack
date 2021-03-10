@@ -1,3 +1,4 @@
+from typing import Tuple
 from ase import Atoms
 from .core import BaseParticle
 from .core.geometry import get_symmetries, get_standardized_structure
@@ -59,8 +60,26 @@ class SingleCrystal(BaseParticle):
                          tol=tol)
 
     @property
-    def atoms(self):
+    def atoms(self) -> Atoms:
         """
         Returns an ASE Atoms object
         """
         return self._get_atoms()
+
+    def get_shifted_atoms(self,
+                          center_shift: Tuple[float, float, float]=None) -> Atoms:
+        """
+        Returns an ASE Atoms object where the center has been shifted
+        from with respect to the standardized cells. This can, for
+        example, allow creation of atomistic representations in which
+        the center of the nanoparticle does not coincide with an atom.
+        Thereby the space of possible atomistic representations increases
+        and may make the returned number of atoms closer to the requested
+        number.
+
+        Parameters
+        ----------
+        center_shift
+            Shift of center in Cartesian coordinates.
+        """
+        return self._get_atoms(center_shift=center_shift)

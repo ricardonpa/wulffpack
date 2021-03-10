@@ -88,6 +88,16 @@ class TestSingleCrystal(unittest.TestCase):
         atoms = self.particle.atoms
         self.assertEqual(atoms.get_chemical_formula(), '{}201'.format(self.chemical_symbol))
 
+    def test_get_shifted_atoms(self):
+        """Test atoms with shifted center"""
+        self.particle.natoms = 6
+
+        atoms = self.particle.get_shifted_atoms(center_shift=(3.9 / 2, 3.9 / 2, 3.9 / 2))
+        self.assertEqual(len(atoms), 6)
+
+        atoms = self.particle.get_shifted_atoms()
+        self.assertEqual(len(atoms), 13)
+
     def test_get_continuous_color_scheme(self):
         """Tests that retrieval of a continuous color scheme works."""
         # Test default colors

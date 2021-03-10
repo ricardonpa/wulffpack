@@ -1,4 +1,4 @@
-from typing import Dict, List
+from typing import Dict, List, Tuple
 import numpy as np
 from ase import Atoms
 from .facet import Facet
@@ -348,6 +348,11 @@ class BaseParticle():
         ax.set_yticks([])
         ax.set_zticks([])
         ax.axis('off')
+        try:
+            ax.set_box_aspect((1, 1, 1))
+        except AttributeError:
+            # set_box_aspect only available in recent versions of matplotlib
+            pass
 
     def view(self, alpha: float=0.85, linewidth: float=0.3, colors: dict=None,
              legend: bool=True, save_as: str = None):
@@ -373,11 +378,6 @@ class BaseParticle():
         from mpl_toolkits.mplot3d import Axes3D  # NOQA
         fig = plt.figure(figsize=(6, 6))
         ax = fig.add_subplot(111, projection='3d')
-        try:
-            ax.set_box_aspect((1, 1, 1))
-        except AttributeError:
-            # set_box_aspect only available in recent versions of matplotlib
-            pass
         self.make_plot(ax, alpha=alpha, linewidth=linewidth, colors=colors)
         plt.subplots_adjust(left=0, bottom=0, right=1, top=1)
         if legend:
@@ -582,11 +582,16 @@ class BaseParticle():
         for atom in self.standardized_structure:
             atom.position = np.dot(rotation, atom.position)
 
-    def _get_atoms(self) -> Atoms:
+    def _get_atoms(self, center_shift: Tuple[float, float, float]=None) -> Atoms:
         """
         Returns an ASE Atoms object the atoms of which are all
         within the facets. In polycrystalline particles, only
         one grain will be returned.
+
+        Parameters
+        ----------
+        center_shift
+            Shift of center in Cartesian coordinates.
         """
         # Find max and min in x, y and z to bound the volume
         # where there may be atoms
@@ -612,6 +617,9 @@ class BaseParticle():
         repeat = [int(np.ceil(i)) - int(j) for i, j in zip(maxs, mins)]
         atoms = self.standardized_structure.repeat(repeat)
         atoms.translate(np.dot(self.standardized_structure.cell.T, mins))
+
+        if center_shift:
+            atoms.translate(center_shift)
 
         # Loop over all scaled coordinates and check whether
         # they are within all facets

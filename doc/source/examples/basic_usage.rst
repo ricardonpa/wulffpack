@@ -12,7 +12,7 @@ that the surface energies used in the examples are arbitrary.
 Modules to import
 -----------------
 
-To run the following examples, two :program:`WulffPack` classes are imported
+To run the following examples, three :program:`WulffPack` classes are imported
 (:class:`SingleCrystal <wulffpack.SingleCrystal>`, :class:`Decahedron
 <wulffpack.Decahedron>`, and :class:`Icosahedron <wulffpack.Icosahedron>`). In
 addition, two functions from `ASE <https://wiki.fysik.dtu.dk/ase>`_ will be

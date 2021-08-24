@@ -24,9 +24,9 @@ molecular dynamics or density functional theory.
     particle.view()
     write('atoms.xyz', particle)
 
-:program:`WulffPack` constructs the regular, single crystalline Wulff shape
+:program:`WulffPack` constructs the regular, single-crystalline Wulff shape
 as well as decahedra, icosahedra, and particles in contact with a flat
-interface (Winterbottom construction). Any crystal symmetry can be handled.
+surface (the Winterbottom construction). Any crystal symmetry can be handled.
 Resulting shapes are conveniently visualized with
 `Matplotlib <https://matplotlib.org/>`_.
 
@@ -52,7 +52,7 @@ Wulff constructions in a web application
 :program:`WulffPack` provides the backbone of 
 `a web application in SHARC
 <https://sharc.materialsmodeling.org/wulff_construction>`_,
-in which Wulff constructions for cubic crystals can be created very easily.
+in which Wulff constructions for cubic crystals can be created easily.
 
 
 .. toctree::

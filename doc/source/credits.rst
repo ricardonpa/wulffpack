@@ -5,7 +5,7 @@ Credits
 *******
 
 **WulffPack** has been developed at Chalmers University of Technology in
-Gothenburg (Sweden) in the `Materials and Surface Theory division
+Gothenburg (Sweden) in the `Condensed Matter and Materials Theory division
 <http://www.materialsmodeling.org>`_ at the Department of Physics.
 
 When using :program:`WulffPack` in your research please cite:

@@ -47,7 +47,7 @@ sensible primarily for crystals with cubic symmetry.
 Make subplots
 -------------
 
-For more control over the matplotlib figure, one can also get axis objets
+For more control over the matplotlib figure, one can also get axis objects
 directly. In the following snippet, a truncated octahedron, decahedron and
 icosahedron are created and put as subplots in the same figure.
 

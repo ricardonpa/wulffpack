@@ -117,12 +117,14 @@ pypi:
   environment:
       name: pypi-upload
   script:
-    - export
+    # install twine
+    - apt update && apt install -y twine
     # check out the latest tag (redundant if job is limited to tags; still a sensible precaution)
     - tag=$(git tag | tail -1)
     - echo "tag= $tag"
     - git checkout $tag
     # create source distribution and push to PyPI
     - python3 setup.py sdist
+    - python3 setup.py bdist_wheel --universal
     - ls -l dist/
     - python3 -m twine upload dist/*

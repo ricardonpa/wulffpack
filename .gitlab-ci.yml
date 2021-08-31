@@ -118,7 +118,7 @@ pypi:
       name: pypi-upload
   script:
     # install twine
-    - apt update && apt install -y twine
+    - python3 -m pip install twine
     # check out the latest tag (redundant if job is limited to tags; still a sensible precaution)
     - tag=$(git tag | tail -1)
     - echo "tag= $tag"

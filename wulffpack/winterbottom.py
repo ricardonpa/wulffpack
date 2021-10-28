@@ -35,6 +35,8 @@ class Winterbottom(BaseParticle):
         defines the volume of the particle. If an atomic structure
         is requested, the number of atoms will as closely as possible
         match this value.
+    symprec
+        Numerical tolerance for symmetry analysis, forwarded to spglib.
     tol
         Numerical tolerance parameter.
 
@@ -63,9 +65,10 @@ class Winterbottom(BaseParticle):
                  interface_energy: float,
                  primitive_structure: Atoms = None,
                  natoms: int = 1000,
+                 symprec: float = 1e-5,
                  tol: float = 1e-5):
-        standardized_structure = get_standardized_structure(primitive_structure)
-        full_symmetries = get_symmetries(standardized_structure)
+        standardized_structure = get_standardized_structure(primitive_structure, symprec=symprec)
+        full_symmetries = get_symmetries(standardized_structure, symprec=symprec)
         broken_symmetries = break_symmetry(full_symmetries,
                                            [interface_direction])
 

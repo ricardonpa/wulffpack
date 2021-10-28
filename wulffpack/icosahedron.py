@@ -1,7 +1,6 @@
 from typing import Dict, Tuple, List
 import numpy as np
 from ase import Atoms
-from ase.build import bulk
 from .core import BaseParticle
 from .core.form import setup_forms
 from .core.geometry import (get_standardized_structure,
@@ -34,6 +33,8 @@ class Icosahedron(BaseParticle):
         defines the volume of the particle. If an atomic structure
         is requested, the number of atoms will as closely as possible
         match this value.
+    symprec
+        Numerical tolerance for symmetry analysis, forwarded to spglib.
     tol
         Numerical tolerance parameter.
 
@@ -59,9 +60,10 @@ class Icosahedron(BaseParticle):
                  twin_energy: float,
                  primitive_structure: Atoms = None,
                  natoms: int = 1000,
+                 symprec: float = 1e-5,
                  tol: float = 1e-5):
-        standardized_structure = get_standardized_structure(primitive_structure)
-        symmetries = get_symmetries(standardized_structure)
+        standardized_structure = get_standardized_structure(primitive_structure, symprec=symprec)
+        symmetries = get_symmetries(standardized_structure, symprec=symprec)
         if len(symmetries) < 48:
             raise ValueError('An icosahedron can only be created with a '
                              'primitive structure that has cubic symmetry')

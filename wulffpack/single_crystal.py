@@ -25,6 +25,8 @@ class SingleCrystal(BaseParticle):
         defines the volume of the particle. If an atomic structure
         is requested, the number of atoms will as closely as possible
         match this value.
+    symprec
+        Numerical tolerance for symmetry analysis, forwarded to spglib.
     tol
         Numerical tolerance parameter.
 
@@ -47,9 +49,10 @@ class SingleCrystal(BaseParticle):
     def __init__(self, surface_energies: dict,
                  primitive_structure: Atoms = None,
                  natoms: int = 1000,
+                 symprec: float = 1e-5,
                  tol: float = 1e-5):
-        standardized_structure = get_standardized_structure(primitive_structure)
-        symmetries = get_symmetries(standardized_structure)
+        standardized_structure = get_standardized_structure(primitive_structure, symprec=symprec)
+        symmetries = get_symmetries(standardized_structure, symprec=symprec)
         forms = setup_forms(surface_energies,
                             standardized_structure.cell.T,
                             symmetries,

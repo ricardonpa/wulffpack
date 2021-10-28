@@ -54,7 +54,7 @@ def get_rotation_matrix(theta, u):
     return R
 
 
-def get_standardized_structure(structure: Atoms = None) -> Atoms:
+def get_standardized_structure(structure: Atoms = None, symprec: float = 1e-5) -> Atoms:
     """
     Returns a standardized structure based on a primitive one,
     using the spglib routine `standardize_cell`.
@@ -64,11 +64,13 @@ def get_standardized_structure(structure: Atoms = None) -> Atoms:
     structure
         Structure that should be standardized. If None,
         FCC Au with lattice parameter 4.0 is returned.
+    symprec
+        Numerical tolerance for symmetry analysis, forwarded to spglib.
     """
     if structure is None:
         structure = bulk('Au', crystalstructure='fcc', a=4.0)
 
-    cell, scaled_positions, atomic_numbers = standardize_cell(structure)
+    cell, scaled_positions, atomic_numbers = standardize_cell(structure, symprec=symprec)
     return Atoms(atomic_numbers,
                  scaled_positions=scaled_positions,
                  cell=cell,
@@ -116,7 +118,7 @@ def break_symmetry(full_symmetry: List[np.ndarray],
     return broken_symmetry
 
 
-def get_symmetries(structure: Atoms) -> (Atoms, List[np.ndarray]):
+def get_symmetries(structure: Atoms, symprec: float = 1e-5) -> (Atoms, List[np.ndarray]):
     """
     Get symmetry operations of the point group.
 
@@ -125,13 +127,15 @@ def get_symmetries(structure: Atoms) -> (Atoms, List[np.ndarray]):
     structure
         The structure for which the symmetry operations
         is to be extracted
+    symprec
+        Numerical tolerance for symmetry analysis, forwarded to spglib.
 
     Returns
     -------
     list of NumPy arrays
         The symmetry operations of the point group in matrix format.
     """
-    symmetry_data = get_symmetry_dataset(structure)
+    symmetry_data = get_symmetry_dataset(structure, symprec=symprec)
     rotations = []
     for R in symmetry_data['rotations']:
         if not is_array_in_arrays(R, rotations):

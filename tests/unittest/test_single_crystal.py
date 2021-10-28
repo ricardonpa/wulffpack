@@ -140,8 +140,8 @@ class TestSingleCrystalHexagonal(unittest.TestCase):
                 [-2.35707981, 4.08258319, 0.],
                 [0., 0., 2.91354349]]
         scaled_positions = [[0, 0, 0],
-                            [1/3, 2/3, 1/2],
-                            [2/3, 1/3, 1/2]]
+                            [1 / 3, 2 / 3, 1 / 2],
+                            [2 / 3, 1 / 3, 1 / 2]]
         self.prim = Atoms('Ti3',
                           cell=cell,
                           scaled_positions=scaled_positions)
@@ -185,6 +185,46 @@ class TestSingleCrystalHexagonal(unittest.TestCase):
         self.assertEqual(len(fractions), len(target_fractions))
         for key in target_fractions:
             self.assertAlmostEqual(fractions[key], target_fractions[key])
+
+
+class TestSingleCrystalLowPrecision(unittest.TestCase):
+    """
+    Test of SingleCrystal when the number of significant digits
+    in the input structure is low.
+    """
+
+    def __init__(self, *args, **kwargs):
+        super(TestSingleCrystalLowPrecision, self).__init__(*args, **kwargs)
+        self.prim = Atoms('HHe',
+                          positions=[[0.749435] * 3, [2.25057] * 3],
+                          cell=[3.0022612858] * 3,
+                          pbc=[True] * 3)
+        self.surface_energies = {(1, 0, 0): 1.0,
+                                 (1, 1, 0): 1.0,
+                                 (3, 3, 1): 0.5}
+
+    def shortDescription(self):
+        """Silences unittest from printing the docstrings in test cases."""
+        return None
+
+    def test_init_with_too_tight_symmetry(self):
+        """
+        Tests that initialization fails with standard symmetry tolerance
+        TODO: improve error message in cases like this
+        """
+        with self.assertRaises(ValueError):
+            SingleCrystal(primitive_structure=self.prim,
+                          surface_energies=self.surface_energies)
+
+    def test_init_with_loose_symmetry_tolerance(self):
+        """
+        Tests that initialization works when the symmetry tolerance
+        is not as tight.
+        """
+        particle = SingleCrystal(primitive_structure=self.prim,
+                                 surface_energies=self.surface_energies,
+                                 symprec=1e-3)
+        self.assertEqual(len(particle.standardized_structure), 2)
 
 
 if __name__ == '__main__':

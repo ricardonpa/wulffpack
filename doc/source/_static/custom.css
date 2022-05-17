@@ -39,15 +39,10 @@
     background: #eef9ec !important;
 }
 
-.rst-content dl:not(.docutils) dt { /* class definitions */
+html.writer-html5 .rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.glossary):not(.simple)>dt {
+    /* Class definitions */
+    border-top: solid 3px #0053b5
+    border-left: none;
     background: #e3f4fa;
     color: black;
-    border-top: solid 3px #0053b5;
-}
-
-.rst-content dl:not(.docutils) dl dt{ /* functions */
-    background: #e3f4fa;
-    color: black;
-    border-left:solid 3px #0053b5;
-    border-top: none;
 }

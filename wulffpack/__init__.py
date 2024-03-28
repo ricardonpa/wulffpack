@@ -6,7 +6,7 @@ from .winterbottom import Winterbottom
 __project__ = 'WulffPack'
 __description__ = 'A package for making Wulff constructions'
 __authors__ = ['J. Magnus Rahm', 'Paul Erhart']
-__copyright__ = '2021'
+__copyright__ = '2024'
 __email__ = 'wulffpack@materialsmodeling.org'
 __license__ = 'Mozilla Public License 2.0 (MPL 2.0)'
 __maintainer__ = 'The WulffPack developers team'

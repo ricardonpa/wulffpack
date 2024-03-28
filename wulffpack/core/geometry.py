@@ -70,7 +70,12 @@ def get_standardized_structure(structure: Atoms = None, symprec: float = 1e-5) -
     if structure is None:
         structure = bulk('Au', crystalstructure='fcc', a=4.0)
 
-    cell, scaled_positions, atomic_numbers = standardize_cell(structure, symprec=symprec)
+    spg_structure = (
+        structure.get_cell(),
+        structure.get_scaled_positions(),
+        structure.get_atomic_numbers(),
+    )
+    cell, scaled_positions, atomic_numbers = standardize_cell(spg_structure, symprec=symprec)
     return Atoms(atomic_numbers,
                  scaled_positions=scaled_positions,
                  cell=cell,
@@ -135,7 +140,13 @@ def get_symmetries(structure: Atoms, symprec: float = 1e-5) -> (Atoms, List[np.n
     list of NumPy arrays
         The symmetry operations of the point group in matrix format.
     """
-    symmetry_data = get_symmetry_dataset(structure, symprec=symprec)
+
+    spg_structure = (
+        structure.get_cell(),
+        structure.get_scaled_positions(),
+        structure.get_atomic_numbers(),
+    )
+    symmetry_data = get_symmetry_dataset(spg_structure, symprec=symprec)
     rotations = []
     for R in symmetry_data['rotations']:
         if not is_array_in_arrays(R, rotations):

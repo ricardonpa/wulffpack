@@ -26,11 +26,14 @@ class Facet(object):
         Numerical tolerance
     """
 
-    def __init__(self, normal: Union[List[float], Tuple[float]],
-                 energy: float,
-                 symmetry: np.ndarray,
-                 original_grain: bool=True,
-                 tol: float=1e-5):
+    def __init__(
+            self,
+            normal: Union[List[float], Tuple[float]],
+            energy: float,
+            symmetry: np.ndarray,
+            original_grain: bool = True,
+            tol: float = 1e-5
+    ):
         self.normal = np.array(normal) / np.linalg.norm(normal)
         self.original_normal = self.normal.copy()
         self.energy = energy
@@ -200,7 +203,7 @@ class Facet(object):
         """Returns the total surface energy of the facet."""
         return self.area * self.energy
 
-    def get_volume(self, origin: Union[List, tuple]=None) -> float:
+    def get_volume(self, origin: Union[List, tuple] = None) -> float:
         """
         Calculate the volume formed by the pyramid having the face as
         its base and the specified origin as its tip.

@@ -30,7 +30,7 @@ class ScriptTestCase(unittest.TestCase):
         return self.id
 
     def __repr__(self):
-        return "ScriptTestCase(filename='%s')" % self.filename
+        return f'ScriptTestCase(filename="{self.filename}")'
 
 
 def find_potential_doctest_files(suite, script_dir):
@@ -43,7 +43,7 @@ def find_potential_doctest_files(suite, script_dir):
     suite.addTests(doctest.DocFileSuite(*tests, module_relative=False))
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
 
     # Find testing dirs
     main_dir = os.path.dirname(__file__)
@@ -51,12 +51,12 @@ if __name__ == "__main__":
     module_dir = os.path.join(main_dir, '../wulffpack')
 
     # Collect tests
-    suite = unittest.TestLoader().discover(unittest_dir, pattern="*.py")
+    suite = unittest.TestLoader().discover(unittest_dir, pattern='*.py')
     find_potential_doctest_files(suite, module_dir)
 
     # Run tests
     ttr = unittest.TextTestRunner(stream=sys.stdout, verbosity=2)
     results = ttr.run(suite)
 
-    assert len(results.failures) == 0, "At least one test failed"
-    assert len(results.errors) == 0, "At least one test failed"
+    assert len(results.failures) == 0, 'At least one test failed'
+    assert len(results.errors) == 0, 'At least one test failed'

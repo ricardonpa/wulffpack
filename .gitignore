@@ -8,12 +8,14 @@ __pycache__/
 dist
 
 # typical local/temporary files and directories
+local_installation*
 local
 html/
 latex/
 xml/
 tmp/
 NOTES*
+report.xml
 
 .mypy_cache/
 .vscode

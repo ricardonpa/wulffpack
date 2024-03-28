@@ -200,7 +200,7 @@ class BaseParticle():
             colors[form.parent_miller_indices] = color
         return colors
 
-    def make_plot(self, ax, alpha: float=0.85, linewidth: float=0.3, colors=None):
+    def make_plot(self, ax, alpha: float = 0.85, linewidth: float = 0.3, colors: dict = None):
         """
         Plot a particle in an axis object. This function can be used to
         make customized plots of particles.
@@ -354,8 +354,8 @@ class BaseParticle():
             # set_box_aspect only available in recent versions of matplotlib
             pass
 
-    def view(self, alpha: float=0.85, linewidth: float=0.3, colors: dict=None,
-             legend: bool=True, save_as: str = None):
+    def view(self, alpha: float = 0.85, linewidth: float = 0.3, colors: dict = None,
+             legend: bool = True, save_as: str = None):
         """
         Use matplotlib to view a rendition of the particle.
 
@@ -424,7 +424,7 @@ class BaseParticle():
                         vertex_counter += len(facet.vertices)
                         f.write('f ' + ' '.join(s) + '\n')
 
-    def _yield_facets(self, only_original_grains=False) -> Facet:
+    def _yield_facets(self, only_original_grains: bool = False) -> Facet:
         """Generate all facets that are included in the facets dictionary."""
         for form in self.forms:
             for facet in form.facets:
@@ -582,7 +582,7 @@ class BaseParticle():
         for atom in self.standardized_structure:
             atom.position = np.dot(rotation, atom.position)
 
-    def _get_atoms(self, center_shift: Tuple[float, float, float]=None) -> Atoms:
+    def _get_atoms(self, center_shift: Tuple[float, float, float] = None) -> Atoms:
         """
         Returns an ASE Atoms object the atoms of which are all
         within the facets. In polycrystalline particles, only

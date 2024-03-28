@@ -18,7 +18,7 @@ To run the following examples, three :program:`WulffPack` classes are imported
 addition, two functions from `ASE <https://wiki.fysik.dtu.dk/ase>`_ will be
 used, :func:`ase.build.bulk` and :func:`ase.io.write`.
 
-.. literalinclude:: ../../../examples/basic_usage.py
+.. literalinclude:: ../../examples/basic_usage.py
    :end-before: # Show a regular
 
 Regular Wulff construction
@@ -36,7 +36,7 @@ however, that ASE, which is used to define the primitive structure in
 :program:`WulffPack`, uses Ångström, meaning that eV/Å^2 is recommended to
 obtain a sensible total surface energy from the Wulff construction.
 
-.. literalinclude:: ../../../examples/basic_usage.py
+.. literalinclude:: ../../examples/basic_usage.py
    :start-after: # Show a regular
    :end-before: # Wulff construction for hcp
 
@@ -55,7 +55,7 @@ form of an `ASE Atoms <https://wiki.fysik.dtu.dk/ase/ase/atoms.html>`_ object.
 In the below example, a Wulff construction based on an hexagonal close-packed
 (HCP) crystal is created. Bravais-Miller indices are used to denote facets.
 
-.. literalinclude:: ../../../examples/basic_usage.py
+.. literalinclude:: ../../examples/basic_usage.py
    :start-after: # Wulff construction for hcp
    :end-before: # Change number of atoms
 
@@ -83,7 +83,7 @@ In the below example, a Wulff construction based on an hexagonal close-packed
 If a larger atoms object with the same shape is wanted, the quickest solution
 is to simply set the ``natoms`` attribute of the same particle.
 
-.. literalinclude:: ../../../examples/basic_usage.py
+.. literalinclude:: ../../examples/basic_usage.py
    :start-after: # Change number of atoms
    :end-before: # Wulff construction for decahedron
 
@@ -99,13 +99,13 @@ crystal is required, and FCC is probably the only crystal structure that makes
 physical sense. For this construction, it is also mandatory to specify a twin
 boundary energy.
 
-.. literalinclude:: ../../../examples/basic_usage.py
+.. literalinclude:: ../../examples/basic_usage.py
    :start-after: # Wulff construction for decahedron
    :end-before: # Wulff construction for icosahedron
 
 The interface to construct an icosahedral particle is identical.
 
-.. literalinclude:: ../../../examples/basic_usage.py
+.. literalinclude:: ../../examples/basic_usage.py
    :start-after: # Wulff construction for icosahedron
 
 Source code
@@ -118,7 +118,7 @@ Source code
        The complete source code is available in
        ``examples/basic_usage.py``
 
-    .. literalinclude:: ../../../examples/basic_usage.py
+    .. literalinclude:: ../../examples/basic_usage.py
 
 
 

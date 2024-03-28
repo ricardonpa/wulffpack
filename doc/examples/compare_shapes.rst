@@ -21,12 +21,12 @@ facets, but :program:`WulffPack` can handle an arbitrary number of facets
 quantitative analyses of the particles, it is recommended to use electronvolts
 as unit for energy and Ångström as unit for distance.
 
-.. literalinclude:: ../../../examples/compare_shapes.py
+.. literalinclude:: ../../examples/compare_shapes.py
    :end-before: # Create one particle per type
 
 We then create three particles, one of every kind.
 
-.. literalinclude:: ../../../examples/compare_shapes.py
+.. literalinclude:: ../../examples/compare_shapes.py
    :start-after: # Create one particle per type
    :end-before: # Compare volumes
 
@@ -39,7 +39,7 @@ from the specified number of atoms and the primitive structure together. It
 does not take into account that the specified number of atoms may be
 inadequate to create the specified shape.
 
-.. literalinclude:: ../../../examples/compare_shapes.py
+.. literalinclude:: ../../examples/compare_shapes.py
    :start-after: # Compare volumes
    :end-before: # Compare areas
 
@@ -58,7 +58,7 @@ Area
 We may now turn to something more interesting: the surface area. The syntax is
 the same as for the volume:
 
-.. literalinclude:: ../../../examples/compare_shapes.py
+.. literalinclude:: ../../examples/compare_shapes.py
    :start-after: # Compare areas
    :end-before: # Compare fractions
 
@@ -78,7 +78,7 @@ Fraction of a specified facet
 It can also be of interest to compare how large fraction of the area that is,
 say, {100}:
 
-.. literalinclude:: ../../../examples/compare_shapes.py
+.. literalinclude:: ../../examples/compare_shapes.py
    :start-after: # Compare fractions
    :end-before: # Compare total surface energies
 
@@ -101,7 +101,7 @@ We may compare the total surface energy of the three particles, this
 time including the energy of the twin boundaries in the decahedral and
 icosahedral particles:
 
-.. literalinclude:: ../../../examples/compare_shapes.py
+.. literalinclude:: ../../examples/compare_shapes.py
    :start-after: # Compare total surface energies
    :end-before: # Compare average surface energies
 
@@ -131,7 +131,7 @@ weighted with the area fractions of each facet :math:`f`,
 where :math:`A_f` is the area of facet :math:`f` and :math:`A_\text{tot}` is
 the total area of the particle.
 
-.. literalinclude:: ../../../examples/compare_shapes.py
+.. literalinclude:: ../../examples/compare_shapes.py
    :start-after: # Compare average surface energies
    :end-before: # Compare strain energies
 
@@ -154,7 +154,7 @@ only if they are strained. This strain energy can be estimated based on
 continuum mechanics if we know the shear modulus and Poisson's ratio of the
 material [HowMar84]_.
 
-.. literalinclude:: ../../../examples/compare_shapes.py
+.. literalinclude:: ../../examples/compare_shapes.py
    :start-after: # Compare strain energies
    :end-before: # Compare edge length and number of corners
 
@@ -177,7 +177,7 @@ particles have, as well as the total length of their edges. Note that these
 only includes corners and edges on the surface of the particle, not the 1D or
 2D defects inside decahedra and icosahedra.
 
-.. literalinclude:: ../../../examples/compare_shapes.py
+.. literalinclude:: ../../examples/compare_shapes.py
    :start-after: # Compare edge length and number of corners
 
 ::
@@ -204,7 +204,7 @@ Source code
        The complete source code is available in
        ``examples/compare_shapes.py``
 
-    .. literalinclude:: ../../../examples/compare_shapes.py
+    .. literalinclude:: ../../examples/compare_shapes.py
 
 
 

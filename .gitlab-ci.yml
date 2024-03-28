@@ -59,6 +59,27 @@ code_quality:
   artifacts:
     paths: [gl-code-quality-report.json]
 
+test_documentation:
+  stage: test
+  tags:
+    - linux
+  needs:
+    - build
+  except:
+    - master
+  artifacts:
+    expire_in: 1 days
+    paths:
+      - public
+  script:
+    - INSTDIR=$PWD/opt/lib/python
+    - export PYTHONPATH=$INSTDIR:$PYTHONPATH
+    - python3 -m pip install cloud_sptheme
+    - python3 -m pip install sphinx_autodoc_typehints
+    - python3 -m pip install sphinx-sitemap
+    - python3 -m pip install sphinx_rtd_theme
+    - sphinx-build -W doc/ public/
+    - ls -l public/
 
 #------------------- pages stage -------------------
 
@@ -84,7 +105,7 @@ pages:
     - tag=$(git tag | tail -1)
     - echo "tag= $tag"
     - git checkout $tag
-    - sphinx-build doc/source/ public/
+    - sphinx-build doc/ public/
 
     # make tests and examples downloadable
     - apt-get update
@@ -97,9 +118,9 @@ pages:
     - tag=$(git describe | tail -1)
     - echo "tag= $tag"
     # build user guide
-    - sed -i "s/version = ''/version = '$tag'/" doc/source/conf.py
-    - grep version doc/source/conf.py
-    - sphinx-build doc/source/ public/dev/
+    - sed -i "s/version = ''/version = '$tag'/" doc/conf.py
+    - grep version doc/conf.py
+    - sphinx-build doc/ public/dev/
 
     # make tests and examples downloadable
     - find examples/ -print | zip public/dev/examples.zip -@

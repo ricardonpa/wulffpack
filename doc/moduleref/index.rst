@@ -12,5 +12,3 @@ User interface
    icosahedron
    winterbottom
    core
-
-

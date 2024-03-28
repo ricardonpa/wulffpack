@@ -3,9 +3,6 @@ Core components
 
 .. module:: wulffpack.core
 
-.. index::
-   single: Class reference; base_particle
-
 Base particle
 -------------
 
@@ -14,9 +11,6 @@ Base particle
     :undoc-members:
     :inherited-members:
 
-.. index::
-   single: Class reference; form
-
 Form
 ----
 
@@ -24,9 +18,6 @@ Form
     :members:
     :undoc-members:
     :inherited-members:
-
-.. index::
-   single: Class reference; facet
 
 Facet
 -----

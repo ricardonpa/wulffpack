@@ -16,6 +16,7 @@ xml/
 tmp/
 NOTES*
 report.xml
+public
 
 .mypy_cache/
 .vscode

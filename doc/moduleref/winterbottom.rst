@@ -1,12 +1,7 @@
 Winterbottom construction
 =========================
 
-.. module:: wulffpack
-
-.. index::
-   single: Class reference; Winterbottom
-
-.. autoclass:: Winterbottom
+.. autoclass:: wulffpack.Winterbottom
     :members:
     :undoc-members:
     :inherited-members:

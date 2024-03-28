@@ -19,7 +19,7 @@ facets, transparency and thickness of the lines between the facets via optional
 keywords. The keyword ``save_as`` specifies the filename to save the figure as.
 If none is specified, the particle is shown with the matplotlib GUI.
 
-.. literalinclude:: ../../../examples/graphics.py
+.. literalinclude:: ../../examples/graphics.py
    :start-after: # Define energies
    :end-before: # Use continuous
 
@@ -35,7 +35,7 @@ such that surfaces that are similar have similar colors.
 such color schemes automatically. Note that these color schemes are
 sensible primarily for crystals with cubic symmetry.
 
-.. literalinclude:: ../../../examples/graphics.py
+.. literalinclude:: ../../examples/graphics.py
    :start-after: # Use continuous
    :end-before: # Make figure with subplots
 
@@ -57,7 +57,7 @@ wide as tall, and the distance from edge of the window to plot as well as
 between plots is set to zero using `subplots_adjust()`. This ensures that the
 plots are not squeezed in any direction.
 
-.. literalinclude:: ../../../examples/graphics.py
+.. literalinclude:: ../../examples/graphics.py
    :start-after: # Make figure with subplots
    :end-before: # Use ase.visualize.view
 
@@ -71,7 +71,7 @@ The possibility to extract an `ASE Atoms
 <https://wiki.fysik.dtu.dk/ase/ase/atoms.html>`_ object opens an arsenal of
 visualization opportunities. The arguably simplest one is ASE's GUI.
 
-.. literalinclude:: ../../../examples/graphics.py
+.. literalinclude:: ../../examples/graphics.py
    :start-after: # Use ase.visualize.view
    :end-before: # Write atoms to file
 
@@ -85,7 +85,7 @@ be `written to file
 <https://wiki.fysik.dtu.dk/ase/ase/io/io.html#ase.io.write>`_, virtually any
 software that visualizes atomistic structures can be utilized.
 
-.. literalinclude:: ../../../examples/graphics.py
+.. literalinclude:: ../../examples/graphics.py
    :start-after: # Write atoms to file
    :end-before: # Write wavefront obj file
 
@@ -102,7 +102,7 @@ The :func:`write <wulffpack.core.BaseParticle.write>` can write particles to
 Such files are useful in many 3D software, such as `Blender
 <https://docs.blender.org/manual/en/2.80/addons/io_scene_obj.html>`_.
 
-.. literalinclude:: ../../../examples/graphics.py
+.. literalinclude:: ../../examples/graphics.py
    :start-after: # Write wavefront obj file
 
 .. figure:: ../_static/winterbottom_blender.jpg
@@ -121,4 +121,4 @@ Source code
        The complete source code is available in
        ``examples/graphics.py``
 
-    .. literalinclude:: ../../../examples/graphics.py
+    .. literalinclude:: ../../examples/graphics.py

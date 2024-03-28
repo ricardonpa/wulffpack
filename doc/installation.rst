@@ -47,7 +47,7 @@ Requirements
 :program:`WulffPack` requires Python3 and depends on the following libraries
 
 * `ASE <https://wiki.fysik.dtu.dk/ase>`_ (structure handling)
-* `Spglib <https://atztogo.github.io/spglib/>`_ (crystal symmetries)
+* `Spglib <https://spglib.readthedocs.io/>`_ (crystal symmetries)
 * `NumPy <http://www.numpy.org/>`_ (numerical linear algebra)
 * `SciPy <http://www.scipy.org/>`_ (convex hull construction)
 * `Matplotlib <https://matplotlib.org//>`_ (plotting)

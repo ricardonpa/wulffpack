@@ -69,8 +69,10 @@ class SingleCrystal(BaseParticle):
         """
         return self._get_atoms()
 
-    def get_shifted_atoms(self,
-                          center_shift: Tuple[float, float, float]=None) -> Atoms:
+    def get_shifted_atoms(
+            self,
+            center_shift: Tuple[float, float, float] = None,
+    ) -> Atoms:
         """
         Returns an ASE Atoms object where the center has been shifted
         from with respect to the standardized cells. This can, for

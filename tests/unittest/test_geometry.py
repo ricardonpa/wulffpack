@@ -4,7 +4,6 @@ import unittest
 
 import numpy as np
 from ase.build import bulk
-from ase import Atoms
 from wulffpack.core.geometry import (get_tetrahedral_volume,
                                      get_angle,
                                      get_rotation_matrix,

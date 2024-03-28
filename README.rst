@@ -19,7 +19,7 @@ further modeling with, e.g., molecular dynamics or density functional theory.
     write('atoms.xyz', particle.atoms)
 
 With the help of `ASE <https://wiki.fysik.dtu.dk/ase>`_ and 
-`Spglib <https://atztogo.github.io/spglib/>`_, **WulffPack** handles any
+`Spglib <https://spglib.readthedocs.io/>`_, **WulffPack** handles any
 crystalline symmetry. **WulffPack** also provides the backbone of 
 `a web application in SHARC
 <https://sharc.materialsmodeling.org/wulff_construction>`_,
@@ -41,7 +41,7 @@ or alternatively::
 libraries including
 
 * `ASE <https://wiki.fysik.dtu.dk/ase>`_,
-* `Spglib <https://atztogo.github.io/spglib/>`_,
+* `Spglib <https://spglib.readthedocs.io/>`_,
 * `NumPy <https://www.numpy.org/>`_,
 * `SciPy <https://docs.scipy.org>`_, and
 * `Matplotlib <https://matplotlib.org/>`_.

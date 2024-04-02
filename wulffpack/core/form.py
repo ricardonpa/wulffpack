@@ -185,11 +185,12 @@ def setup_forms(surface_energies: Dict,
                     # otherwise we need to throw an exception.
                     if abs(energy - ordered_facets[previous_index][1]) > tol:
                         raise ValueError(
-                            'The Miller indices {} '.format(form) +
-                            'are equivalent to {} '.format(ordered_facets[previous_index][0]) +
-                            'by symmetry. If your system is such that they should be ' +
-                            'inequivalent, please specify a primitive_structure with ' +
-                            'the appropriate point group symmetry.')
+                            f'The Miller indices {form} '
+                            f'are equivalent to {ordered_facets[previous_index][0]} '
+                            'by symmetry. If your system is such that they should be '
+                            'inequivalent, please specify a primitive structure with '
+                            'the appropriate point group symmetry or provide a '
+                            'custom set of symmetries.')
                     else:
                         break
             else:

@@ -2,7 +2,7 @@ from wulffpack import (SingleCrystal,
                        Decahedron,
                        Icosahedron)
 from ase.build import bulk
-import numpy as np
+
 
 # Specify parameters
 prim = bulk('Au',

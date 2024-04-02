@@ -31,7 +31,6 @@ particle_vicinal.view(colors=continuous_colors)
 
 # Make figure with subplots
 import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 
 fig = plt.figure(figsize=(3 * 4.0, 4.0))
 ax = fig.add_subplot(131, projection='3d')

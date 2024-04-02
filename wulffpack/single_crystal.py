@@ -1,5 +1,6 @@
-from typing import Tuple
+from typing import Tuple, List
 from ase import Atoms
+import numpy as np
 from .core import BaseParticle
 from .core.geometry import get_symmetries, get_standardized_structure
 from .core.form import setup_forms
@@ -29,6 +30,10 @@ class SingleCrystal(BaseParticle):
         Numerical tolerance for symmetry analysis, forwarded to spglib.
     tol
         Numerical tolerance parameter.
+    symmetry_operations
+        This parameter allows one to pass an explicit list of allowed
+        symmetry operations. By default (``None``) the allowed symmetry
+        operations are obtained from :attr:`primitive_structure`.
 
     Example
     -------
@@ -46,13 +51,22 @@ class SingleCrystal(BaseParticle):
 
     """
 
-    def __init__(self, surface_energies: dict,
-                 primitive_structure: Atoms = None,
-                 natoms: int = 1000,
-                 symprec: float = 1e-5,
-                 tol: float = 1e-5):
+    def __init__(
+            self,
+            surface_energies: dict,
+            primitive_structure: Atoms = None,
+            natoms: int = 1000,
+            symprec: float = 1e-5,
+            tol: float = 1e-5,
+            symmetry_operations: List[np.ndarray] = None,
+    ):
         standardized_structure = get_standardized_structure(primitive_structure, symprec=symprec)
-        symmetries = get_symmetries(standardized_structure, symprec=symprec)
+        if symmetry_operations is None:
+            symmetries = get_symmetries(standardized_structure, symprec=symprec)
+        else:
+            if len(symmetry_operations) == 0:
+                raise ValueError('You need to provide at least one symmetry operation.')
+            symmetries = symmetry_operations
         forms = setup_forms(surface_energies,
                             standardized_structure.cell.T,
                             symmetries,

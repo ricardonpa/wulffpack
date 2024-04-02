@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 
+import pytest
 import unittest
 
 import numpy as np
@@ -225,6 +226,43 @@ class TestSingleCrystalLowPrecision(unittest.TestCase):
                                  surface_energies=self.surface_energies,
                                  symprec=1e-3)
         self.assertEqual(len(particle.standardized_structure), 2)
+
+
+def test_symmetry_operations():
+    # make sure default symmetry detection causes failure
+    with pytest.raises(ValueError) as e:
+        SingleCrystal(surface_energies={(1, 0, 0): 1, (-1, 0, 0): 1,
+                                        (0, 1, 0): 1, (0, -1, 0): 1,
+                                        (0, 0, 1): 2, (0, 0, -1): 2})
+    assert '(0, 0, 1) are equivalent to (1, 0, 0) by symmetry' in str(e)
+
+    # make sure that error is raised when _no_ symmetries are provided
+    with pytest.raises(ValueError) as e:
+        SingleCrystal(surface_energies={(1, 0, 0): 1, (-1, 0, 0): 1,
+                                        (0, 1, 0): 1, (0, -1, 0): 1,
+                                        (0, 0, 1): 2, (0, 0, -1): 2},
+                      symmetry_operations=[])
+    assert 'You need to provide at least one symmetry operation' in str(e)
+
+    # make sure that SingleCrystal works with explicit symmetries
+    particle = SingleCrystal(
+        surface_energies={(1, 0, 0): 0.9, (-1, 0, 0): 1.1,
+                          (0, 1, 0): 1.2, (0, -1, 0): 1.3,
+                          (0, 0, 1): 2.2, (0, 0, -1): 1.8},
+        symmetry_operations=[np.identity(3, dtype=int)])
+    target_facet_fractions = {
+        (1, 0, 0): 0.2173913043478261,
+        (-1, 0, 0): 0.2173913043478261,
+        (0, 1, 0): 0.1739130434782609,
+        (0, -1, 0): 0.17391304347826086,
+        (0, 0, 1): 0.10869565217391304,
+        (0, 0, -1): 0.10869565217391304,
+    }
+
+    assert np.allclose(
+        list(particle.facet_fractions.values()),
+        list(target_facet_fractions.values())
+    )
 
 
 if __name__ == '__main__':

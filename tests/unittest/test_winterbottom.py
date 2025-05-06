@@ -71,12 +71,21 @@ class TestWinterbottom(unittest.TestCase):
         target_volume = 4.0**3 * 1000 / 4
         self.assertAlmostEqual(target_volume, particle.volume)
 
+        # Check with negative interface energy
+        particle = Winterbottom(surface_energies=self.surface_energies,
+                                interface_direction=(3, 2, 1),
+                                interface_energy=-self.interface_energy)
+        self.assertIsInstance(particle, Winterbottom)
+        self.assertIsInstance(particle, BaseParticle)
+        self.assertEqual(len(particle.forms), 9)
+        self.assertAlmostEqual(particle.facet_fractions['interface'], 0.392553002)
+
         # Test that init with too large interface energy fails
         with self.assertRaises(ValueError) as cm:
             Winterbottom(surface_energies=self.surface_energies,
                          interface_direction=(3, 2, 1),
                          interface_energy=1.8)
-        self.assertIn('The construction expects an interface energy', str(cm.exception))
+        self.assertIn('The construction expects an absolute interface energy', str(cm.exception))
 
     def test_atoms(self):
         """Tests atoms property"""

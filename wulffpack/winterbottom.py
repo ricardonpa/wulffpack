@@ -72,8 +72,8 @@ class Winterbottom(BaseParticle):
         broken_symmetries = break_symmetry(full_symmetries,
                                            [interface_direction])
 
-        if interface_energy > min(surface_energies.values()):
-            raise ValueError('The construction expects an interface energy '
+        if abs(interface_energy) > min(surface_energies.values()):
+            raise ValueError('The construction expects an absolute interface energy '
                              'that is smaller than than the smallest '
                              'surface energy.')
         surface_energies = surface_energies.copy()

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-import re
-import sphinx_rtd_theme
+import importlib
 
 extensions = ['sphinx.ext.autodoc',
               'sphinx.ext.doctest',
@@ -27,23 +26,18 @@ pygments_style = 'sphinx'
 todo_include_todos = True
 
 # Collect basic information from main module
-with open('../wulffpack/__init__.py', encoding='utf-8') as fd:
-    lines = '\n'.join(fd.readlines())
-version = ''
-if len(version) == 0:
-    version = re.search("__version__ = '(.*)'", lines).group(1)
+metadata = importlib.metadata.metadata('wulffpack')
+version = metadata['version']
 release = ''
-copyright = re.search("__copyright__ = '(.*)'", lines).group(1)
-project = re.search("__project__ = '(.*)'", lines).group(1)
-author = re.search("__maintainer__ = '(.*)'", lines).group(1)
+copyright = '2025'
+project = metadata['name']
+author = metadata['author']
 
 site_url = 'https://wulffpack.materialsmodeling.org/'
 html_logo = '_static/logo.png'
 html_favicon = '_static/favicon.ico'
 html_theme = 'sphinx_rtd_theme'
-html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
 html_static_path = ['_static']
-html_theme_options = {'display_version': True}
 html_context = {
     'current_version': version,
     'versions':

@@ -1,4 +1,4 @@
-image: python:3.9
+image: python:3.13
 
 include:
   - template: Code-Quality.gitlab-ci.yml
@@ -7,6 +7,7 @@ variables:
   INSTDIR: "local_installation"
 
 before_script:
+  - export PATH=$PWD/$INSTDIR/bin:${PATH}
   - export PYTHONPATH=$PWD/$INSTDIR:${PYTHONPATH}
 
 
@@ -15,8 +16,7 @@ before_script:
 build:
   stage: build
   script:
-    - pip3 install --target=$INSTDIR .
-    - echo "import site; site.addsitedir('${INSTDIR}')" > $INSTDIR/sitecustomize.py
+    - pip install --target=$INSTDIR .[test]
   artifacts:
     expire_in: 2 days
     paths:
@@ -24,13 +24,60 @@ build:
   tags:
     - linux
 
+.test_install:
+  stage: build
+  image: python:$PYTHON_VERSION
+  script:
+    - pip install --target=$INSTDIR .[test]
+    - ls $INSTDIR
+    - ls $INSTDIR/wulffpack
+    - xdoctest wulffpack
+    - coverage run -m pytest --verbose --junitxml=report.xml tests/
+    - coverage report -m
+    - coverage html
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+      when: manual
+      allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  artifacts:
+    expire_in: 2 days
+    paths:
+      - htmlcov/
+    reports:
+      junit: report.xml
+
+test_install:3.9:
+  extends: .test_install
+  variables:
+    PYTHON_VERSION: "3.9"
+
+test_install:3.10:
+  extends: .test_install
+  variables:
+    PYTHON_VERSION: "3.10"
+
+test_install:3.11:
+  extends: .test_install
+  variables:
+    PYTHON_VERSION: "3.11"
+
+test_install:3.12:
+  extends: .test_install
+  variables:
+    PYTHON_VERSION: "3.12"
+
+test_install:3.13:
+  extends: .test_install
+  variables:
+    PYTHON_VERSION: "3.13"
+
 
 #------------------- test stage -------------------
 
 basic_tests:
   stage: test
   script:
-    - python -m pip install coverage pytest xdoctest
     - xdoctest wulffpack
     - coverage run -m pytest --verbose --junitxml=report.xml tests/
     - coverage report -m
@@ -46,13 +93,12 @@ basic_tests:
       - htmlcov/
     reports:
       junit: report.xml
-  
+
 style_check:
   stage: test
   tags:
     - linux
   script:
-    - pip install flake8
     - flake8 wulffpack/ tests/ doc/
 
 code_quality:
@@ -72,12 +118,6 @@ test_documentation:
     paths:
       - public
   script:
-    - INSTDIR=$PWD/opt/lib/python
-    - export PYTHONPATH=$INSTDIR:$PYTHONPATH
-    - python3 -m pip install cloud_sptheme
-    - python3 -m pip install sphinx_autodoc_typehints
-    - python3 -m pip install sphinx-sitemap
-    - python3 -m pip install sphinx_rtd_theme
     - sphinx-build -W doc/ public/
     - ls -l public/
 
@@ -93,14 +133,8 @@ pages:
     - mkdir -p public/dev
     # code coverage report
     - cp -dr htmlcov/ public/coverage/
-    # build user guide
-    - INSTDIR=$PWD/opt/lib/python
-    - export PYTHONPATH=$INSTDIR:$PYTHONPATH
-    - python3 -m pip install cloud_sptheme
-    - python3 -m pip install sphinx_autodoc_typehints
-    - python3 -m pip install sphinx-sitemap
-    - python3 -m pip install sphinx_rtd_theme
 
+    # build user guide
     # STABLE VERSION
     - tag=$(git tag | tail -1)
     - echo "tag= $tag"
@@ -147,13 +181,12 @@ pypi:
       name: pypi-upload
   script:
     # install twine
-    - python3 -m pip install twine
+    - pip install twine
     # check out the latest tag (redundant if job is limited to tags; still a sensible precaution)
     - tag=$(git tag | tail -1)
     - echo "tag= $tag"
     - git checkout $tag
     # create source distribution and push to PyPI
-    - python3 setup.py sdist
-    - python3 setup.py bdist_wheel --universal
+    - python -m build
     - ls -l dist/
-    - python3 -m twine upload dist/*
+    - python -m twine upload dist/*

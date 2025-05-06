@@ -143,9 +143,8 @@ def setup_forms(surface_energies: Dict,
     forms = []
     scaled_normals = []  # To be able to identify over-specified facets
     ordered_facets = []  # --"--
-    if min(surface_energies.values()) < 0:
-        raise ValueError('Please use only positive '
-                         'surface/twin/interface energies')
+    if min(e for form, e in surface_energies.items() if form != 'interface') < 0:
+        raise ValueError('Please use only positive surface/twin energies')
 
     for form, energy in surface_energies.items():
         inequivalent_normals_scaled = []

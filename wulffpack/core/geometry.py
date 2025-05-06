@@ -148,7 +148,7 @@ def get_symmetries(structure: Atoms, symprec: float = 1e-5) -> (Atoms, List[np.n
     )
     symmetry_data = get_symmetry_dataset(spg_structure, symprec=symprec)
     rotations = []
-    for R in symmetry_data['rotations']:
+    for R in symmetry_data.rotations:
         if not is_array_in_arrays(R, rotations):
             rotations.append(R)
     return rotations

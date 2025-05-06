@@ -12,11 +12,6 @@ class BaseParticle():
     Base class for Wulff constructions, useful for systems of
     (almost) any symmetry.
 
-    The Wulff construction calculates the vertices of the dual,
-    calculates the convex hull of those vertices using scipy's
-    ConvexHull, and then converts the dual back to the Wulff
-    shape.
-
     Parameters
     ----------
     forms
@@ -51,23 +46,13 @@ class BaseParticle():
         self._standardized_structure = standardized_structure
         self._forms = forms
         self.tol = tol
+        self._SMALL = 1e-12
 
-        # Calculate convex hull of dual vertices
-        duals = []
-        facets = [facet for facet in self._yield_facets()]
-        for facet in self._yield_facets():
-            facet_points = facet.normal * facet.energy
-            duals.append(facet_points / np.dot(facet_points, facet_points))
-        hull = ConvexHull(duals)
-
-        # Calculate vertices of dual again (i.e., back to Wulff shape)
-        for i, j, k in hull.simplices:
-            normal = np.cross(duals[j] - duals[i], duals[k] - duals[i])
-            if np.linalg.norm(normal) < 1e-12:
-                continue  # Rare instances of duals on a line
-            normal *= facets[i].energy / np.dot(normal, facets[i].normal)
-            for facet_i in (i, j, k):
-                facets[facet_i].add_vertex(normal.copy())
+        facets = list(self._yield_facets())
+        if min(f.energy for f in facets) < 0:  # interface energy can be negative
+            self._closest_vertices(facets)
+        else:
+            self._dual_wulff_shape(facets)
 
         # Remove vertices that are on the line between two other vertices
         # (relevant in the Winterbottom case and some corner cases)
@@ -87,6 +72,58 @@ class BaseParticle():
             len(standardized_structure)
         scale_factor = (target_volume / (ngrains * self.volume * volume_scale)) ** (1 / 3)
         self._scale_size(scale_factor)
+
+    def _closest_vertices(self, facets):
+        """
+        The closest vertex technique calculates all possible vertices and eliminates
+        vertices outside of the Wulff shape.
+        This works for negative interface energies.
+        """
+        # Calculate intersection point for all possible combinations of three facets
+        facets.sort(key=lambda x: x.energy)  # compare with small energies first in inner loop
+        for i, fi in enumerate(facets):
+            ni = fi.normal
+            for j, fj in enumerate(facets[:i]):
+                nj = fj.normal
+                if abs(abs(np.dot(ni, nj)) - 1) < self._SMALL:
+                    continue  # skip parallel facets
+                for fk in facets[:j]:
+                    mat = np.vstack([ni, nj, fk.normal])
+                    if np.linalg.det(mat) == 0:
+                        continue  # skip singular matrices
+                    vertex = np.dot(np.linalg.inv(mat), [fi.energy, fj.energy, fk.energy])
+
+                    # check if vertex lies outside of Wulff shape
+                    for fl in facets:
+                        projection = np.dot(vertex, fl.normal)
+                        if projection > fl.energy + self._SMALL:
+                            break
+                    else:  # i.e. loop does not break
+                        for f in [fi, fj, fk]:
+                            f.add_vertex(vertex.copy())
+
+    def _dual_wulff_shape(self, facets):
+        """
+        The Wulff construction calculates the vertices of the dual,
+        calculates the convex hull of those vertices using scipy's
+        ConvexHull, and then converts the dual back to the Wulff
+        shape.
+        """
+        # Calculate convex hull of dual vertices
+        duals = []
+        for facet in self._yield_facets():
+            facet_points = facet.normal * facet.energy
+            duals.append(facet_points / np.dot(facet_points, facet_points))
+        hull = ConvexHull(duals)
+
+        # Calculate vertices of dual again (i.e., back to Wulff shape)
+        for i, j, k in hull.simplices:
+            normal = np.cross(duals[j] - duals[i], duals[k] - duals[i])
+            if np.linalg.norm(normal) < self._SMALL:
+                continue  # Rare instances of duals on a line
+            normal *= facets[i].energy / np.dot(normal, facets[i].normal)
+            for facet_i in (i, j, k):
+                facets[facet_i].add_vertex(normal.copy())
 
     def _scale_size(self, scale_factor: float):
         """

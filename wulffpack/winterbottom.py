@@ -25,7 +25,12 @@ class Winterbottom(BaseParticle):
     interface_direction
         Miller indices for the interface facet.
     interface_energy
-        Energy per area for twin boundaries.
+        Energy per area for interfaces.
+        Caution: The interface energy here is equivalent to the generalized
+        surface energy described in the original Winterbottom paper.
+        Thus, this interface energy is the difference between the
+        substrate-particle surface energy and the substrate-vapor surface energy.
+        Note that this parameter can be negative.
     primtive_structure
         primitive structure to implicitly define the point group as
         well as the atomic structure used if an atomic structure

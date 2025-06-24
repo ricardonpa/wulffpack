@@ -12,11 +12,12 @@ that the surface energies used in the examples are arbitrary.
 Modules to import
 -----------------
 
-To run the following examples, three :program:`WulffPack` classes are imported
+To run the following examples four :program:`WulffPack` classes are imported
 (:class:`SingleCrystal <wulffpack.SingleCrystal>`, :class:`Decahedron
-<wulffpack.Decahedron>`, and :class:`Icosahedron <wulffpack.Icosahedron>`). In
-addition, two functions from `ASE <https://wiki.fysik.dtu.dk/ase>`_ will be
-used, :func:`ase.build.bulk` and :func:`ase.io.write`.
+<wulffpack.Decahedron>`, :class:`Icosahedron <wulffpack.Icosahedron>`, and
+:class:`Winterbottom <wulffpack.Winterbottom>`). In addition, two functions from
+`ASE <https://wiki.fysik.dtu.dk/ase>`_ will be used, :func:`ase.build.bulk` and
+:func:`ase.io.write`.
 
 .. literalinclude:: ../../examples/basic_usage.py
    :end-before: # Show a regular
@@ -107,6 +108,17 @@ The interface to construct an icosahedral particle is identical.
 
 .. literalinclude:: ../../examples/basic_usage.py
    :start-after: # Wulff construction for icosahedron
+   :end-before: # Wulff construction for substrate
+
+Wulff construction of particles on a substrate
+----------------------------------------------
+
+:program:`WulffPack` can also construct particles on a substrate using the Winterbottom construction [Win67]_.
+In this case the orientation of the interface to the substrate as well as the generalized surface energy are required. The generalized surface energy is the difference between the substrate-particle surface energy and the substrate-vapor surface energy, which can be negative.
+
+.. literalinclude:: ../../examples/basic_usage.py
+   :start-after: # Wulff construction for substrate
+
 
 Source code
 -----------

@@ -1,6 +1,7 @@
 from wulffpack import (SingleCrystal,
                        Decahedron,
-                       Icosahedron)
+                       Icosahedron,
+                       Winterbottom)
 from ase.build import bulk
 from ase.io import write
 
@@ -45,3 +46,11 @@ particle = Icosahedron(surface_energies,
                        primitive_structure=prim)
 particle.view()
 write('icosahedron.xyz', particle.atoms)
+
+# Wulff construction for substrate
+generalized_surface_energy = -0.2
+particle = Winterbottom(surface_energies=surface_energies,
+                        interface_direction=(1, 1, 1),
+                        interface_energy=generalized_surface_energy)
+particle.view()
+write('winterbottom.xyz', particle.atoms)

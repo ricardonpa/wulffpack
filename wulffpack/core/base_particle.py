@@ -57,6 +57,7 @@ class BaseParticle():
         # Remove vertices that are on the line between two other vertices
         # (relevant in the Winterbottom case and some corner cases)
         for facet in self._yield_facets():
+            print(facet)
             facet.remove_redundant_vertices()
 
         # Delete facets with less than three vertices
@@ -100,6 +101,7 @@ class BaseParticle():
                             break
                     else:  # i.e. loop does not break
                         for f in [fi, fj, fk]:
+                            print('Here A', f)
                             f.add_vertex(vertex.copy())
 
     def _dual_wulff_shape(self, facets):
@@ -121,8 +123,10 @@ class BaseParticle():
             normal = np.cross(duals[j] - duals[i], duals[k] - duals[i])
             if np.linalg.norm(normal) < self._SMALL:
                 continue  # Rare instances of duals on a line
+            print('Here B bef', normal, facets[i].normal, np.dot(normal, facets[i].normal))
             normal *= facets[i].energy / np.dot(normal, facets[i].normal)
             for facet_i in (i, j, k):
+                print('Here B', facet_i, normal)
                 facets[facet_i].add_vertex(normal.copy())
 
     def _scale_size(self, scale_factor: float):
@@ -579,6 +583,7 @@ class BaseParticle():
                                       symmetry=None,
                                       original_grain=False)
                     for vertex in facet.vertices:
+                        print('Here C', vertex)
                         new_facet.add_vertex(np.dot(R, vertex))
 
                     new_facets.append(new_facet)

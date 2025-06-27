@@ -3,9 +3,9 @@ import numpy as np
 from .geometry import get_angle, get_tetrahedral_volume
 
 
-class Facet(object):
+class Facet:
     """
-    A `Facet` carries information about a particular facet, i.e.,
+    A :class:`Facet` carries information about a particular facet, i.e.,
     only one facet out of potentially several that are equivalent
     by symmetry.
 
@@ -43,6 +43,26 @@ class Facet(object):
         self.original_vertices = []
         self.tol = tol
 
+    def __str__(self) -> str:
+        width = 60
+        s = []
+        s += ['{s:-^{n}}'.format(s=' Facet ', n=width)]
+        s += [f'energy               : {self.energy:.6f}']
+        s += [f'original_normal      : {self.original_normal}']
+        s += [f'original_grain       : {self.original_grain}']
+        s += [f'tolerance            : {self.tol}']
+        if self.vertices:
+            s += [f'vertices             :']
+            for v in self.vertices:
+                s += [f'    {v}']
+#        if self.distance_from_origin is not None:
+#            s += [f'distance_from_origin : {self.distance_from_origin}']
+#        if self.area is not None:
+#            s += [f'area                 : {self.area}']
+#        if self.surface_energy is not None:
+#            s += [f'surface_energy       : {self.surface_energy}']
+        return '\n'.join(s)
+
     def add_vertex(self, vertex: Union[List, tuple]):
         """
         Add a vertex to the list of vertices. This function checks
@@ -56,6 +76,7 @@ class Facet(object):
         vertex
             The vertex in Cartesian coordinates
         """
+        print('trying to add a vertex:', vertex)
         # Need to check that the vertex is not already added
         # (relevant if more than three planes cross at the
         # same point, such as in a non-truncated octahedron)
@@ -73,7 +94,10 @@ class Facet(object):
     @property
     def distance_from_origin(self) -> float:
         """Returns the distance from the origin to the facet."""
-        return np.dot(self.vertices[0], self.normal)
+        if self.vertices:
+            return np.dot(self.vertices[0], self.normal)
+        else:
+            return None
 
     def remove_redundant_vertices(self):
         """
@@ -91,6 +115,8 @@ class Facet(object):
                     if k <= j:
                         continue
                     v2 = vertex_k - vertex_i
+                    print('v1v2', v1, v2, i, j, k)
+                    print('vertices', vertex_k, vertex_i)
                     angleish = abs(get_angle(v2, v1)) / np.pi
                     if abs(angleish - round(angleish)) > self.tol / 100:
                         continue
@@ -117,6 +143,8 @@ class Facet(object):
         """
         # Find closest pairs by comparing angles between each triplet of
         # vertices
+        if not self.vertices:
+            return []
         best_pairs = []
         for i, vertex_i in enumerate(self.vertices):
             # Its closest neighbors are those with which the largest angle is
@@ -191,6 +219,8 @@ class Facet(object):
     @property
     def area(self) -> float:
         """Returns the total area of the facet."""
+        if not self.vertices:
+            return None
         area = 0
         for triangle in self.face_as_triangles:
             v1 = triangle[1] - triangle[0]
@@ -201,6 +231,8 @@ class Facet(object):
     @property
     def surface_energy(self) -> float:
         """Returns the total surface energy of the facet."""
+        if not self.vertices:
+            return None
         return self.area * self.energy
 
     def get_volume(self, origin: Union[List, tuple] = None) -> float:

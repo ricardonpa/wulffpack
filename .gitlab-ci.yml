@@ -187,6 +187,7 @@ pypi:
     - echo "tag= $tag"
     - git checkout $tag
     # create source distribution and push to PyPI
-    - python -m build
+    - python3 -m build
     - ls -l dist/
-    - python -m twine upload dist/*
+    - twine check dist/*
+    - twine upload dist/* -u __token__ -p "$PYPI_TOKEN"

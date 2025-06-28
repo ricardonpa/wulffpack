@@ -180,8 +180,8 @@ pypi:
   environment:
       name: pypi-upload
   script:
-    # install build twine
-    - pip install twine
+    # install build and twine
+    - pip install build twine
     # check out the latest tag (redundant if job is limited to tags; still a sensible precaution)
     - tag=$(git tag | tail -1)
     - echo "tag= $tag"

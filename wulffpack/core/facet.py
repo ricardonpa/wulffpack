@@ -43,6 +43,40 @@ class Facet(object):
         self.original_vertices = []
         self.tol = tol
 
+    def __str__(self) -> str:
+        width = 42
+        s = []
+        s += ['{s:-^{n}}'.format(s=' Facet ', n=width)]
+        flds = dict(normal='', original_normal='', energy='12.4f', original_grain='')
+        for fld, fmt in flds.items():
+            s += ['{fld:16} : {value:{fmt}}'.format(fld=fld, value=getattr(self, fld), fmt=fmt)]
+        s += [f'{"symmetries":16} :']
+        for k, v in enumerate(self.symmetries):
+            s += [f'  {k:4} : {v[0]}']
+            s += [f'  {"":4}   {v[1]}']
+            s += [f'  {"":4}   {v[2]}']
+        return '\n'.join(s)
+
+    def _repr_html_(self) -> str:
+        s = []
+        s += ['<table border="1" class="dataframe"']
+        s += [
+            '<thead><tr><th style="text-align: left;">Property</th><th>Value</th></tr></thead>'
+        ]
+        s += ['<tbody>']
+        flds = dict(normal='', original_normal='', energy='12.4f', original_grain='')
+        for fld, fmt in flds.items():
+            s += [
+                f'<tr><td style="text-align: left">{fld:22}</td>'
+                '<td>{value:{fmt}}</td><tr>'.format(value=getattr(self, fld), fmt=fmt)
+            ]
+        s += '<tr><td style="text-align: left">symmetries</td><tr>'
+        for k, v in enumerate(self.symmetries):
+            s += [f'<tr><td>{k}</td><td>{v[0]}<br>{v[1]}<br>{v[2]}</td></tr>']
+        s += ['</tbody>']
+        s += ['</table>']
+        return ''.join(s)
+
     def add_vertex(self, vertex: Union[List, tuple]):
         """
         Add a vertex to the list of vertices. This function checks

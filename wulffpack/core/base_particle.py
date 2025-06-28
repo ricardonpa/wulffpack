@@ -73,6 +73,46 @@ class BaseParticle():
         scale_factor = (target_volume / (ngrains * self.volume * volume_scale)) ** (1 / 3)
         self._scale_size(scale_factor)
 
+    def __str__(self) -> str:
+        width = 38
+        s = []
+        name = self.__class__.__name__
+        s += ['{s:-^{n}}'.format(s=f' {name} ', n=width)]
+        flds = dict(volume='12.4f', area='12.4f',
+                    surface_energy='12.2f', average_surface_energy='12.4f',
+                    edge_length='12.4f', number_of_corners='12d')
+        for fld, fmt in flds.items():
+            s += ['{fld:22} : {value:{fmt}}'.format(fld=fld, value=getattr(self, fld), fmt=fmt)]
+        s += ['facet_fractions        :']
+        for k, v in self.facet_fractions.items():
+            s += [f'  {str(k):20} : {v:12.6f}']
+        return '\n'.join(s)
+
+    def _repr_html_(self) -> str:
+        s = []
+        s += ['<table border="1" class="dataframe"']
+        s += [
+            '<thead><tr><th style="text-align: left;">Property</th><th>Value</th></tr></thead>'
+        ]
+        s += ['<tbody>']
+        flds = dict(volume='12.4f', area='12.4f',
+                    surface_energy='12.2f', average_surface_energy='12.4f',
+                    edge_length='12.4f', number_of_corners='12d')
+        for fld, fmt in flds.items():
+            s += [
+                f'<tr><td style="text-align: left">{fld:22}</td>'
+                '<td>{value:{fmt}}</td><tr>'.format(value=getattr(self, fld), fmt=fmt)
+            ]
+        s += '<tr><td style="text-align: left">facet_fractions</td><tr>'
+        for k, v in self.facet_fractions.items():
+            s += [
+                '<tr><td style="text-align: right">'
+                f'{str(k):22}</td><td>{v:.6f}</td><tr>'
+            ]
+        s += ['</tbody>']
+        s += ['</table>']
+        return ''.join(s)
+
     def _closest_vertices(self, facets):
         """
         The closest vertex technique calculates all possible vertices and eliminates
@@ -525,6 +565,12 @@ class BaseParticle():
         for form in self.forms:
             E += form.surface_energy
         return E
+
+    @property
+    def facets(self) -> List[Facet]:
+        """The facets of the particle (read-only).
+        """
+        return list(self._yield_facets())
 
     @property
     def facet_fractions(self) -> Dict[tuple, float]:

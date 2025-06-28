@@ -121,6 +121,11 @@ class BaseParticle():
             normal = np.cross(duals[j] - duals[i], duals[k] - duals[i])
             if np.linalg.norm(normal) < self._SMALL:
                 continue  # Rare instances of duals on a line
+            if np.isclose(np.dot(normal, facets[i].normal), 0):
+                raise ValueError('The vertex after the calculation of the dual and the'
+                                 ' original facet are orthogonal. This indicates that the'
+                                 ' facets that are provided cannot form a closed shape.'
+                                 ' Please review your input.')
             normal *= facets[i].energy / np.dot(normal, facets[i].normal)
             for facet_i in (i, j, k):
                 facets[facet_i].add_vertex(normal.copy())

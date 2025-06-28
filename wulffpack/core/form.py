@@ -63,6 +63,34 @@ class Form():
                 assert np.allclose(facet.normal, new_normal / np.linalg.norm(new_normal))
                 facet.symmetries.append(R)
 
+    def __str__(self) -> str:
+        width = 38
+        s = []
+        s += ['{s:-^{n}}'.format(s=' Form ', n=width)]
+        flds = dict(miller_indices='', parent_miller_indices='',
+                    area='12.4f', surface_energy='12.2f', edge_length='12.4f')
+        for fld, fmt in flds.items():
+            s += ['{fld:22} : {value:{fmt}}'.format(fld=fld, value=getattr(self, fld), fmt=fmt)]
+        return '\n'.join(s)
+
+    def _repr_html_(self) -> str:
+        s = []
+        s += ['<table border="1" class="dataframe"']
+        s += [
+            '<thead><tr><th style="text-align: left;">Property</th><th>Value</th></tr></thead>'
+        ]
+        s += ['<tbody>']
+        flds = dict(miller_indices='', parent_miller_indices='',
+                    area='12.4f', surface_energy='12.2f', edge_length='12.4f')
+        for fld, fmt in flds.items():
+            s += [
+                f'<tr><td style="text-align: left">{fld:22}</td>'
+                '<td>{value:{fmt}}</td><tr>'.format(value=getattr(self, fld), fmt=fmt)
+            ]
+        s += ['</tbody>']
+        s += ['</table>']
+        return ''.join(s)
+
     @property
     def area(self) -> float:
         """Returns the total area of the facets in this form."""

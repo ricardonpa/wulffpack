@@ -5,6 +5,7 @@
     <a style="border-width:0" href="https://doi.org/10.21105/joss.01944">
       <img src="https://joss.theoj.org/papers/10.21105/joss.01944/status.svg" alt="DOI badge" >
     </a>
+    <a href="https://doi.org/10.5281/zenodo.10890062"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.10890062.svg" alt="zenodo" height="18"></a>
   </p>
 
 WulffPack – a package for Wulff constructions

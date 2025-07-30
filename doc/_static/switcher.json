@@ -1,0 +1,10 @@
+[
+    {
+        "version": "release (stable)",
+        "url": "https://wulffpack.materialsmodeling.org/"
+    },
+    {
+        "version": "development (latest)",
+        "url": "https://wulffpack.materialsmodeling.org/dev/"
+    }
+]

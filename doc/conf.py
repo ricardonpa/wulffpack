@@ -3,19 +3,19 @@
 
 import importlib
 
-extensions = ['sphinx.ext.autodoc',
-              'sphinx.ext.doctest',
-              'sphinx.ext.todo',
-              'sphinx.ext.coverage',
-              'sphinx.ext.mathjax',
-              'sphinx.ext.ifconfig',
-              'sphinx.ext.intersphinx',
-              'sphinx.ext.viewcode',
-              'sphinx.ext.autosummary',
-              'sphinx.ext.napoleon',
-              'sphinx.ext.graphviz',
-              'sphinx_autodoc_typehints',
-              'sphinx_sitemap']
+extensions = [
+    'sphinx.ext.autodoc',
+    'sphinx.ext.autosummary',
+    'sphinx.ext.doctest',
+    'sphinx.ext.coverage',
+    'sphinx.ext.ifconfig',
+    'sphinx.ext.intersphinx',
+    'sphinx.ext.mathjax',
+    'sphinx.ext.napoleon',
+    'sphinx.ext.viewcode',
+    'sphinx_autodoc_typehints',
+    'sphinx_sitemap',
+]
 
 graphviz_output_format = 'svg'
 templates_path = ['_templates']
@@ -23,31 +23,37 @@ default_role = 'code'
 source_suffix = '.rst'
 master_doc = 'index'
 pygments_style = 'sphinx'
-todo_include_todos = True
+todo_include_todos = False
 
 # Collect basic information from main module
 metadata = importlib.metadata.metadata('wulffpack')
-version = metadata['version']
-release = ''
-copyright = '2025'
-project = metadata['name']
-author = metadata['author']
+version = metadata.get('Version', 'n/a')
+project = metadata.get('Name', 'n/a')
+author = metadata.get('Author', 'n/a')
 
-site_url = 'https://wulffpack.materialsmodeling.org/'
+site_url = 'https://wulffpack.materialsmodeling.org'
+html_css_files = ['custom.css']
 html_logo = '_static/logo.png'
-html_favicon = '_static/favicon.ico'
-html_theme = 'sphinx_rtd_theme'
+html_favicon = '_static/logo.ico'
 html_static_path = ['_static']
-html_context = {
-    'current_version': version,
-    'versions':
-        [('latest stable release',
-          '{}'.format(site_url)),
-         ('development version',
-          '{}dev'.format(site_url))]}
+htmlhelp_basename = 'wulffpackdoc'
 intersphinx_mapping = {
-    'ase':     ('https://wiki.fysik.dtu.dk/ase', None),
-    'numpy':   ('https://numpy.org/doc/stable/', None),
+    'ase':   ('https://wiki.fysik.dtu.dk/ase', None),
+    'numpy': ('https://numpy.org/doc/stable/', None),
+}
+
+# sphinx theme configuration
+html_theme = 'pydata_sphinx_theme'
+html_theme_options = {
+    'secondary_sidebar_items': ['page-toc'],
+    'switcher': {
+        'json_url': 'https://wulffpack.materialsmodeling.org/_static/switcher.json',
+        'version_match': version,
+    },
+    'navbar_start': ['navbar-logo', 'version-switcher'],
+}
+html_sidebars = {
+    'credits': [],
 }
 
 # Settings for nbsphinx

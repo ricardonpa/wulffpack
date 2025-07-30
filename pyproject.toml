@@ -19,10 +19,9 @@ authors = [
   {name = "Paul Erhart"},
 ]
 maintainers = [
-  {name = "The WulffPack developer team", email = "wulffpack@materialsmodeling.org"}
+  {name = "The WulffPack developer team"}
 ]
 readme = "README.rst"
-license = "MPL-2.0"
 keywords = ["chemistry", "physics", "scientific"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
@@ -40,15 +39,21 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Physics"
 ]
 
+[project.license]
+file = "LICENSE"
+
 [project.optional-dependencies]
 test = [
     "flake8",
     "coverage",
     "pytest",
     "xdoctest",
+]
+documentation = [
     "sphinx_autodoc_typehints",
     "sphinx-sitemap",
     "sphinx_rtd_theme",
+    "pydata-sphinx-theme",
 ]
 
 [project.urls]

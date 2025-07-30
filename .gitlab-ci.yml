@@ -16,13 +16,11 @@ before_script:
 build:
   stage: build
   script:
-    - pip install --target=$INSTDIR .[test]
+    - pip install --target=$INSTDIR .[test,documentation]
   artifacts:
     expire_in: 2 days
     paths:
       - local_installation/
-  tags:
-    - linux
 
 .test_install:
   stage: build
@@ -84,8 +82,6 @@ basic_tests:
     - coverage html
   needs:
     - build
-  tags:
-    - linux
   coverage: '/TOTAL.+ ([0-9]{1,3}%)/'
   artifacts:
     expire_in: 2 days
@@ -96,8 +92,6 @@ basic_tests:
 
 style_check:
   stage: test
-  tags:
-    - linux
   script:
     - flake8 wulffpack/ tests/ doc/
 
@@ -107,8 +101,6 @@ code_quality:
 
 test_documentation:
   stage: test
-  tags:
-    - linux
   needs:
     - build
   except:
@@ -172,8 +164,6 @@ pages:
 
 pypi:
   stage: deploy
-  tags:
-    - linux
   only:
     - tags
   when: manual

@@ -1,11 +1,10 @@
 .. _moduleref:
 
-User interface
-**************
+Reference
+*********
 
 .. toctree::
    :maxdepth: 2
-   :caption: Contents:
 
    single_crystal
    decahedron

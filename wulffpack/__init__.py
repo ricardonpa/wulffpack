@@ -3,7 +3,7 @@ from .decahedron import Decahedron
 from .icosahedron import Icosahedron
 from .winterbottom import Winterbottom
 
-__version__ = '1.4'
+__version__ = '1.5'
 
 __all__ = ['SingleCrystal',
            'Decahedron',
